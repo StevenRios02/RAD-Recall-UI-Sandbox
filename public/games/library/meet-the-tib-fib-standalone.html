@@ -1,0 +1,604 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Meet the Tib-Fib</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: one study card. The hand is the stage; the name of the tapped part (or the quiz question)
+   sits in a card that stays in reach: pinned to the bottom on phones, beside the hand on wide screens.
+   Single dark look on purpose, to match the course's navy "Meet the Hand" poster and page. */
+:root {
+  color-scheme: dark;
+  --bg: #141C3F;
+  --stage: #1E2B57;
+  --card: #26356B;
+  --line: #3B4C8F;
+  --fg: #F4F6FF;
+  --muted: #B4BFEA;
+  --ink: #18203F;
+  --glove: #FBD3BF;
+  --phal: #F7941D;
+  --phal2: #FFD23F;
+  --meta: #4A90E2;
+  --carp: #3DBE7B;
+  --carp2: #A6EBC4;
+  --hook: #2A9A60;
+  --fore: #F58BB5;
+  --disc: #BFE6F5;
+  --hum: #A78BFA;
+  --hum-l: #DDD2FF;
+  --fore-l: #FFD3E4;
+  --fore2: #E96AA2;
+  --fore2-l: #FFC1DA;
+  --ctx: #C8D3F0;
+  --ctx-l: #E9EEFB;
+  --scap: #35BDB0;
+  --scap-l: #BDEEE8;
+  --clav: #57B8EA;
+  --clav-l: #CFEBFB;
+  --tib: #F2A65A;
+  --tib-l: #FCDDB8;
+  --fib: #D9C24A;
+  --fib-l: #F3EAB0;
+  --joint: #FF4D5E;
+  --joint-ring: #FFFFFF;
+  --accent: #FFD23F;
+  --good: #4FE0A0;
+  --eye: #2A1D1A;
+  --mouth: #7A2E3A;
+  --blush: #FF6F8E;
+  --shadow: rgba(8, 12, 32, 0.55);
+  --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+html, body { background: var(--bg); }
+body { color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.layout { display: flex; flex-direction: column; gap: 14px; }
+.panel { display: contents; }
+
+.controls { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stage { order: 2; position: relative; background: var(--stage); border-radius: 22px; overflow: hidden; }
+.card { order: 3; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.legend { order: 4; }
+
+button { font: 600 15px var(--font-display); color: var(--fg); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, .part:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#toggle-joints[aria-pressed="true"] { background: var(--joint); border-color: var(--joint); color: var(--ink); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.modes { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.modes button { border: 0; background: transparent; padding: 7px 18px; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.count { margin-left: auto; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.count b { color: var(--fg); }
+
+#hand { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.glove { fill: none; stroke: var(--glove); stroke-linecap: round; stroke-linejoin: round; }
+.glove.fill { fill: var(--glove); }
+.part { cursor: pointer; outline: none; transition: opacity 0.15s ease; }
+.part .hit { fill: transparent; stroke: transparent; pointer-events: all; }
+.bone .vis { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.phal .vis { fill: var(--phal); }
+.phal2 .vis { fill: var(--phal2); }
+.meta .vis { fill: var(--meta); }
+.carp .vis { fill: var(--carp); }
+.pisi .vis { fill: var(--carp2); stroke-dasharray: 9 7; }
+.fore .vis { fill: var(--fore); }
+.disc .vis { fill: var(--disc); stroke-width: 5; }
+.hum .vis { fill: var(--hum); }
+.rad .vis { fill: var(--fore); }
+.uln .vis { fill: var(--fore2); }
+.ctx .vis { fill: var(--ctx); }
+.scap .vis { fill: var(--scap); }
+.clav .vis { fill: var(--clav); }
+.tib .vis { fill: var(--tib); }
+.fib .vis { fill: var(--fib); }
+.mark.scap .vis { fill: var(--scap-l); }
+.mark.clav .vis { fill: var(--clav-l); }
+.mark.tib .vis { fill: var(--tib-l); }
+.mark.fib .vis { fill: var(--fib-l); }
+.mark.carp .vis { fill: var(--carp2); }
+.mark.meta .vis { fill: var(--disc); }
+.mark.phal .vis { fill: var(--phal2); }
+.see .vis { fill-opacity: 0.82; }
+.capbg { fill: var(--stage); opacity: 0.94; pointer-events: none; }
+.cap { pointer-events: none; }
+.viewbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 10px 0; }
+.viewbar button { font-size: 14px; padding: 6px 13px; }
+.viewbar button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--ink); }
+.memb .vis { fill: var(--disc); fill-opacity: 0.9; stroke-width: 3; stroke-dasharray: 3 9; }
+.mark .vis { stroke-width: 4; }
+.mark.hum .vis { fill: var(--hum-l); }
+.mark.rad .vis { fill: var(--fore-l); }
+.mark.uln .vis { fill: var(--fore2-l); }
+.mark.ctx .vis { fill: var(--ctx-l); }
+.mark.back .vis { stroke-dasharray: 9 7; fill-opacity: 0.6; }
+.cap { font: 600 34px var(--font-display); fill: var(--muted); }
+.cap.small { font-size: 24px; font-weight: 500; }
+.hook { fill: var(--hook); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 6 5; pointer-events: none; }
+.joint .vis { fill: var(--joint); stroke: var(--joint-ring); stroke-width: 4; }
+.joint.line .vis { fill: none; stroke: var(--joint); stroke-width: 8; stroke-dasharray: 4 14; stroke-linecap: round; }
+.joint.line .hit { fill: none; }
+.face { pointer-events: none; }
+.eye { fill: var(--eye); } .shine { fill: var(--joint-ring); }
+.mouth { fill: var(--mouth); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.tongue { fill: var(--blush); } .cheek { fill: var(--blush); opacity: 0.75; }
+.has-sel .part:not(.sel) { opacity: 0.55; }
+.has-sel .face { opacity: 0.5; }
+.part.sel .vis { stroke-width: 8; }
+.mark.sel .vis { stroke-width: 6; fill-opacity: 1; }
+.joint.sel .vis { stroke-width: 6; }
+.joint.line.sel .vis { stroke-width: 11; }
+.no-joints .joints { display: none; }
+
+.tip { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); background: var(--fg); color: var(--ink); font: 600 15px/1.2 var(--font-display); padding: 7px 11px; border-radius: 11px; pointer-events: none; text-align: center; max-width: min(240px, calc(100% - 16px)); box-shadow: 0 6px 18px var(--shadow); }
+.tip.below { transform: translate(-50%, 0); }
+.tip.good { background: var(--good); }
+.tip.bad { background: var(--joint); }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px 15px; box-shadow: 0 10px 28px var(--shadow); }
+.kind { display: inline-block; font: 600 12px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: var(--ink); background: var(--accent); }
+.kind[data-k="Joint"], .kind[data-k="Wrong"] { background: var(--joint); }
+.kind[data-k="Cartilage"], .kind[data-k="Membrane"], .kind[data-k="Answer"] { background: var(--disc); }
+.kind[data-k="Landmark"] { background: var(--carp2); }
+.kind[data-k="Question"] { background: var(--fg); }
+.kind[data-k="Correct"] { background: var(--good); }
+.card h2 { font: 700 1.45rem/1.15 var(--font-display); margin: 8px 0 2px; text-wrap: balance; }
+.sub { color: var(--muted); font-weight: 600; margin: 0; }
+.fact { margin: 8px 0 0; max-width: 60ch; }
+.fact:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.sw.dash { background: transparent; border: 2px dashed var(--muted); }
+
+@media (min-width: 860px) {
+  .layout { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .panel { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); min-width: 0; }
+  .card { position: static; order: 0; padding: 20px 22px; }
+  .card h2 { font-size: 1.9rem; }
+  .stage, .legend { order: 0; }
+  .controls { order: -1; }
+  .count { margin-left: 0; flex-basis: 100%; }
+  #hand { max-height: 88vh; }
+}
+@media (prefers-reduced-motion: reduce) { .part { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Meet the Tib-Fib</h1>
+    <p class="lede" id="lede">Tap any part of a bone or a red joint to see its name. This is a right tibia and fibula seen from the front, as on an AP X-ray: knee at the top, ankle at the bottom, fibula on your left.</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="Meet the Tib-Fib diagram">
+      <div class="viewbar" id="viewbar" role="group" aria-label="X-ray view" hidden></div>
+      <svg id="hand" viewBox="190 30 480 1020" xmlns="http://www.w3.org/2000/svg" aria-label="Unlabelled right tibia and fibula, AP view. Tap a part to see its name."><style>#hand .bone:not(.mark) .vis{stroke-width:4.4}#hand .mark .vis{stroke-width:3}#hand .memb .vis{stroke-width:2.2;stroke-dasharray:2 7}#hand .joint .vis{stroke-width:3}#hand .joint.line .vis{stroke-width:6;stroke-dasharray:3 10}#hand .part.sel .vis{stroke-width:6}#hand .mark.sel .vis{stroke-width:4.5}#hand .joint.sel .vis{stroke-width:4.5}#hand .joint.line.sel .vis{stroke-width:8}
+/* Practice questions: 5 placeholder questions about this body part, new random set on every visit */
+.mcq { display: none !important; }
+.bq { order: 6; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.bq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bq-head h3 { font: 700 1.2rem var(--font-display, 'Fredoka', sans-serif); margin: 0; }
+.bq-intro { margin: 0; color: var(--muted, #B4BFEA); font-size: 14px; }
+.bq-box { background: var(--card, #26356B); border: 1.5px solid var(--line, #3B4C8F); border-radius: 16px; padding: 14px 16px; }
+.bq-n { font: 600 12px var(--font-display, 'Fredoka', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #B4BFEA); }
+.bq-t { margin: 6px 0 10px; font-weight: 700; white-space: pre-line; }
+.bq-opts { display: grid; gap: 8px; }
+.bq-opt { text-align: left; border-radius: 12px; font: 600 15px/1.35 var(--font-body, 'Nunito', sans-serif); padding: 10px 12px; }
+.bq-opt b { font-family: var(--font-display, 'Fredoka', sans-serif); margin-right: 8px; }
+.bq-opt.right { background: var(--good, #4FE0A0); border-color: var(--good, #4FE0A0); color: var(--ink, #18203F); }
+.bq-opt.wrong { background: var(--joint, #FF4D5E); border-color: var(--joint, #FF4D5E); color: var(--ink, #18203F); }
+.bq-opt:disabled { cursor: default; }
+.bq-opt:disabled:not(.right):not(.wrong) { opacity: 0.6; }
+.bq-why { margin: 10px 0 0; color: var(--muted, #B4BFEA); }
+.bq-why:empty { display: none; }
+.bq-score { margin: 0; color: var(--muted, #B4BFEA); font-weight: 600; }
+</style><path class="glove fill" d="M250.0,-60.0 C310.3,-96.7 539.7,-96.7 600.0,-60.0 C660.3,-23.3 612.0,100.0 612.0,160.0 C612.0,220.0 603.7,233.3 600.0,300.0 C596.3,366.7 596.7,483.3 590.0,560.0 C583.3,636.7 568.3,693.3 560.0,760.0 C551.7,826.7 540.0,893.3 540.0,960.0 C540.0,1026.7 600.0,1126.7 560.0,1160.0 C520.0,1193.3 346.7,1193.3 300.0,1160.0 C253.3,1126.7 286.3,1026.7 280.0,960.0 C273.7,893.3 267.0,826.7 262.0,760.0 C257.0,693.3 254.3,636.7 250.0,560.0 C245.7,483.3 238.0,366.7 236.0,300.0 C234.0,233.3 235.7,220.0 238.0,160.0 C240.3,100.0 189.7,-23.3 250.0,-60.0 Z" stroke-width="30"/>
+<g class="part bone memb" data-id="membrane" tabindex="0" role="button"><path class="vis" d="M336.0,330.0 C345.7,300.0 382.0,300.0 392.0,330.0 C402.0,360.0 396.0,455.0 396.0,510.0 C396.0,565.0 395.0,618.3 392.0,660.0 C389.0,701.7 383.0,730.0 378.0,760.0 C373.0,790.0 367.3,826.7 362.0,840.0 C356.7,853.3 350.7,853.3 346.0,840.0 C341.3,826.7 336.7,790.0 334.0,760.0 C331.3,730.0 330.0,701.7 330.0,660.0 C330.0,618.3 333.0,565.0 334.0,510.0 C335.0,455.0 326.3,360.0 336.0,330.0 Z"/></g>
+<g class="part bone hum" data-id="femur" tabindex="0" role="button"><path class="vis" d="M381.2,-150.0 C396.6,-168.0 454.8,-168.0 470.0,-150.0 C485.2,-132.0 470.4,-68.0 472.4,-42.0 C474.4,-16.0 475.4,-8.2 482.0,6.0 C488.6,20.2 501.4,33.2 512.0,43.2 C522.6,53.2 539.0,58.2 545.6,66.0 C552.2,73.8 551.2,82.0 551.6,90.0 C552.0,98.0 551.6,107.2 548.0,114.0 C544.4,120.8 539.0,127.4 530.0,130.8 C521.0,134.2 507.0,135.2 494.0,134.4 C481.0,133.6 461.0,130.2 452.0,126.0 C443.0,121.8 444.5,113.6 440.0,109.2 C435.5,104.8 430.0,99.6 425.0,99.6 C420.0,99.6 414.5,105.0 410.0,109.2 C405.5,113.4 407.0,121.4 398.0,124.8 C389.0,128.2 368.4,130.2 356.0,129.6 C343.6,129.0 331.8,126.6 323.6,121.2 C315.4,115.8 309.8,105.2 306.8,97.2 C303.8,89.2 302.4,81.6 305.6,73.2 C308.8,64.8 316.6,58.0 326.0,46.8 C335.4,35.6 353.4,20.8 362.0,6.0 C370.6,-8.8 374.4,-16.0 377.6,-42.0 C380.8,-68.0 365.8,-132.0 381.2,-150.0 Z"/></g>
+<g class="part bone carp" data-id="talus" tabindex="0" role="button"><path class="vis" d="M366.0,928.0 C377.7,915.0 402.0,921.7 420.0,922.0 C438.0,922.3 463.0,920.3 474.0,930.0 C485.0,939.7 486.7,941.7 486.0,980.0 C485.3,1018.3 487.7,1130.0 470.0,1160.0 C452.3,1190.0 400.0,1186.7 380.0,1160.0 C360.0,1133.3 352.3,1038.7 350.0,1000.0 C347.7,961.3 354.3,941.0 366.0,928.0 Z"/></g>
+<g class="part bone rad" data-id="fibula" tabindex="0" role="button"><path class="vis" d="M298.4,210.0 C301.8,204.8 307.2,195.4 312.8,194.4 C318.4,193.4 327.2,198.8 332.0,204.0 C336.8,209.2 341.0,218.0 341.6,225.6 C342.2,233.2 337.4,238.2 335.6,249.6 C333.8,261.0 330.7,268.9 330.8,294.0 C330.9,319.1 335.5,364.0 336.0,400.0 C336.5,436.0 335.0,466.7 334.0,510.0 C333.0,553.3 330.0,618.3 330.0,660.0 C330.0,701.7 331.3,728.3 334.0,760.0 C336.7,791.7 343.0,825.0 346.0,850.0 C349.0,875.0 352.0,892.3 352.0,910.0 C352.0,927.7 350.3,944.7 346.0,956.0 C341.7,967.3 332.7,977.3 326.0,978.0 C319.3,978.7 310.3,971.3 306.0,960.0 C301.7,948.7 300.3,928.3 300.0,910.0 C299.7,891.7 303.7,875.0 304.0,850.0 C304.3,825.0 303.0,791.7 302.0,760.0 C301.0,728.3 298.3,701.7 298.0,660.0 C297.7,618.3 299.7,553.3 300.0,510.0 C300.3,466.7 300.1,436.0 300.0,400.0 C299.9,364.0 300.7,318.7 299.6,294.0 C298.5,269.3 294.8,263.4 293.6,252.0 C292.4,240.6 291.6,232.6 292.4,225.6 C293.2,218.6 295.0,215.2 298.4,210.0 Z"/></g>
+<g class="part bone mark rad" data-id="fib-head" tabindex="0" role="button"><path class="hit" d="M293.6,225.6 C293.6,219.4 295.2,215.4 298.4,211.2 C301.6,207.0 307.2,201.2 312.8,200.4 C318.4,199.6 327.3,202.2 332.0,206.4 C336.7,210.6 340.4,219.0 341.0,225.6 C341.6,232.2 342.7,242.2 335.6,246.0 C328.5,249.8 305.4,251.8 298.4,248.4 C291.4,245.0 293.6,231.8 293.6,225.6 Z" stroke-width="12"/><path class="vis" d="M293.6,225.6 C293.6,219.4 295.2,215.4 298.4,211.2 C301.6,207.0 307.2,201.2 312.8,200.4 C318.4,199.6 327.3,202.2 332.0,206.4 C336.7,210.6 340.4,219.0 341.0,225.6 C341.6,232.2 342.7,242.2 335.6,246.0 C328.5,249.8 305.4,251.8 298.4,248.4 C291.4,245.0 293.6,231.8 293.6,225.6 Z"/></g>
+<g class="part bone mark rad" data-id="fib-apex" tabindex="0" role="button"><path class="hit" d="M305.6,200.4 C306.4,197.4 310.2,191.0 312.8,190.8 C315.4,190.6 320.4,196.2 321.2,199.2 C322.0,202.2 319.8,207.2 317.6,208.8 C315.4,210.4 310.0,210.2 308.0,208.8 C306.0,207.4 304.8,203.4 305.6,200.4 Z" stroke-width="12"/><path class="vis" d="M305.6,200.4 C306.4,197.4 310.2,191.0 312.8,190.8 C315.4,190.6 320.4,196.2 321.2,199.2 C322.0,202.2 319.8,207.2 317.6,208.8 C315.4,210.4 310.0,210.2 308.0,208.8 C306.0,207.4 304.8,203.4 305.6,200.4 Z"/></g>
+<g class="part bone mark rad" data-id="fib-neck" tabindex="0" role="button"><path class="hit" d="M296.0,250.8 C302.0,246.0 328.4,245.2 334.4,249.6 C340.4,254.0 338.0,272.4 332.0,277.2 C326.0,282.0 304.4,282.8 298.4,278.4 C292.4,274.0 290.0,255.6 296.0,250.8 Z" stroke-width="12"/><path class="vis" d="M296.0,250.8 C302.0,246.0 328.4,245.2 334.4,249.6 C340.4,254.0 338.0,272.4 332.0,277.2 C326.0,282.0 304.4,282.8 298.4,278.4 C292.4,274.0 290.0,255.6 296.0,250.8 Z"/></g>
+<g class="part bone mark rad" data-id="lat-mall" tabindex="0" role="button"><path class="hit" d="M300.0,910.0 C299.7,893.3 296.3,869.0 304.0,860.0 C311.7,851.0 338.0,847.7 346.0,856.0 C354.0,864.3 352.0,893.3 352.0,910.0 C352.0,926.7 350.3,944.7 346.0,956.0 C341.7,967.3 332.7,977.3 326.0,978.0 C319.3,978.7 310.3,971.3 306.0,960.0 C301.7,948.7 300.3,926.7 300.0,910.0 Z" stroke-width="12"/><path class="vis" d="M300.0,910.0 C299.7,893.3 296.3,869.0 304.0,860.0 C311.7,851.0 338.0,847.7 346.0,856.0 C354.0,864.3 352.0,893.3 352.0,910.0 C352.0,926.7 350.3,944.7 346.0,956.0 C341.7,967.3 332.7,977.3 326.0,978.0 C319.3,978.7 310.3,971.3 306.0,960.0 C301.7,948.7 300.3,926.7 300.0,910.0 Z"/></g>
+<g class="part bone uln" data-id="tibia" tabindex="0" role="button"><path class="vis" d="M317.6,157.2 C323.2,151.2 336.6,151.4 350.0,150.0 C363.4,148.6 387.2,150.8 398.0,148.8 C408.8,146.8 411.2,141.4 414.8,138.0 C418.4,134.6 417.8,128.8 419.6,128.4 C421.4,128.0 423.6,135.8 425.6,135.6 C427.6,135.4 429.6,126.8 431.6,127.2 C433.6,127.6 434.2,134.4 437.6,138.0 C441.0,141.6 440.6,146.8 452.0,148.8 C463.4,150.8 491.2,148.6 506.0,150.0 C520.8,151.4 534.6,151.2 540.8,157.2 C547.0,163.2 546.0,175.2 543.2,186.0 C540.4,196.8 532.2,210.0 524.0,222.0 C515.8,234.0 500.6,244.0 494.0,258.0 C487.4,272.0 486.7,282.3 484.4,306.0 C482.1,329.7 481.7,366.0 480.0,400.0 C478.3,434.0 475.7,466.7 474.0,510.0 C472.3,553.3 470.0,618.3 470.0,660.0 C470.0,701.7 470.7,728.3 474.0,760.0 C477.3,791.7 484.3,828.3 490.0,850.0 C495.7,871.7 503.7,876.7 508.0,890.0 C512.3,903.3 516.7,919.0 516.0,930.0 C515.3,941.0 509.0,952.7 504.0,956.0 C499.0,959.3 490.3,956.7 486.0,950.0 C481.7,943.3 485.7,922.7 478.0,916.0 C470.3,909.3 456.3,910.7 440.0,910.0 C423.7,909.3 394.0,913.7 380.0,912.0 C366.0,910.3 359.3,910.3 356.0,900.0 C352.7,889.7 356.3,873.3 360.0,850.0 C363.7,826.7 372.7,791.7 378.0,760.0 C383.3,728.3 389.0,701.7 392.0,660.0 C395.0,618.3 395.7,553.3 396.0,510.0 C396.3,466.7 394.5,434.0 394.0,400.0 C393.5,366.0 395.5,329.7 393.2,306.0 C390.9,282.3 389.2,272.0 380.0,258.0 C370.8,244.0 348.6,234.0 338.0,222.0 C327.4,210.0 319.8,196.8 316.4,186.0 C313.0,175.2 312.0,163.2 317.6,157.2 Z"/></g>
+<g class="part bone mark uln" data-id="tib-lat" tabindex="0" role="button"><path class="hit" d="M318.8,159.6 C323.8,155.2 336.8,153.8 350.0,152.4 C363.2,151.0 388.0,150.2 398.0,151.2 C408.0,152.2 409.0,154.2 410.0,158.4 C411.0,162.6 414.0,172.8 404.0,176.4 C394.0,180.0 364.0,179.6 350.0,180.0 C336.0,180.4 325.2,182.2 320.0,178.8 C314.8,175.4 313.8,164.0 318.8,159.6 Z" stroke-width="12"/><path class="vis" d="M318.8,159.6 C323.8,155.2 336.8,153.8 350.0,152.4 C363.2,151.0 388.0,150.2 398.0,151.2 C408.0,152.2 409.0,154.2 410.0,158.4 C411.0,162.6 414.0,172.8 404.0,176.4 C394.0,180.0 364.0,179.6 350.0,180.0 C336.0,180.4 325.2,182.2 320.0,178.8 C314.8,175.4 313.8,164.0 318.8,159.6 Z"/></g>
+<g class="part bone mark uln" data-id="tib-med" tabindex="0" role="button"><path class="hit" d="M442.4,158.4 C442.4,154.2 441.4,152.2 452.0,151.2 C462.6,150.2 491.4,151.0 506.0,152.4 C520.6,153.8 533.8,155.2 539.6,159.6 C545.4,164.0 546.4,175.4 540.8,178.8 C535.2,182.2 520.8,180.4 506.0,180.0 C491.2,179.6 462.6,180.0 452.0,176.4 C441.4,172.8 442.4,162.6 442.4,158.4 Z" stroke-width="12"/><path class="vis" d="M442.4,158.4 C442.4,154.2 441.4,152.2 452.0,151.2 C462.6,150.2 491.4,151.0 506.0,152.4 C520.6,153.8 533.8,155.2 539.6,159.6 C545.4,164.0 546.4,175.4 540.8,178.8 C535.2,182.2 520.8,180.4 506.0,180.0 C491.2,179.6 462.6,180.0 452.0,176.4 C441.4,172.8 442.4,162.6 442.4,158.4 Z"/></g>
+<g class="part bone mark uln" data-id="eminence" tabindex="0" role="button"><path class="hit" d="M412.4,142.8 C412.6,138.4 417.4,129.4 419.6,128.4 C421.8,127.4 423.6,137.0 425.6,136.8 C427.6,136.6 429.2,126.2 431.6,127.2 C434.0,128.2 439.6,138.2 440.0,142.8 C440.4,147.4 437.6,152.8 434.0,154.8 C430.4,156.8 422.0,156.8 418.4,154.8 C414.8,152.8 412.2,147.2 412.4,142.8 Z" stroke-width="12"/><path class="vis" d="M412.4,142.8 C412.6,138.4 417.4,129.4 419.6,128.4 C421.8,127.4 423.6,137.0 425.6,136.8 C427.6,136.6 429.2,126.2 431.6,127.2 C434.0,128.2 439.6,138.2 440.0,142.8 C440.4,147.4 437.6,152.8 434.0,154.8 C430.4,156.8 422.0,156.8 418.4,154.8 C414.8,152.8 412.2,147.2 412.4,142.8 Z"/></g>
+<g class="part bone mark uln" data-id="tuberosity" tabindex="0" role="button"><path class="hit" d="M422.0,222.0 C427.8,217.0 445.6,214.6 452.0,219.6 C458.4,224.6 461.4,241.6 460.4,252.0 C459.4,262.4 451.4,277.4 446.0,282.0 C440.6,286.6 432.8,285.0 428.0,279.6 C423.2,274.2 418.2,259.2 417.2,249.6 C416.2,240.0 416.2,227.0 422.0,222.0 Z" stroke-width="12"/><path class="vis" d="M422.0,222.0 C427.8,217.0 445.6,214.6 452.0,219.6 C458.4,224.6 461.4,241.6 460.4,252.0 C459.4,262.4 451.4,277.4 446.0,282.0 C440.6,286.6 432.8,285.0 428.0,279.6 C423.2,274.2 418.2,259.2 417.2,249.6 C416.2,240.0 416.2,227.0 422.0,222.0 Z"/></g>
+<g class="part bone mark uln" data-id="ant-border" tabindex="0" role="button"><path class="hit" d="M432.0,430.0 C434.3,391.7 442.3,391.7 444.0,430.0 C445.7,468.3 443.0,605.8 442.0,660.0 C441.0,714.2 440.3,739.2 438.0,755.0 C435.7,770.8 429.3,770.8 428.0,755.0 C426.7,739.2 429.3,714.2 430.0,660.0 C430.7,605.8 429.7,468.3 432.0,430.0 Z" stroke-width="12"/><path class="vis" d="M432.0,430.0 C434.3,391.7 442.3,391.7 444.0,430.0 C445.7,468.3 443.0,605.8 442.0,660.0 C441.0,714.2 440.3,739.2 438.0,755.0 C435.7,770.8 429.3,770.8 428.0,755.0 C426.7,739.2 429.3,714.2 430.0,660.0 C430.7,605.8 429.7,468.3 432.0,430.0 Z"/></g>
+<g class="part bone mark uln" data-id="ib" tabindex="0" role="button"><path class="hit" d="M396.0,440.0 C398.3,403.3 406.3,403.3 408.0,440.0 C409.7,476.7 408.7,607.5 406.0,660.0 C403.3,712.5 396.3,739.2 392.0,755.0 C387.7,770.8 379.7,770.8 380.0,755.0 C380.3,739.2 391.3,712.5 394.0,660.0 C396.7,607.5 393.7,476.7 396.0,440.0 Z" stroke-width="12"/><path class="vis" d="M396.0,440.0 C398.3,403.3 406.3,403.3 408.0,440.0 C409.7,476.7 408.7,607.5 406.0,660.0 C403.3,712.5 396.3,739.2 392.0,755.0 C387.7,770.8 379.7,770.8 380.0,755.0 C380.3,739.2 391.3,712.5 394.0,660.0 C396.7,607.5 393.7,476.7 396.0,440.0 Z"/></g>
+<g class="part bone mark uln" data-id="fib-notch" tabindex="0" role="button"><path class="hit" d="M354.0,856.0 C355.7,847.7 363.7,845.0 366.0,852.0 C368.3,859.0 369.7,889.7 368.0,898.0 C366.3,906.3 358.3,909.0 356.0,902.0 C353.7,895.0 352.3,864.3 354.0,856.0 Z" stroke-width="12"/><path class="vis" d="M354.0,856.0 C355.7,847.7 363.7,845.0 366.0,852.0 C368.3,859.0 369.7,889.7 368.0,898.0 C366.3,906.3 358.3,909.0 356.0,902.0 C353.7,895.0 352.3,864.3 354.0,856.0 Z"/></g>
+<g class="part bone mark uln" data-id="plafond" tabindex="0" role="button"><path class="hit" d="M370.0,902.0 C372.0,900.7 368.3,905.7 380.0,906.0 C391.7,906.3 424.0,903.3 440.0,904.0 C456.0,904.7 470.0,907.0 476.0,910.0 C482.0,913.0 482.0,921.0 476.0,922.0 C470.0,923.0 456.0,916.7 440.0,916.0 C424.0,915.3 392.0,918.3 380.0,918.0 C368.0,917.7 369.7,916.7 368.0,914.0 C366.3,911.3 368.0,903.3 370.0,902.0 Z" stroke-width="12"/><path class="vis" d="M370.0,902.0 C372.0,900.7 368.3,905.7 380.0,906.0 C391.7,906.3 424.0,903.3 440.0,904.0 C456.0,904.7 470.0,907.0 476.0,910.0 C482.0,913.0 482.0,921.0 476.0,922.0 C470.0,923.0 456.0,916.7 440.0,916.0 C424.0,915.3 392.0,918.3 380.0,918.0 C368.0,917.7 369.7,916.7 368.0,914.0 C366.3,911.3 368.0,903.3 370.0,902.0 Z"/></g>
+<g class="part bone mark uln" data-id="med-mall" tabindex="0" role="button"><path class="hit" d="M486.0,892.0 C490.7,886.7 503.0,883.7 508.0,890.0 C513.0,896.3 516.7,919.0 516.0,930.0 C515.3,941.0 509.0,952.7 504.0,956.0 C499.0,959.3 490.0,955.7 486.0,950.0 C482.0,944.3 480.0,931.7 480.0,922.0 C480.0,912.3 481.3,897.3 486.0,892.0 Z" stroke-width="12"/><path class="vis" d="M486.0,892.0 C490.7,886.7 503.0,883.7 508.0,890.0 C513.0,896.3 516.7,919.0 516.0,930.0 C515.3,941.0 509.0,952.7 504.0,956.0 C499.0,959.3 490.0,955.7 486.0,950.0 C482.0,944.3 480.0,931.7 480.0,922.0 C480.0,912.3 481.3,897.3 486.0,892.0 Z"/></g>
+<g class="face" aria-hidden="true"><circle class="eye" cx="421.0" cy="560.0" r="8.8"/><circle class="shine" cx="424.1" cy="556.9" r="3.1"/><circle class="shine" cx="418.4" cy="563.1" r="1.5"/><circle class="eye" cx="451.0" cy="560.0" r="8.8"/><circle class="shine" cx="454.0" cy="556.9" r="3.1"/><circle class="shine" cx="448.3" cy="563.1" r="1.5"/><path class="mouth" d="M427.2,575.0 Q436.0,577.2 444.8,575.0 Q443.5,588.2 436.0,589.0 Q428.5,588.2 427.2,575.0 Z"/><path class="tongue" d="M430.7,584.2 Q436.0,580.2 441.3,584.2 Q439.5,587.7 436.0,588.2 Q432.5,587.7 430.7,584.2 Z"/><ellipse class="cheek" cx="407.0" cy="573.2" rx="7.5" ry="4.8"/><ellipse class="cheek" cx="465.0" cy="573.2" rx="7.5" ry="4.8"/></g>
+<g class="joints"><g class="part joint line" data-id="kj-lat" tabindex="0" role="button"><path class="hit" d="M320.0,140.4 C327.0,140.6 347.8,142.4 362.0,141.6 C376.2,140.8 398.0,136.6 405.2,135.6" stroke-width="30"/><path class="vis" d="M320.0,140.4 C327.0,140.6 347.8,142.4 362.0,141.6 C376.2,140.8 398.0,136.6 405.2,135.6"/></g>
+<g class="part joint line" data-id="kj-med" tabindex="0" role="button"><path class="hit" d="M444.8,140.4 C453.0,141.0 478.0,143.6 494.0,144.0 C510.0,144.4 533.0,143.0 540.8,142.8" stroke-width="30"/><path class="vis" d="M444.8,140.4 C453.0,141.0 478.0,143.6 494.0,144.0 C510.0,144.4 533.0,143.0 540.8,142.8"/></g>
+<g class="part joint" data-id="ptf" tabindex="0" role="button"><circle class="hit" cx="339.2" cy="214.8" r="13"/><circle class="vis" cx="339.2" cy="214.8" r="7"/></g>
+<g class="part joint" data-id="dtf" tabindex="0" role="button"><circle class="hit" cx="354.0" cy="876.0" r="13"/><circle class="vis" cx="354.0" cy="876.0" r="7"/></g>
+<g class="part joint line" data-id="ankle" tabindex="0" role="button"><path class="hit" d="M352.0,924.0 C363.3,922.8 398.3,916.7 420.0,917.0 C441.7,917.3 471.7,924.5 482.0,926.0" stroke-width="30"/><path class="vis" d="M352.0,924.0 C363.3,922.8 398.3,916.7 420.0,917.0 C441.7,917.3 471.7,924.5 482.0,926.0"/></g></g></svg>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <div class="panel">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Mode">
+          <button type="button" id="mode-explore" aria-pressed="true">Explore</button>
+          <button type="button" id="mode-quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <button type="button" id="toggle-joints" aria-pressed="true">Joints shown</button>
+        <button type="button" id="reset">Start over</button>
+        <span class="count" id="count"></span>
+      </div>
+
+      <article class="card" id="card" aria-live="polite">
+        <span class="kind" id="kind" data-k="Bone">Bone</span>
+        <h2 id="name">Tap a part of the drawing</h2>
+        <p class="sub" id="sub">Its name appears here.</p>
+        <p class="fact" id="fact"></p>
+        <div class="actions" id="actions" hidden>
+          <button type="button" id="show-me">Show me</button>
+          <button type="button" id="next" class="primary">Next</button>
+        </div>
+      </article>
+
+      <ul class="legend" aria-label="Color coding">
+        <li><span class="sw" style="background:var(--fore2)"></span>Tibia</li>
+        <li><span class="sw" style="background:var(--fore)"></span>Fibula</li>
+        <li><span class="sw" style="background:var(--fore-l)"></span>Landmarks</li>
+        <li><span class="sw" style="background:var(--hum)"></span>Femur</li>
+        <li><span class="sw" style="background:var(--carp)"></span>Talus</li>
+        <li><span class="sw" style="background:var(--disc)"></span>Membrane</li>
+        <li><span class="sw" style="background:var(--joint)"></span>Joints</li>
+      </ul>
+    
+      <section class="bq" id="bq" aria-label="Practice questions">
+        <div class="bq-head"><h3>Practice questions</h3><button type="button" id="bq-new">New questions</button></div>
+        <p class="bq-intro" id="bq-intro"></p>
+        <div id="bq-list"></div>
+        <p class="bq-score" id="bq-score" aria-live="polite"></p>
+      </section>
+</div>
+  </div>
+</main>
+
+<script>
+const PARTS = {"membrane": {"k": "Membrane", "n": "Interosseous membrane", "s": "Interosseous membrane", "sub": "Between the shafts of the tibia and fibula", "f": "A sheet of fibrous tissue that joins the shafts of the tibia and fibula along their length."}, "femur": {"k": "Bone", "n": "Femur", "s": "Femur", "sub": "Thigh bone · shown for context", "f": "The thigh bone. Its two condyles sit on the top of the tibia to form the knee."}, "talus": {"k": "Bone", "n": "Talus", "s": "Talus", "sub": "Ankle bone · shown for context", "f": "The tarsal bone under the tibia. Its domed top fits into the socket made by the tibia and the two malleoli."}, "fibula": {"k": "Bone", "n": "Fibula", "s": "Fibula", "sub": "Shaft (body) of the fibula", "f": "The thin outer bone of the leg. It carries little weight but anchors muscles and forms the outer wall of the ankle."}, "fib-head": {"k": "Landmark", "n": "Head of the fibula", "s": "Head of fibula", "sub": "Fibula · top end", "f": "The knob at the top of the fibula. It meets the lateral condyle of the tibia."}, "fib-apex": {"k": "Landmark", "n": "Apex of the head of the fibula", "s": "Apex of fibular head", "sub": "Fibula · tip of the head", "f": "The pointed tip of the head of the fibula, also called its styloid process."}, "fib-neck": {"k": "Landmark", "n": "Neck of the fibula", "s": "Neck of fibula", "sub": "Fibula · below the head", "f": "The narrow part just below the head of the fibula. The common fibular (peroneal) nerve winds around it."}, "lat-mall": {"k": "Landmark", "n": "Lateral malleolus", "s": "Lateral malleolus", "sub": "Fibula · outer ankle bump", "f": "The bump on the outer side of the ankle, at the lower end of the fibula. It reaches lower than the medial malleolus."}, "tibia": {"k": "Bone", "n": "Tibia", "s": "Tibia", "sub": "Shaft (body) of the tibia", "f": "The shin bone, the larger of the two leg bones. It carries the body's weight from the knee to the ankle."}, "tib-lat": {"k": "Landmark", "n": "Lateral condyle of the tibia", "s": "Lateral tibial condyle", "sub": "Tibia · outer half of the top", "f": "The outer half of the top of the tibia. Its upper surface meets the lateral condyle of the femur."}, "tib-med": {"k": "Landmark", "n": "Medial condyle of the tibia", "s": "Medial tibial condyle", "sub": "Tibia · inner half of the top", "f": "The inner half of the top of the tibia. Its upper surface meets the medial condyle of the femur."}, "eminence": {"k": "Landmark", "n": "Intercondylar eminence", "s": "Intercondylar eminence", "sub": "Tibia · between the condyles", "f": "The raised ridge between the two tibial condyles. Also called the tibial spine."}, "tuberosity": {"k": "Landmark", "n": "Tibial tuberosity", "s": "Tibial tuberosity", "sub": "Tibia · front, below the knee", "f": "The bump on the front of the tibia just below the knee. The patellar ligament attaches here."}, "ant-border": {"k": "Landmark", "n": "Anterior border of the tibia", "s": "Anterior border (shin)", "sub": "Tibia · front edge of the shaft", "f": "The sharp front edge of the tibia, the shin. It lies just under the skin."}, "ib": {"k": "Landmark", "n": "Interosseous border of the tibia", "s": "Interosseous border (tibia)", "sub": "Tibia · outer edge of the shaft", "f": "The outer edge of the tibial shaft, facing the fibula. The interosseous membrane attaches here."}, "fib-notch": {"k": "Landmark", "n": "Fibular notch of the tibia", "s": "Fibular notch", "sub": "Tibia · lower end, outer side", "f": "A shallow hollow on the outer side of the lower tibia. The fibula sits in it."}, "plafond": {"k": "Landmark", "n": "Inferior articular surface of the tibia", "s": "Tibial plafond", "sub": "Tibia · lower end", "f": "The smooth lower surface of the tibia that sits on the talus. Also called the tibial plafond."}, "med-mall": {"k": "Landmark", "n": "Medial malleolus", "s": "Medial malleolus", "sub": "Tibia · inner ankle bump", "f": "The bump on the inner side of the ankle, at the lower end of the tibia."}, "kj-lat": {"k": "Joint", "n": "Femorotibial (knee) joint", "s": "Knee joint", "sub": "Knee · outer compartment", "f": "The main joint of the knee, between the condyles of the femur and the top of the tibia."}, "kj-med": {"k": "Joint", "n": "Femorotibial (knee) joint", "s": "Knee joint", "sub": "Knee · inner compartment", "f": "The main joint of the knee, between the condyles of the femur and the top of the tibia."}, "ptf": {"k": "Joint", "n": "Proximal tibiofibular joint", "s": "Proximal tibiofibular joint", "sub": "Head of the fibula and lateral tibial condyle", "f": "A small joint between the head of the fibula and the lateral condyle of the tibia. Also called the superior tibiofibular joint."}, "dtf": {"k": "Joint", "n": "Distal tibiofibular joint", "s": "Distal tibiofibular joint", "sub": "Lower fibula and fibular notch of the tibia", "f": "A fibrous joint, a syndesmosis, that binds the lower ends of the tibia and fibula together above the ankle."}, "ankle": {"k": "Joint", "n": "Ankle (talocrural) joint", "s": "Ankle joint", "sub": "Tibia, fibula and talus", "f": "The hinge joint between the leg and the foot. The tibia and the two malleoli form a socket, the mortise, around the talus."}};
+const IDS = Object.keys(PARTS);
+const TOTAL = IDS.length;
+const ROUND = 10;
+const VIEWS = [];   // [key, label] pairs; empty when the page has a single drawing
+const hand = document.getElementById('hand');
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const el = id => document.getElementById(id);
+const nodeOf = id => hand.querySelector('[data-id="' + id + '"]');
+let view = null;
+let mode = 'explore';
+let jointsOn = true;
+let current = null;
+let found = new Set();
+let quiz = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('tibfib-found') || '[]');
+  found = new Set(saved.filter(id => PARTS[id]));
+} catch (e) {}
+function save() {
+  try { localStorage.setItem('tibfib-found', JSON.stringify([...found])); } catch (e) {}
+}
+
+/* ---------- views ---------- */
+function showView(v) {
+  if (!v || !VIEWS.length || v === view) return;
+  view = v;
+  hand.querySelectorAll('.view').forEach(g => { g.style.display = g.dataset.view === v ? '' : 'none'; });
+  el('viewbar').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+}
+function buildViewBar() {
+  if (!VIEWS.length) return;
+  const bar = el('viewbar');
+  bar.hidden = false;
+  VIEWS.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.view = key;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      showView(key);
+      if (mode === 'explore') exploreIdle(); else clearSelection();
+    });
+    bar.appendChild(b);
+  });
+  showView(VIEWS[0][0]);
+}
+
+/* ---------- shared display ---------- */
+function showCount() {
+  let html;
+  if (mode === 'explore') html = 'Found <b>' + found.size + '</b> of ' + TOTAL;
+  else if (quiz.over) html = 'Score <b>' + quiz.score + '</b> of ' + quiz.ids.length;
+  else html = 'Score <b>' + quiz.score + '</b> · question ' + (quiz.i + 1) + ' of ' + quiz.ids.length;
+  el('count').innerHTML = html;
+}
+function setCard(tag, tone, name, sub, fact) {
+  el('kind').textContent = tag;
+  el('kind').dataset.k = tone;
+  el('name').textContent = name;
+  el('sub').textContent = sub;
+  el('fact').textContent = fact;
+}
+function setActions(showMe, nextLabel) {
+  el('show-me').hidden = !showMe;
+  el('next').hidden = !nextLabel;
+  if (nextLabel) el('next').textContent = nextLabel;
+  el('actions').hidden = !showMe && !nextLabel;
+}
+function placeTip(node) {
+  const r = node.querySelector('.vis').getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  tip.hidden = false;
+  const half = tip.offsetWidth / 2 + 8;
+  let x = r.left + r.width / 2 - s.left;
+  x = Math.max(half, Math.min(s.width - half, x));
+  const above = r.top - s.top - 10;
+  const below = above < tip.offsetHeight + 6;
+  tip.classList.toggle('below', below);
+  tip.style.left = x + 'px';
+  tip.style.top = (below ? r.bottom - s.top + 10 : above) + 'px';
+}
+function highlight(id, tone) {
+  showView(PARTS[id].v);
+  const node = nodeOf(id);
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  node.classList.add('sel');
+  hand.classList.add('has-sel');
+  current = id;
+  tip.textContent = PARTS[id].s;
+  tip.classList.toggle('good', tone === 'good');
+  tip.classList.toggle('bad', tone === 'bad');
+  placeTip(node);
+}
+function clearSelection() {
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  hand.classList.remove('has-sel');
+  tip.hidden = true;
+  current = null;
+}
+
+/* ---------- explore ---------- */
+function explore(id, countIt = true) {
+  const p = PARTS[id];
+  highlight(id);
+  setCard(p.k, p.k, p.n, p.sub, p.f);
+  if (countIt) { found.add(id); save(); }
+  showCount();
+}
+function exploreIdle() {
+  clearSelection();
+  setCard('Bone', 'Bone', 'Tap a part of the drawing', 'Its name appears here. Tap the same spot again to see the part underneath.', '');
+  setActions(false, null);
+  showCount();
+}
+
+/* ---------- quiz ---------- */
+function startRound() {
+  const isJoint = id => PARTS[id].k === 'Joint' || PARTS[id].k === 'Suture';
+  const pool = IDS.filter(id => !PARTS[id].noquiz && (jointsOn || !isJoint(id)));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const seen = new Set();
+  const uniq = pool.filter(id => !seen.has(PARTS[id].n) && seen.add(PARTS[id].n));
+  quiz = { ids: uniq.slice(0, ROUND), i: 0, score: 0, missed: [], first: true, done: false, over: false };
+  ask();
+}
+/* Same name more than once in one view: the question says where, and only that one counts. */
+const DUP = (() => {
+  const g = {};
+  IDS.forEach(id => { const k = (PARTS[id].v || '') + '|' + PARTS[id].n; (g[k] = g[k] || new Set()).add(PARTS[id].sub); });
+  const d = {};
+  IDS.forEach(id => { if (g[(PARTS[id].v || '') + '|' + PARTS[id].n].size > 1) d[id] = true; });
+  return d;
+})();
+function where(id) {
+  const s = PARTS[id].sub || '';
+  const i = s.indexOf(' · ');
+  return i >= 0 ? s.slice(i + 3) : s;
+}
+function qLabel(id) { return DUP[id] ? PARTS[id].n + ' (' + where(id) + ')' : PARTS[id].n; }
+function tapLabel(id) { return DUP[id] ? PARTS[id].s + ' (' + where(id) + ')' : PARTS[id].s; }
+function isRight(id, target) {
+  if (id === target) return true;
+  if (PARTS[id].n !== PARTS[target].n) return false;
+  return !DUP[target] || PARTS[id].sub === PARTS[target].sub;
+}
+function ask() {
+  clearSelection();
+  quiz.first = true;
+  quiz.done = false;
+  const t = quiz.ids[quiz.i];
+  if (typeof showView === 'function' && PARTS[t].v) showView(PARTS[t].v);
+  setCard('Question ' + (quiz.i + 1) + ' of ' + quiz.ids.length, 'Question', qLabel(t), 'Tap it on the drawing.', '');
+  setActions(false, null);
+  showCount();
+}
+function nextLabel() {
+  return quiz.i === quiz.ids.length - 1 ? 'See results' : 'Next';
+}
+function miss() {
+  if (quiz.first) { quiz.first = false; quiz.missed.push(quiz.ids[quiz.i]); }
+}
+function answer(id, stack) {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  if (!isRight(id, target) && stack) { const hit = stack.find(s => isRight(s, target)); if (hit) id = hit; }
+  if (isRight(id, target)) {
+    quiz.done = true;
+    if (quiz.first) quiz.score++;
+    highlight(id, 'good');
+    setCard(quiz.first ? 'Correct' : 'Got it', 'Correct', qLabel(target), p.sub, p.f);
+    setActions(false, nextLabel());
+  } else {
+    miss();
+    highlight(id, 'bad');
+    const same = PARTS[id].n === p.n;
+    setCard('Try again', 'Wrong', qLabel(target),
+      (same ? 'Right structure, wrong one. You tapped the one at ' + where(id) + '.' : 'Not quite. You tapped: ' + tapLabel(id) + '.'), '');
+    setActions(true, null);
+  }
+  showCount();
+}
+function showAnswer() {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  miss();
+  quiz.done = true;
+  highlight(target);
+  setCard('Answer', 'Answer', qLabel(target), p.sub, p.f);
+  setActions(false, nextLabel());
+}
+function next() {
+  if (quiz.over) { startRound(); return; }
+  quiz.i++;
+  if (quiz.i < quiz.ids.length) { ask(); return; }
+  quiz.over = true;
+  quiz.i = quiz.ids.length - 1;
+  clearSelection();
+  const review = quiz.missed.length
+    ? 'Review these: ' + quiz.missed.map(id => tapLabel(id)).join('; ') + '.'
+    : 'Every one right on the first try.';
+  setCard('Round complete', 'Bone', 'You got ' + quiz.score + ' of ' + quiz.ids.length + ' on the first try', review, '');
+  setActions(false, 'New round');
+  showCount();
+}
+
+/* ---------- controls ---------- */
+function setMode(m) {
+  mode = m;
+  el('mode-explore').setAttribute('aria-pressed', String(m === 'explore'));
+  el('mode-quiz').setAttribute('aria-pressed', String(m === 'quiz'));
+  el('reset').textContent = m === 'quiz' ? 'New round' : 'Start over';
+  el('lede').textContent = m === 'quiz'
+    ? "Find each part the card names. Ten questions a round. Right tibia and fibula, AP view: fibula on your left."
+    : "Tap any part of a bone or a red joint to see its name. This is a right tibia and fibula seen from the front, as on an AP X-ray: knee at the top, ankle at the bottom, fibula on your left.";
+  if (m === 'quiz') startRound(); else exploreIdle();
+}
+/* Every part stacked under the tapped point, top first. A bone covered by its own landmarks is still found:
+   in Explore, tapping the same spot again steps down to the part underneath; in the quiz, a tap counts if the
+   asked part lies under the finger. */
+function partsAt(x, y) {
+  const ids = [];
+  document.elementsFromPoint(x, y).forEach(e => {
+    const p = e.closest && e.closest('#hand .part');
+    if (p && !ids.includes(p.dataset.id)) ids.push(p.dataset.id);
+  });
+  return ids;
+}
+hand.addEventListener('click', e => {
+  const node = e.target.closest('.part');
+  const stack = node ? partsAt(e.clientX, e.clientY) : [];
+  if (mode === 'quiz') { if (node) answer(node.dataset.id, stack); return; }
+  if (!node) { exploreIdle(); return; }
+  const i = stack.indexOf(current);
+  explore(i >= 0 && stack.length > 1 ? stack[(i + 1) % stack.length] : node.dataset.id);
+});
+hand.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const node = e.target.closest('.part');
+  if (!node) return;
+  e.preventDefault();
+  if (mode === 'quiz') answer(node.dataset.id); else explore(node.dataset.id);
+});
+function labelParts() {
+  hand.querySelectorAll('.part').forEach(n => {
+    n.setAttribute('aria-label', mode === 'quiz' ? 'Part of the drawing' : PARTS[n.dataset.id].n);
+  });
+}
+el('mode-explore').addEventListener('click', () => { setMode('explore'); labelParts(); });
+el('mode-quiz').addEventListener('click', () => { setMode('quiz'); labelParts(); });
+el('show-me').addEventListener('click', showAnswer);
+el('next').addEventListener('click', next);
+el('toggle-joints').addEventListener('click', e => {
+  jointsOn = !jointsOn;
+  e.currentTarget.setAttribute('aria-pressed', String(jointsOn));
+  e.currentTarget.textContent = jointsOn ? 'Joints shown' : 'Joints hidden';
+  hand.classList.toggle('no-joints', !jointsOn);
+  if (mode === 'quiz') startRound();
+  else if (!jointsOn && current && PARTS[current].k === 'Joint') exploreIdle();
+});
+el('reset').addEventListener('click', () => {
+  if (mode === 'quiz') { startRound(); return; }
+  found = new Set();
+  save();
+  exploreIdle();
+});
+window.addEventListener('resize', () => { if (current) placeTip(nodeOf(current)); });
+
+/* A link ending in #quiz opens straight into the quiz. Otherwise open with one part named,
+   so the first view shows what a tap does. */
+requestAnimationFrame(() => {
+  buildViewBar();
+  if (location.hash === '#quiz') setMode('quiz');
+  else { showCount(); explore('tuberosity', false); }
+  labelParts();
+});
+const BANK = [{"id": "SAMPLE-meet-the-tib-fib-01", "t": "Sample question 1 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 1. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-02", "t": "Sample question 2 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 2. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-03", "t": "Sample question 3 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 3. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-04", "t": "Sample question 4 about the tib-fib. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 4. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-05", "t": "Sample question 5 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 5. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-06", "t": "Sample question 6 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 6. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-07", "t": "Sample question 7 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 7. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-08", "t": "Sample question 8 about the tib-fib. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 8. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-09", "t": "Sample question 9 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 9. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-tib-fib-10", "t": "Sample question 10 about the tib-fib. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 10. Replace with reviewed content in the real application."}];
+const BQ_INTRO = "Extra practice on the tibia and fibula: five synthetic placeholder questions (sample content only), picked at random each time you open this page.";
+
+/* ---------- practice questions from the synthetic placeholder set ---------- */
+{
+  const N = Math.min(5, BANK.length);
+  const deck = BANK.map((_, i) => i);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  let pos = 0, right = 0, done = 0;
+  const list = document.getElementById('bq-list');
+  function deal() {
+    if (pos + N > deck.length) pos = 0;
+    const set = deck.slice(pos, pos + N); pos += N;
+    right = 0; done = 0;
+    list.innerHTML = '';
+    document.getElementById('bq-score').textContent = '';
+    set.forEach((qi, n) => {
+      const q = BANK[qi];
+      const box = document.createElement('div'); box.className = 'bq-box';
+      const num = document.createElement('div'); num.className = 'bq-n'; num.textContent = 'Question ' + (n + 1) + ' of ' + N;
+      const t = document.createElement('p'); t.className = 'bq-t'; t.textContent = q.t;
+      const opts = document.createElement('div'); opts.className = 'bq-opts';
+      const why = document.createElement('p'); why.className = 'bq-why';
+      q.o.forEach((o, k) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'bq-opt';
+        const L = document.createElement('b'); L.textContent = 'ABCD'[k];
+        b.append(L, document.createTextNode(o));
+        b.addEventListener('click', () => {
+          const btns = [...opts.children];
+          btns.forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add('right'); });
+          const ok = k === q.a;
+          if (!ok) b.classList.add('wrong');
+          why.textContent = (ok ? 'Correct. ' : 'Not quite. The answer is ' + 'ABCD'[q.a] + '. ') + q.w + ' (Sample item ' + q.id + ')';
+          done++; if (ok) right++;
+          if (done === N) document.getElementById('bq-score').textContent = 'You got ' + right + ' of ' + N + ' right. Tap New questions for another set.';
+        });
+        opts.appendChild(b);
+      });
+      box.append(num, t, opts, why);
+      list.appendChild(box);
+    });
+  }
+  document.getElementById('bq-intro').textContent = BQ_INTRO;
+  document.getElementById('bq-new').addEventListener('click', deal);
+  deal();
+}
+function renderMCQ() {}
+</script>
+
+</body></html>

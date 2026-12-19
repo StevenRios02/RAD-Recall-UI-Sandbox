@@ -1,0 +1,564 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Meet the Forearm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: one study card. The hand is the stage; the name of the tapped part (or the quiz question)
+   sits in a card that stays in reach: pinned to the bottom on phones, beside the hand on wide screens.
+   Single dark look on purpose, to match the course's navy "Meet the Hand" poster and page. */
+:root {
+  color-scheme: dark;
+  --bg: #141C3F;
+  --stage: #1E2B57;
+  --card: #26356B;
+  --line: #3B4C8F;
+  --fg: #F4F6FF;
+  --muted: #B4BFEA;
+  --ink: #18203F;
+  --glove: #FBD3BF;
+  --phal: #F7941D;
+  --phal2: #FFD23F;
+  --meta: #4A90E2;
+  --carp: #3DBE7B;
+  --carp2: #A6EBC4;
+  --hook: #2A9A60;
+  --fore: #F58BB5;
+  --disc: #BFE6F5;
+  --hum: #A78BFA;
+  --hum-l: #DDD2FF;
+  --fore-l: #FFD3E4;
+  --fore2: #E96AA2;
+  --fore2-l: #FFC1DA;
+  --ctx: #C8D3F0;
+  --ctx-l: #E9EEFB;
+  --joint: #FF4D5E;
+  --joint-ring: #FFFFFF;
+  --accent: #FFD23F;
+  --good: #4FE0A0;
+  --eye: #2A1D1A;
+  --mouth: #7A2E3A;
+  --blush: #FF6F8E;
+  --shadow: rgba(8, 12, 32, 0.55);
+  --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+html, body { background: var(--bg); }
+body { color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.layout { display: flex; flex-direction: column; gap: 14px; }
+.panel { display: contents; }
+
+.controls { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stage { order: 2; position: relative; background: var(--stage); border-radius: 22px; overflow: hidden; }
+.card { order: 3; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.legend { order: 4; }
+
+button { font: 600 15px var(--font-display); color: var(--fg); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, .part:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#toggle-joints[aria-pressed="true"] { background: var(--joint); border-color: var(--joint); color: var(--ink); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.modes { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.modes button { border: 0; background: transparent; padding: 7px 18px; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.count { margin-left: auto; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.count b { color: var(--fg); }
+
+#hand { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.glove { fill: none; stroke: var(--glove); stroke-linecap: round; stroke-linejoin: round; }
+.glove.fill { fill: var(--glove); }
+.part { cursor: pointer; outline: none; transition: opacity 0.15s ease; }
+.part .hit { fill: transparent; stroke: transparent; pointer-events: all; }
+.bone .vis { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.phal .vis { fill: var(--phal); }
+.phal2 .vis { fill: var(--phal2); }
+.meta .vis { fill: var(--meta); }
+.carp .vis { fill: var(--carp); }
+.pisi .vis { fill: var(--carp2); stroke-dasharray: 9 7; }
+.fore .vis { fill: var(--fore); }
+.disc .vis { fill: var(--disc); stroke-width: 5; }
+.hum .vis { fill: var(--hum); }
+.rad .vis { fill: var(--fore); }
+.uln .vis { fill: var(--fore2); }
+.ctx .vis { fill: var(--ctx); }
+.memb .vis { fill: var(--disc); fill-opacity: 0.9; stroke-width: 3; stroke-dasharray: 3 9; }
+.mark .vis { stroke-width: 4; }
+.mark.hum .vis { fill: var(--hum-l); }
+.mark.rad .vis { fill: var(--fore-l); }
+.mark.uln .vis { fill: var(--fore2-l); }
+.mark.ctx .vis { fill: var(--ctx-l); }
+.mark.back .vis { stroke-dasharray: 9 7; fill-opacity: 0.6; }
+.cap { font: 600 34px var(--font-display); fill: var(--muted); }
+.cap.small { font-size: 24px; font-weight: 500; }
+.hook { fill: var(--hook); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 6 5; pointer-events: none; }
+.joint .vis { fill: var(--joint); stroke: var(--joint-ring); stroke-width: 4; }
+.joint.line .vis { fill: none; stroke: var(--joint); stroke-width: 8; stroke-dasharray: 4 14; stroke-linecap: round; }
+.joint.line .hit { fill: none; }
+.face { pointer-events: none; }
+.eye { fill: var(--eye); } .shine { fill: var(--joint-ring); }
+.mouth { fill: var(--mouth); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.tongue { fill: var(--blush); } .cheek { fill: var(--blush); opacity: 0.75; }
+.has-sel .part:not(.sel) { opacity: 0.55; }
+.has-sel .face { opacity: 0.5; }
+.part.sel .vis { stroke-width: 8; }
+.mark.sel .vis { stroke-width: 6; fill-opacity: 1; }
+.joint.sel .vis { stroke-width: 6; }
+.joint.line.sel .vis { stroke-width: 11; }
+.no-joints .joints { display: none; }
+
+.tip { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); background: var(--fg); color: var(--ink); font: 600 15px/1.2 var(--font-display); padding: 7px 11px; border-radius: 11px; pointer-events: none; text-align: center; max-width: min(240px, calc(100% - 16px)); box-shadow: 0 6px 18px var(--shadow); }
+.tip.below { transform: translate(-50%, 0); }
+.tip.good { background: var(--good); }
+.tip.bad { background: var(--joint); }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px 15px; box-shadow: 0 10px 28px var(--shadow); }
+.kind { display: inline-block; font: 600 12px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: var(--ink); background: var(--accent); }
+.kind[data-k="Joint"], .kind[data-k="Wrong"] { background: var(--joint); }
+.kind[data-k="Cartilage"], .kind[data-k="Membrane"], .kind[data-k="Answer"] { background: var(--disc); }
+.kind[data-k="Landmark"] { background: var(--carp2); }
+.kind[data-k="Question"] { background: var(--fg); }
+.kind[data-k="Correct"] { background: var(--good); }
+.card h2 { font: 700 1.45rem/1.15 var(--font-display); margin: 8px 0 2px; text-wrap: balance; }
+.sub { color: var(--muted); font-weight: 600; margin: 0; }
+.fact { margin: 8px 0 0; max-width: 60ch; }
+.fact:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.sw.dash { background: transparent; border: 2px dashed var(--muted); }
+
+@media (min-width: 860px) {
+  .layout { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .panel { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); min-width: 0; }
+  .card { position: static; order: 0; padding: 20px 22px; }
+  .card h2 { font-size: 1.9rem; }
+  .stage, .legend { order: 0; }
+  .controls { order: -1; }
+  .count { margin-left: 0; flex-basis: 100%; }
+  #hand { max-height: 88vh; }
+}
+@media (prefers-reduced-motion: reduce) { .part { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Meet the Forearm</h1>
+    <p class="lede" id="lede">Tap any part of a bone or a red joint to see its name. This is a right forearm, AP view with the palm forward, shown the way the X-ray is displayed: hand at the top, elbow at the bottom, radius on your right.</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="Meet the Forearm diagram">
+      <svg id="hand" viewBox="30 50 500 1085" xmlns="http://www.w3.org/2000/svg" aria-label="Unlabelled right forearm, AP view, hand at the top. Tap a part to see its name."><style>#hand .bone .vis{stroke-width:4.2}#hand .mark .vis{stroke-width:3}#hand .disc .vis{stroke-width:3.4}#hand .memb .vis{stroke-width:2.2;stroke-dasharray:2 7}#hand .pisi .vis{stroke-dasharray:none}#hand .mark.back .vis{stroke-dasharray:6 5}#hand .joint .vis{stroke-width:3}#hand .joint.line .vis{stroke-width:6;stroke-dasharray:3 10}#hand .part.sel .vis{stroke-width:6}#hand .mark.sel .vis{stroke-width:4.5}#hand .joint.sel .vis{stroke-width:4.5}#hand .joint.line.sel .vis{stroke-width:8}
+/* Practice questions: 5 placeholder questions about this body part, new random set on every visit */
+.mcq { display: none !important; }
+.bq { order: 6; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.bq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bq-head h3 { font: 700 1.2rem var(--font-display, 'Fredoka', sans-serif); margin: 0; }
+.bq-intro { margin: 0; color: var(--muted, #B4BFEA); font-size: 14px; }
+.bq-box { background: var(--card, #26356B); border: 1.5px solid var(--line, #3B4C8F); border-radius: 16px; padding: 14px 16px; }
+.bq-n { font: 600 12px var(--font-display, 'Fredoka', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #B4BFEA); }
+.bq-t { margin: 6px 0 10px; font-weight: 700; white-space: pre-line; }
+.bq-opts { display: grid; gap: 8px; }
+.bq-opt { text-align: left; border-radius: 12px; font: 600 15px/1.35 var(--font-body, 'Nunito', sans-serif); padding: 10px 12px; }
+.bq-opt b { font-family: var(--font-display, 'Fredoka', sans-serif); margin-right: 8px; }
+.bq-opt.right { background: var(--good, #4FE0A0); border-color: var(--good, #4FE0A0); color: var(--ink, #18203F); }
+.bq-opt.wrong { background: var(--joint, #FF4D5E); border-color: var(--joint, #FF4D5E); color: var(--ink, #18203F); }
+.bq-opt:disabled { cursor: default; }
+.bq-opt:disabled:not(.right):not(.wrong) { opacity: 0.6; }
+.bq-why { margin: 10px 0 0; color: var(--muted, #B4BFEA); }
+.bq-why:empty { display: none; }
+.bq-score { margin: 0; color: var(--muted, #B4BFEA); font-weight: 600; }
+</style><path class="glove fill" d="M120.0,-40.0 C176.0,-76.7 402.7,-76.7 458.0,-40.0 C513.3,-3.3 455.3,126.7 452.0,180.0 C448.7,233.3 438.0,231.2 438.0,280.0 C438.0,328.8 445.7,413.3 452.0,473.0 C458.3,532.7 471.3,577.0 476.0,638.0 C480.7,699.0 481.7,772.2 480.0,839.0 C478.3,905.8 471.7,939.0 466.0,1039.0 C460.3,1139.0 503.0,1372.3 446.0,1439.0 C389.0,1505.7 183.0,1505.7 124.0,1439.0 C65.0,1372.3 100.3,1139.0 92.0,1039.0 C83.7,939.0 75.7,905.8 74.0,839.0 C72.3,772.2 76.0,699.0 82.0,638.0 C88.0,577.0 102.3,532.7 110.0,473.0 C117.7,413.3 126.0,328.8 128.0,280.0 C130.0,231.2 123.3,233.3 122.0,180.0 C120.7,126.7 64.0,-3.3 120.0,-40.0 Z" stroke-width="30"/>
+<g class="part bone memb" data-id="membrane" tabindex="0" role="button"><path class="vis" d="M246.0,440.0 C255.0,434.5 288.7,432.7 300.0,440.0 C311.3,447.3 310.3,465.7 314.0,484.0 C317.7,502.3 320.3,528.0 322.0,550.0 C323.7,572.0 324.7,592.2 324.0,616.0 C323.3,639.8 321.3,671.0 318.0,693.0 C314.7,715.0 307.7,733.7 304.0,748.0 C300.3,762.3 303.0,773.8 296.0,779.0 C289.0,784.2 267.3,784.2 262.0,779.0 C256.7,773.8 263.3,762.3 264.0,748.0 C264.7,733.7 266.3,715.0 266.0,693.0 C265.7,671.0 264.0,643.5 262.0,616.0 C260.0,588.5 256.7,551.8 254.0,528.0 C251.3,504.2 247.3,487.7 246.0,473.0 C244.7,458.3 237.0,445.5 246.0,440.0 Z"/></g>
+<g class="part bone carp" data-id="hamate" tabindex="0" role="button"><path class="vis" d="M200.0,156.0 C207.7,164.0 230.7,162.7 240.0,158.0 C249.3,153.3 254.3,141.0 256.0,128.0 C257.7,115.0 257.0,91.3 250.0,80.0 C243.0,68.7 223.3,55.0 214.0,60.0 C204.7,65.0 196.3,94.0 194.0,110.0 C191.7,126.0 192.3,148.0 200.0,156.0 Z"/></g>
+<g class="part bone carp" data-id="capitate" tabindex="0" role="button"><path class="vis" d="M262.0,156.0 C268.3,163.7 288.7,162.0 296.0,156.0 C303.3,150.0 305.3,135.7 306.0,120.0 C306.7,104.3 306.3,72.3 300.0,62.0 C293.7,51.7 275.0,50.0 268.0,58.0 C261.0,66.0 259.0,93.7 258.0,110.0 C257.0,126.3 255.7,148.3 262.0,156.0 Z"/></g>
+<g class="part bone carp" data-id="trapezoid" tabindex="0" role="button"><path class="vis" d="M312.0,142.0 C317.0,145.7 332.0,137.7 338.0,130.0 C344.0,122.3 348.3,107.3 348.0,96.0 C347.7,84.7 341.7,67.0 336.0,62.0 C330.3,57.0 318.7,58.3 314.0,66.0 C309.3,73.7 308.3,95.3 308.0,108.0 C307.7,120.7 307.0,138.3 312.0,142.0 Z"/></g>
+<g class="part bone carp" data-id="trapezium" tabindex="0" role="button"><path class="vis" d="M350.0,122.0 C356.3,127.3 376.0,123.3 384.0,118.0 C392.0,112.7 397.3,100.3 398.0,90.0 C398.7,79.7 394.3,62.3 388.0,56.0 C381.7,49.7 367.0,47.0 360.0,52.0 C353.0,57.0 347.7,74.3 346.0,86.0 C344.3,97.7 343.7,116.7 350.0,122.0 Z"/></g>
+<g class="part bone carp" data-id="scaphoid" tabindex="0" role="button"><path class="vis" d="M322.0,226.0 C327.3,228.7 341.3,220.3 350.0,216.0 C358.7,211.7 367.3,207.3 374.0,200.0 C380.7,192.7 387.7,181.7 390.0,172.0 C392.3,162.3 392.0,149.3 388.0,142.0 C384.0,134.7 373.7,128.3 366.0,128.0 C358.3,127.7 348.7,133.3 342.0,140.0 C335.3,146.7 330.0,158.0 326.0,168.0 C322.0,178.0 318.7,190.3 318.0,200.0 C317.3,209.7 316.7,223.3 322.0,226.0 Z"/></g>
+<g class="part bone carp" data-id="lunate" tabindex="0" role="button"><path class="vis" d="M268.0,232.0 C273.7,237.3 288.3,228.3 296.0,226.0 C303.7,223.7 310.7,224.0 314.0,218.0 C317.3,212.0 318.3,199.0 316.0,190.0 C313.7,181.0 307.0,168.0 300.0,164.0 C293.0,160.0 280.3,161.0 274.0,166.0 C267.7,171.0 263.0,183.0 262.0,194.0 C261.0,205.0 262.3,226.7 268.0,232.0 Z"/></g>
+<g class="part bone carp" data-id="triquetrum" tabindex="0" role="button"><path class="vis" d="M198.0,222.0 C203.3,228.7 218.7,229.0 228.0,230.0 C237.3,231.0 249.0,233.3 254.0,228.0 C259.0,222.7 259.7,208.0 258.0,198.0 C256.3,188.0 251.3,173.7 244.0,168.0 C236.7,162.3 222.0,160.3 214.0,164.0 C206.0,167.7 198.7,180.3 196.0,190.0 C193.3,199.7 192.7,215.3 198.0,222.0 Z"/></g>
+<g class="part bone pisi" data-id="pisiform" tabindex="0" role="button"><path class="hit" d="M233.0,198.0 C233.0,201.3 231.7,205.3 229.8,208.0 C227.8,210.7 224.4,213.1 221.3,214.2 C218.1,215.2 213.9,215.2 210.7,214.2 C207.6,213.1 204.2,210.7 202.2,208.0 C200.3,205.3 199.0,201.3 199.0,198.0 C199.0,194.7 200.3,190.7 202.2,188.0 C204.2,185.3 207.6,182.9 210.7,181.8 C213.9,180.8 218.1,180.8 221.3,181.8 C224.4,182.9 227.8,185.3 229.8,188.0 C231.7,190.7 233.0,194.7 233.0,198.0 Z" stroke-width="8"/><path class="vis" d="M233.0,198.0 C233.0,201.3 231.7,205.3 229.8,208.0 C227.8,210.7 224.4,213.1 221.3,214.2 C218.1,215.2 213.9,215.2 210.7,214.2 C207.6,213.1 204.2,210.7 202.2,208.0 C200.3,205.3 199.0,201.3 199.0,198.0 C199.0,194.7 200.3,190.7 202.2,188.0 C204.2,185.3 207.6,182.9 210.7,181.8 C213.9,180.8 218.1,180.8 221.3,181.8 C224.4,182.9 227.8,185.3 229.8,188.0 C231.7,190.7 233.0,194.7 233.0,198.0 Z"/></g>
+<g class="part bone disc" data-id="disc" tabindex="0" role="button"><path class="hit" d="M190.0,238.0 C195.7,236.8 214.3,242.0 226.0,243.0 C237.7,244.0 254.5,242.2 260.0,244.0 C265.5,245.8 264.7,252.3 259.0,254.0 C253.3,255.7 237.2,254.7 226.0,254.0 C214.8,253.3 198.0,252.7 192.0,250.0 C186.0,247.3 184.3,239.2 190.0,238.0 Z" stroke-width="14"/><path class="vis" d="M190.0,238.0 C195.7,236.8 214.3,242.0 226.0,243.0 C237.7,244.0 254.5,242.2 260.0,244.0 C265.5,245.8 264.7,252.3 259.0,254.0 C253.3,255.7 237.2,254.7 226.0,254.0 C214.8,253.3 198.0,252.7 192.0,250.0 C186.0,247.3 184.3,239.2 190.0,238.0 Z"/></g>
+<g class="part bone hum" data-id="humerus" tabindex="0" role="button"><path class="vis" d="M170.0,957.0 C174.3,952.0 181.3,948.3 190.0,949.0 C198.7,949.7 211.0,960.7 222.0,961.0 C233.0,961.3 247.7,951.7 256.0,951.0 C264.3,950.3 265.3,957.7 272.0,957.0 C278.7,956.3 286.3,949.0 296.0,947.0 C305.7,945.0 320.0,942.7 330.0,945.0 C340.0,947.3 350.0,953.7 356.0,961.0 C362.0,968.3 362.0,980.7 366.0,989.0 C370.0,997.3 377.3,1003.3 380.0,1011.0 C382.7,1018.7 384.3,1025.3 382.0,1035.0 C379.7,1044.7 371.3,1055.0 366.0,1069.0 C360.7,1083.0 354.3,1099.0 350.0,1119.0 C345.7,1139.0 342.3,1135.7 340.0,1189.0 C337.7,1242.3 353.3,1397.3 336.0,1439.0 C318.7,1480.7 253.3,1480.7 236.0,1439.0 C218.7,1397.3 234.3,1240.7 232.0,1189.0 C229.7,1137.3 228.0,1147.3 222.0,1129.0 C216.0,1110.7 206.3,1092.0 196.0,1079.0 C185.7,1066.0 170.7,1058.3 160.0,1051.0 C149.3,1043.7 137.3,1042.0 132.0,1035.0 C126.7,1028.0 125.7,1016.7 128.0,1009.0 C130.3,1001.3 140.0,994.0 146.0,989.0 C152.0,984.0 160.0,984.3 164.0,979.0 C168.0,973.7 165.7,962.0 170.0,957.0 Z"/></g>
+<g class="part bone mark hum" data-id="capitulum" tabindex="0" role="button"><path class="hit" d="M276.0,959.0 C279.7,953.0 288.7,949.3 298.0,947.0 C307.3,944.7 322.2,942.5 332.0,945.0 C341.8,947.5 352.3,954.7 357.0,962.0 C361.7,969.3 363.5,981.5 360.0,989.0 C356.5,996.5 346.7,1005.0 336.0,1007.0 C325.3,1009.0 306.0,1005.0 296.0,1001.0 C286.0,997.0 279.3,990.0 276.0,983.0 C272.7,976.0 272.3,965.0 276.0,959.0 Z" stroke-width="12"/><path class="vis" d="M276.0,959.0 C279.7,953.0 288.7,949.3 298.0,947.0 C307.3,944.7 322.2,942.5 332.0,945.0 C341.8,947.5 352.3,954.7 357.0,962.0 C361.7,969.3 363.5,981.5 360.0,989.0 C356.5,996.5 346.7,1005.0 336.0,1007.0 C325.3,1009.0 306.0,1005.0 296.0,1001.0 C286.0,997.0 279.3,990.0 276.0,983.0 C272.7,976.0 272.3,965.0 276.0,959.0 Z"/></g>
+<g class="part bone mark hum" data-id="trochlea" tabindex="0" role="button"><path class="hit" d="M169.0,960.0 C172.7,954.0 181.2,948.7 190.0,949.0 C198.8,949.3 211.0,961.7 222.0,962.0 C233.0,962.3 248.0,951.2 256.0,951.0 C264.0,950.8 267.7,955.7 270.0,961.0 C272.3,966.3 273.7,977.0 270.0,983.0 C266.3,989.0 259.7,994.3 248.0,997.0 C236.3,999.7 213.3,1001.0 200.0,999.0 C186.7,997.0 173.2,991.5 168.0,985.0 C162.8,978.5 165.3,966.0 169.0,960.0 Z" stroke-width="12"/><path class="vis" d="M169.0,960.0 C172.7,954.0 181.2,948.7 190.0,949.0 C198.8,949.3 211.0,961.7 222.0,962.0 C233.0,962.3 248.0,951.2 256.0,951.0 C264.0,950.8 267.7,955.7 270.0,961.0 C272.3,966.3 273.7,977.0 270.0,983.0 C266.3,989.0 259.7,994.3 248.0,997.0 C236.3,999.7 213.3,1001.0 200.0,999.0 C186.7,997.0 173.2,991.5 168.0,985.0 C162.8,978.5 165.3,966.0 169.0,960.0 Z"/></g>
+<g class="part bone mark hum" data-id="med-epi" tabindex="0" role="button"><path class="hit" d="M129.0,1009.0 C131.3,1001.5 141.5,993.0 148.0,992.0 C154.5,991.0 163.3,996.2 168.0,1003.0 C172.7,1009.8 177.7,1024.8 176.0,1033.0 C174.3,1041.2 165.0,1051.3 158.0,1052.0 C151.0,1052.7 138.8,1044.2 134.0,1037.0 C129.2,1029.8 126.7,1016.5 129.0,1009.0 Z" stroke-width="12"/><path class="vis" d="M129.0,1009.0 C131.3,1001.5 141.5,993.0 148.0,992.0 C154.5,991.0 163.3,996.2 168.0,1003.0 C172.7,1009.8 177.7,1024.8 176.0,1033.0 C174.3,1041.2 165.0,1051.3 158.0,1052.0 C151.0,1052.7 138.8,1044.2 134.0,1037.0 C129.2,1029.8 126.7,1016.5 129.0,1009.0 Z"/></g>
+<g class="part bone mark hum" data-id="lat-epi" tabindex="0" role="button"><path class="hit" d="M364.0,997.0 C368.3,994.0 376.8,1004.7 380.0,1011.0 C383.2,1017.3 384.7,1028.7 383.0,1035.0 C381.3,1041.3 374.8,1050.0 370.0,1049.0 C365.2,1048.0 355.0,1037.7 354.0,1029.0 C353.0,1020.3 359.7,1000.0 364.0,997.0 Z" stroke-width="12"/><path class="vis" d="M364.0,997.0 C368.3,994.0 376.8,1004.7 380.0,1011.0 C383.2,1017.3 384.7,1028.7 383.0,1035.0 C381.3,1041.3 374.8,1050.0 370.0,1049.0 C365.2,1048.0 355.0,1037.7 354.0,1029.0 C353.0,1020.3 359.7,1000.0 364.0,997.0 Z"/></g>
+<g class="part bone mark uln back" data-id="olecranon" tabindex="0" role="button"><path class="hit" d="M190.0,1011.0 C196.7,1004.7 212.7,1003.0 224.0,1003.0 C235.3,1003.0 251.3,1004.7 258.0,1011.0 C264.7,1017.3 265.3,1031.0 264.0,1041.0 C262.7,1051.0 256.7,1064.3 250.0,1071.0 C243.3,1077.7 232.7,1081.0 224.0,1081.0 C215.3,1081.0 204.7,1077.7 198.0,1071.0 C191.3,1064.3 185.3,1051.0 184.0,1041.0 C182.7,1031.0 183.3,1017.3 190.0,1011.0 Z" stroke-width="12"/><path class="vis" d="M190.0,1011.0 C196.7,1004.7 212.7,1003.0 224.0,1003.0 C235.3,1003.0 251.3,1004.7 258.0,1011.0 C264.7,1017.3 265.3,1031.0 264.0,1041.0 C262.7,1051.0 256.7,1064.3 250.0,1071.0 C243.3,1077.7 232.7,1081.0 224.0,1081.0 C215.3,1081.0 204.7,1077.7 198.0,1071.0 C191.3,1064.3 185.3,1051.0 184.0,1041.0 C182.7,1031.0 183.3,1017.3 190.0,1011.0 Z"/></g>
+<g class="part bone uln" data-id="u-shaft" tabindex="0" role="button"><path class="vis" d="M176.0,236.0 C179.7,235.7 183.0,244.3 188.0,248.0 C193.0,251.7 199.3,255.7 206.0,258.0 C212.7,260.3 222.0,259.3 228.0,262.0 C234.0,264.7 239.3,268.3 242.0,274.0 C244.7,279.7 244.7,288.3 244.0,296.0 C243.3,303.7 239.3,306.0 238.0,320.0 C236.7,334.0 235.0,357.2 236.0,380.0 C237.0,402.8 241.0,431.8 244.0,456.5 C247.0,481.2 251.0,501.4 254.0,528.0 C257.0,554.6 260.0,588.5 262.0,616.0 C264.0,643.5 265.7,671.0 266.0,693.0 C266.3,715.0 264.7,730.3 264.0,748.0 C263.3,765.7 261.7,783.8 262.0,799.0 C262.3,814.2 264.7,825.7 266.0,839.0 C267.3,852.3 269.7,865.7 270.0,879.0 C270.3,892.3 269.3,908.7 268.0,919.0 C266.7,929.3 268.3,938.3 262.0,941.0 C255.7,943.7 240.3,935.0 230.0,935.0 C219.7,935.0 209.0,941.0 200.0,941.0 C191.0,941.0 181.7,940.3 176.0,935.0 C170.3,929.7 168.0,920.0 166.0,909.0 C164.0,898.0 163.3,884.0 164.0,869.0 C164.7,854.0 167.0,837.3 170.0,819.0 C173.0,800.7 178.3,776.3 182.0,759.0 C185.7,741.7 189.3,735.2 192.0,715.0 C194.7,694.8 197.3,665.5 198.0,638.0 C198.7,610.5 197.3,577.5 196.0,550.0 C194.7,522.5 191.7,498.0 190.0,473.0 C188.3,448.0 187.0,422.2 186.0,400.0 C185.0,377.8 185.7,356.7 184.0,340.0 C182.3,323.3 178.7,311.3 176.0,300.0 C173.3,288.7 169.7,280.3 168.0,272.0 C166.3,263.7 164.7,256.0 166.0,250.0 C167.3,244.0 172.3,236.3 176.0,236.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-styloid" tabindex="0" role="button"><path class="hit" d="M166.0,252.0 C167.3,245.7 172.3,233.7 176.0,232.0 C179.7,230.3 185.3,237.7 188.0,242.0 C190.7,246.3 193.0,252.7 192.0,258.0 C191.0,263.3 186.0,272.0 182.0,274.0 C178.0,276.0 170.7,273.7 168.0,270.0 C165.3,266.3 164.7,258.3 166.0,252.0 Z" stroke-width="12"/><path class="vis" d="M166.0,252.0 C167.3,245.7 172.3,233.7 176.0,232.0 C179.7,230.3 185.3,237.7 188.0,242.0 C190.7,246.3 193.0,252.7 192.0,258.0 C191.0,263.3 186.0,272.0 182.0,274.0 C178.0,276.0 170.7,273.7 168.0,270.0 C165.3,266.3 164.7,258.3 166.0,252.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-head" tabindex="0" role="button"><path class="hit" d="M194.0,256.0 C198.3,253.2 202.0,257.8 208.0,259.0 C214.0,260.2 224.0,260.2 230.0,263.0 C236.0,265.8 241.7,270.2 244.0,276.0 C246.3,281.8 245.3,290.7 244.0,298.0 C242.7,305.3 245.7,315.7 236.0,320.0 C226.3,324.3 195.8,327.3 186.0,324.0 C176.2,320.7 177.7,308.0 177.0,300.0 C176.3,292.0 179.2,283.3 182.0,276.0 C184.8,268.7 189.7,258.8 194.0,256.0 Z" stroke-width="12"/><path class="vis" d="M194.0,256.0 C198.3,253.2 202.0,257.8 208.0,259.0 C214.0,260.2 224.0,260.2 230.0,263.0 C236.0,265.8 241.7,270.2 244.0,276.0 C246.3,281.8 245.3,290.7 244.0,298.0 C242.7,305.3 245.7,315.7 236.0,320.0 C226.3,324.3 195.8,327.3 186.0,324.0 C176.2,320.7 177.7,308.0 177.0,300.0 C176.3,292.0 179.2,283.3 182.0,276.0 C184.8,268.7 189.7,258.8 194.0,256.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-ib" tabindex="0" role="button"><path class="hit" d="M246.0,473.0 C249.3,482.2 251.3,504.2 254.0,528.0 C256.7,551.8 260.0,588.5 262.0,616.0 C264.0,643.5 265.7,671.0 266.0,693.0 C266.3,715.0 266.3,738.8 264.0,748.0 C261.7,757.2 253.7,757.2 252.0,748.0 C250.3,738.8 254.3,715.0 254.0,693.0 C253.7,671.0 252.0,643.5 250.0,616.0 C248.0,588.5 244.7,551.8 242.0,528.0 C239.3,504.2 233.3,482.2 234.0,473.0 C234.7,463.8 242.7,463.8 246.0,473.0 Z" stroke-width="12"/><path class="vis" d="M246.0,473.0 C249.3,482.2 251.3,504.2 254.0,528.0 C256.7,551.8 260.0,588.5 262.0,616.0 C264.0,643.5 265.7,671.0 266.0,693.0 C266.3,715.0 266.3,738.8 264.0,748.0 C261.7,757.2 253.7,757.2 252.0,748.0 C250.3,738.8 254.3,715.0 254.0,693.0 C253.7,671.0 252.0,643.5 250.0,616.0 C248.0,588.5 244.7,551.8 242.0,528.0 C239.3,504.2 233.3,482.2 234.0,473.0 C234.7,463.8 242.7,463.8 246.0,473.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-tub" tabindex="0" role="button"><path class="hit" d="M196.0,851.0 C201.3,854.3 218.7,848.3 226.0,843.0 C233.3,837.7 239.3,827.7 240.0,819.0 C240.7,810.3 235.7,794.7 230.0,791.0 C224.3,787.3 212.0,791.7 206.0,797.0 C200.0,802.3 195.7,814.0 194.0,823.0 C192.3,832.0 190.7,847.7 196.0,851.0 Z" stroke-width="12"/><path class="vis" d="M196.0,851.0 C201.3,854.3 218.7,848.3 226.0,843.0 C233.3,837.7 239.3,827.7 240.0,819.0 C240.7,810.3 235.7,794.7 230.0,791.0 C224.3,787.3 212.0,791.7 206.0,797.0 C200.0,802.3 195.7,814.0 194.0,823.0 C192.3,832.0 190.7,847.7 196.0,851.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-coronoid" tabindex="0" role="button"><path class="hit" d="M176.0,905.0 C179.7,910.3 191.0,911.0 200.0,911.0 C209.0,911.0 221.3,905.3 230.0,905.0 C238.7,904.7 248.3,913.7 252.0,909.0 C255.7,904.3 255.7,885.3 252.0,877.0 C248.3,868.7 238.7,861.3 230.0,859.0 C221.3,856.7 208.7,859.7 200.0,863.0 C191.3,866.3 182.0,872.0 178.0,879.0 C174.0,886.0 172.3,899.7 176.0,905.0 Z" stroke-width="12"/><path class="vis" d="M176.0,905.0 C179.7,910.3 191.0,911.0 200.0,911.0 C209.0,911.0 221.3,905.3 230.0,905.0 C238.7,904.7 248.3,913.7 252.0,909.0 C255.7,904.3 255.7,885.3 252.0,877.0 C248.3,868.7 238.7,861.3 230.0,859.0 C221.3,856.7 208.7,859.7 200.0,863.0 C191.3,866.3 182.0,872.0 178.0,879.0 C174.0,886.0 172.3,899.7 176.0,905.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-trochlear" tabindex="0" role="button"><path class="hit" d="M176.0,936.0 C180.8,940.5 191.0,942.0 200.0,942.0 C209.0,942.0 220.3,936.2 230.0,936.0 C239.7,935.8 253.3,943.8 258.0,941.0 C262.7,938.2 262.3,923.7 258.0,919.0 C253.7,914.3 242.0,913.0 232.0,913.0 C222.0,913.0 208.2,918.7 198.0,919.0 C187.8,919.3 174.7,912.2 171.0,915.0 C167.3,917.8 171.2,931.5 176.0,936.0 Z" stroke-width="12"/><path class="vis" d="M176.0,936.0 C180.8,940.5 191.0,942.0 200.0,942.0 C209.0,942.0 220.3,936.2 230.0,936.0 C239.7,935.8 253.3,943.8 258.0,941.0 C262.7,938.2 262.3,923.7 258.0,919.0 C253.7,914.3 242.0,913.0 232.0,913.0 C222.0,913.0 208.2,918.7 198.0,919.0 C187.8,919.3 174.7,912.2 171.0,915.0 C167.3,917.8 171.2,931.5 176.0,936.0 Z"/></g>
+<g class="part bone mark uln" data-id="u-radial-notch" tabindex="0" role="button"><path class="hit" d="M261.0,887.0 C262.8,882.3 268.2,877.0 270.0,883.0 C271.8,889.0 272.8,914.3 272.0,923.0 C271.2,931.7 267.2,937.0 265.0,935.0 C262.8,933.0 259.7,919.0 259.0,911.0 C258.3,903.0 259.2,891.7 261.0,887.0 Z" stroke-width="12"/><path class="vis" d="M261.0,887.0 C262.8,882.3 268.2,877.0 270.0,883.0 C271.8,889.0 272.8,914.3 272.0,923.0 C271.2,931.7 267.2,937.0 265.0,935.0 C262.8,933.0 259.7,919.0 259.0,911.0 C258.3,903.0 259.2,891.7 261.0,887.0 Z"/></g>
+<g class="part bone rad" data-id="r-shaft" tabindex="0" role="button"><path class="vis" d="M266.0,248.0 C272.7,244.3 287.7,242.7 300.0,240.0 C312.3,237.3 328.0,236.3 340.0,232.0 C352.0,227.7 363.7,219.3 372.0,214.0 C380.3,208.7 385.7,198.7 390.0,200.0 C394.3,201.3 397.0,211.7 398.0,222.0 C399.0,232.3 397.7,247.3 396.0,262.0 C394.3,276.7 391.0,292.0 388.0,310.0 C385.0,328.0 380.3,348.3 378.0,370.0 C375.7,391.7 374.0,417.3 374.0,440.0 C374.0,462.7 376.3,482.2 378.0,506.0 C379.7,529.8 383.3,557.3 384.0,583.0 C384.7,608.7 384.0,636.2 382.0,660.0 C380.0,683.8 376.0,706.2 372.0,726.0 C368.0,745.8 361.7,761.8 358.0,779.0 C354.3,796.2 352.0,814.3 350.0,829.0 C348.0,843.7 345.7,857.0 346.0,867.0 C346.3,877.0 349.0,883.0 352.0,889.0 C355.0,895.0 361.7,897.0 364.0,903.0 C366.3,909.0 368.3,919.7 366.0,925.0 C363.7,930.3 358.0,934.0 350.0,935.0 C342.0,936.0 328.7,931.0 318.0,931.0 C307.3,931.0 293.7,936.0 286.0,935.0 C278.3,934.0 274.0,930.3 272.0,925.0 C270.0,919.7 271.3,909.0 274.0,903.0 C276.7,897.0 284.7,895.0 288.0,889.0 C291.3,883.0 293.7,875.3 294.0,867.0 C294.3,858.7 291.7,848.7 290.0,839.0 C288.3,829.3 283.7,819.7 284.0,809.0 C284.3,798.3 288.7,785.2 292.0,775.0 C295.3,764.8 299.7,761.7 304.0,748.0 C308.3,734.3 314.7,715.0 318.0,693.0 C321.3,671.0 323.3,639.8 324.0,616.0 C324.7,592.2 323.7,572.0 322.0,550.0 C320.3,528.0 317.0,502.3 314.0,484.0 C311.0,465.7 308.0,457.3 304.0,440.0 C300.0,422.7 295.3,400.0 290.0,380.0 C284.7,360.0 276.7,336.0 272.0,320.0 C267.3,304.0 264.0,293.7 262.0,284.0 C260.0,274.3 259.3,268.0 260.0,262.0 C260.7,256.0 259.3,251.7 266.0,248.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-carpal" tabindex="0" role="button"><path class="hit" d="M270.0,251.0 C274.3,247.0 288.3,244.8 300.0,242.0 C311.7,239.2 329.7,237.3 340.0,234.0 C350.3,230.7 358.0,221.0 362.0,222.0 C366.0,223.0 367.3,234.8 364.0,240.0 C360.7,245.2 352.3,249.5 342.0,253.0 C331.7,256.5 313.3,258.8 302.0,261.0 C290.7,263.2 279.3,267.7 274.0,266.0 C268.7,264.3 265.7,255.0 270.0,251.0 Z" stroke-width="12"/><path class="vis" d="M270.0,251.0 C274.3,247.0 288.3,244.8 300.0,242.0 C311.7,239.2 329.7,237.3 340.0,234.0 C350.3,230.7 358.0,221.0 362.0,222.0 C366.0,223.0 367.3,234.8 364.0,240.0 C360.7,245.2 352.3,249.5 342.0,253.0 C331.7,256.5 313.3,258.8 302.0,261.0 C290.7,263.2 279.3,267.7 274.0,266.0 C268.7,264.3 265.7,255.0 270.0,251.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-styloid" tabindex="0" role="button"><path class="hit" d="M368.0,218.0 C371.8,210.7 384.8,199.3 390.0,200.0 C395.2,200.7 397.8,211.7 399.0,222.0 C400.2,232.3 400.2,254.3 397.0,262.0 C393.8,269.7 385.0,271.0 380.0,268.0 C375.0,265.0 369.0,252.3 367.0,244.0 C365.0,235.7 364.2,225.3 368.0,218.0 Z" stroke-width="12"/><path class="vis" d="M368.0,218.0 C371.8,210.7 384.8,199.3 390.0,200.0 C395.2,200.7 397.8,211.7 399.0,222.0 C400.2,232.3 400.2,254.3 397.0,262.0 C393.8,269.7 385.0,271.0 380.0,268.0 C375.0,265.0 369.0,252.3 367.0,244.0 C365.0,235.7 364.2,225.3 368.0,218.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-notch" tabindex="0" role="button"><path class="hit" d="M261.0,260.0 C262.7,252.7 269.2,251.7 272.0,256.0 C274.8,260.3 278.0,276.0 278.0,286.0 C278.0,296.0 274.7,313.7 272.0,316.0 C269.3,318.3 263.8,309.3 262.0,300.0 C260.2,290.7 259.3,267.3 261.0,260.0 Z" stroke-width="12"/><path class="vis" d="M261.0,260.0 C262.7,252.7 269.2,251.7 272.0,256.0 C274.8,260.3 278.0,276.0 278.0,286.0 C278.0,296.0 274.7,313.7 272.0,316.0 C269.3,318.3 263.8,309.3 262.0,300.0 C260.2,290.7 259.3,267.3 261.0,260.0 Z"/></g>
+<g class="part bone mark rad back" data-id="r-lister" tabindex="0" role="button"><path class="hit" d="M351.0,296.0 C351.0,300.0 350.3,304.5 349.3,308.0 C348.2,311.5 346.4,314.8 344.5,316.8 C342.6,318.8 340.2,320.0 338.0,320.0 C335.8,320.0 333.4,318.8 331.5,316.8 C329.6,314.8 327.8,311.5 326.7,308.0 C325.7,304.5 325.0,300.0 325.0,296.0 C325.0,292.0 325.7,287.5 326.7,284.0 C327.8,280.5 329.6,277.2 331.5,275.2 C333.4,273.2 335.8,272.0 338.0,272.0 C340.2,272.0 342.6,273.2 344.5,275.2 C346.4,277.2 348.2,280.5 349.3,284.0 C350.3,287.5 351.0,292.0 351.0,296.0 Z" stroke-width="12"/><path class="vis" d="M351.0,296.0 C351.0,300.0 350.3,304.5 349.3,308.0 C348.2,311.5 346.4,314.8 344.5,316.8 C342.6,318.8 340.2,320.0 338.0,320.0 C335.8,320.0 333.4,318.8 331.5,316.8 C329.6,314.8 327.8,311.5 326.7,308.0 C325.7,304.5 325.0,300.0 325.0,296.0 C325.0,292.0 325.7,287.5 326.7,284.0 C327.8,280.5 329.6,277.2 331.5,275.2 C333.4,273.2 335.8,272.0 338.0,272.0 C340.2,272.0 342.6,273.2 344.5,275.2 C346.4,277.2 348.2,280.5 349.3,284.0 C350.3,287.5 351.0,292.0 351.0,296.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-ib" tabindex="0" role="button"><path class="hit" d="M308.0,462.0 C307.0,465.9 311.7,469.3 314.0,484.0 C316.3,498.7 320.3,528.0 322.0,550.0 C323.7,572.0 324.7,592.2 324.0,616.0 C323.3,639.8 320.7,672.8 318.0,693.0 C315.3,713.2 307.7,729.3 308.0,737.0 C308.3,744.7 316.2,746.5 320.0,739.2 C323.8,731.9 328.2,713.5 331.0,693.0 C333.8,672.5 336.3,639.8 337.0,616.0 C337.7,592.2 336.7,572.0 335.0,550.0 C333.3,528.0 329.5,498.9 327.0,484.0 C324.5,469.1 323.2,464.6 320.0,460.9 C316.8,457.2 309.0,458.1 308.0,462.0 Z" stroke-width="12"/><path class="vis" d="M308.0,462.0 C307.0,465.9 311.7,469.3 314.0,484.0 C316.3,498.7 320.3,528.0 322.0,550.0 C323.7,572.0 324.7,592.2 324.0,616.0 C323.3,639.8 320.7,672.8 318.0,693.0 C315.3,713.2 307.7,729.3 308.0,737.0 C308.3,744.7 316.2,746.5 320.0,739.2 C323.8,731.9 328.2,713.5 331.0,693.0 C333.8,672.5 336.3,639.8 337.0,616.0 C337.7,592.2 336.7,572.0 335.0,550.0 C333.3,528.0 329.5,498.9 327.0,484.0 C324.5,469.1 323.2,464.6 320.0,460.9 C316.8,457.2 309.0,458.1 308.0,462.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-tub" tabindex="0" role="button"><path class="hit" d="M284.0,779.0 C287.3,773.0 295.3,765.7 300.0,769.0 C304.7,772.3 310.3,788.0 312.0,799.0 C313.7,810.0 312.7,826.3 310.0,835.0 C307.3,843.7 300.2,851.7 296.0,851.0 C291.8,850.3 287.7,838.7 285.0,831.0 C282.3,823.3 280.2,813.7 280.0,805.0 C279.8,796.3 280.7,785.0 284.0,779.0 Z" stroke-width="12"/><path class="vis" d="M284.0,779.0 C287.3,773.0 295.3,765.7 300.0,769.0 C304.7,772.3 310.3,788.0 312.0,799.0 C313.7,810.0 312.7,826.3 310.0,835.0 C307.3,843.7 300.2,851.7 296.0,851.0 C291.8,850.3 287.7,838.7 285.0,831.0 C282.3,823.3 280.2,813.7 280.0,805.0 C279.8,796.3 280.7,785.0 284.0,779.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-neck" tabindex="0" role="button"><path class="hit" d="M294.0,865.0 C299.0,860.7 311.3,861.0 320.0,861.0 C328.7,861.0 341.0,860.7 346.0,865.0 C351.0,869.3 354.3,883.7 350.0,887.0 C345.7,890.3 330.0,885.0 320.0,885.0 C310.0,885.0 294.3,890.3 290.0,887.0 C285.7,883.7 289.0,869.3 294.0,865.0 Z" stroke-width="12"/><path class="vis" d="M294.0,865.0 C299.0,860.7 311.3,861.0 320.0,861.0 C328.7,861.0 341.0,860.7 346.0,865.0 C351.0,869.3 354.3,883.7 350.0,887.0 C345.7,890.3 330.0,885.0 320.0,885.0 C310.0,885.0 294.3,890.3 290.0,887.0 C285.7,883.7 289.0,869.3 294.0,865.0 Z"/></g>
+<g class="part bone mark rad" data-id="r-head" tabindex="0" role="button"><path class="hit" d="M272.0,903.0 C274.7,897.2 275.0,892.2 288.0,890.0 C301.0,887.8 337.0,887.8 350.0,890.0 C363.0,892.2 363.3,897.2 366.0,903.0 C368.7,908.8 368.7,919.5 366.0,925.0 C363.3,930.5 358.0,934.8 350.0,936.0 C342.0,937.2 328.7,932.0 318.0,932.0 C307.3,932.0 293.7,937.2 286.0,936.0 C278.3,934.8 274.3,930.5 272.0,925.0 C269.7,919.5 269.3,908.8 272.0,903.0 Z" stroke-width="12"/><path class="vis" d="M272.0,903.0 C274.7,897.2 275.0,892.2 288.0,890.0 C301.0,887.8 337.0,887.8 350.0,890.0 C363.0,892.2 363.3,897.2 366.0,903.0 C368.7,908.8 368.7,919.5 366.0,925.0 C363.3,930.5 358.0,934.8 350.0,936.0 C342.0,937.2 328.7,932.0 318.0,932.0 C307.3,932.0 293.7,937.2 286.0,936.0 C278.3,934.8 274.3,930.5 272.0,925.0 C269.7,919.5 269.3,908.8 272.0,903.0 Z"/></g>
+<g class="face" aria-hidden="true"><circle class="eye" cx="230.0" cy="583.0" r="12.0"/><circle class="shine" cx="234.2" cy="578.8" r="4.2"/><circle class="shine" cx="226.4" cy="587.2" r="2.1"/><ellipse class="cheek" cx="230.0" cy="607.0" rx="9.0" ry="5.4"/><circle class="eye" cx="354.0" cy="583.0" r="12.0"/><circle class="shine" cx="358.2" cy="578.8" r="4.2"/><circle class="shine" cx="350.4" cy="587.2" r="2.1"/><ellipse class="cheek" cx="354.0" cy="607.0" rx="9.0" ry="5.4"/><path class="mouth" d="M280.0,605.0 Q292.0,608.0 304.0,605.0 Q302.2,623.0 292.0,624.2 Q281.8,623.0 280.0,605.0 Z"/><path class="tongue" d="M284.8,617.6 Q292.0,612.2 299.2,617.6 Q296.8,622.4 292.0,623.0 Q287.2,622.4 284.8,617.6 Z"/></g>
+<g class="joints"><g class="part joint line" data-id="rc" tabindex="0" role="button"><path class="hit" d="M186.0,232.0 C192.7,232.7 213.3,234.7 226.0,236.0 C238.7,237.3 249.7,240.5 262.0,240.0 C274.3,239.5 287.0,235.5 300.0,233.0 C313.0,230.5 328.0,229.2 340.0,225.0 C352.0,220.8 363.0,213.8 372.0,208.0 C381.0,202.2 390.3,193.0 394.0,190.0" stroke-width="30"/><path class="vis" d="M186.0,232.0 C192.7,232.7 213.3,234.7 226.0,236.0 C238.7,237.3 249.7,240.5 262.0,240.0 C274.3,239.5 287.0,235.5 300.0,233.0 C313.0,230.5 328.0,229.2 340.0,225.0 C352.0,220.8 363.0,213.8 372.0,208.0 C381.0,202.2 390.3,193.0 394.0,190.0"/></g>
+<g class="part joint" data-id="dru" tabindex="0" role="button"><circle class="hit" cx="252.0" cy="286.0" r="16"/><circle class="vis" cx="252.0" cy="286.0" r="8"/></g>
+<g class="part joint" data-id="pru" tabindex="0" role="button"><circle class="hit" cx="271.0" cy="905.0" r="16"/><circle class="vis" cx="271.0" cy="905.0" r="8"/></g>
+<g class="part joint" data-id="hr" tabindex="0" role="button"><circle class="hit" cx="318.0" cy="940.0" r="18"/><circle class="vis" cx="318.0" cy="940.0" r="9"/></g>
+<g class="part joint" data-id="hu" tabindex="0" role="button"><circle class="hit" cx="222.0" cy="949.0" r="18"/><circle class="vis" cx="222.0" cy="949.0" r="9"/></g></g></svg>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <div class="panel">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Mode">
+          <button type="button" id="mode-explore" aria-pressed="true">Explore</button>
+          <button type="button" id="mode-quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <button type="button" id="toggle-joints" aria-pressed="true">Joints shown</button>
+        <button type="button" id="reset">Start over</button>
+        <span class="count" id="count"></span>
+      </div>
+
+      <article class="card" id="card" aria-live="polite">
+        <span class="kind" id="kind" data-k="Bone">Bone</span>
+        <h2 id="name">Tap a part of the drawing</h2>
+        <p class="sub" id="sub">Its name appears here.</p>
+        <p class="fact" id="fact"></p>
+        <div class="actions" id="actions" hidden>
+          <button type="button" id="show-me">Show me</button>
+          <button type="button" id="next" class="primary">Next</button>
+        </div>
+      </article>
+
+      <ul class="legend" aria-label="Color coding">
+        <li><span class="sw" style="background:var(--fore)"></span>Radius</li>
+        <li><span class="sw" style="background:var(--fore2)"></span>Ulna</li>
+        <li><span class="sw" style="background:var(--fore-l)"></span>Landmarks</li>
+        <li><span class="sw" style="background:var(--hum)"></span>Humerus</li>
+        <li><span class="sw" style="background:var(--carp)"></span>Carpal bones</li>
+        <li><span class="sw" style="background:var(--disc)"></span>Membrane and disc</li>
+        <li><span class="sw" style="background:var(--joint)"></span>Joints</li>
+        <li><span class="sw dash"></span>Dashed outline: on the back</li>
+      </ul>
+    
+      <section class="bq" id="bq" aria-label="Practice questions">
+        <div class="bq-head"><h3>Practice questions</h3><button type="button" id="bq-new">New questions</button></div>
+        <p class="bq-intro" id="bq-intro"></p>
+        <div id="bq-list"></div>
+        <p class="bq-score" id="bq-score" aria-live="polite"></p>
+      </section>
+</div>
+  </div>
+</main>
+
+<script>
+const PARTS = {"membrane": {"k": "Membrane", "n": "Interosseous membrane", "s": "Interosseous membrane", "sub": "Between the shafts of the radius and ulna", "f": "A sheet of fibrous tissue joining the two shafts. It forms the middle radioulnar joint, a syndesmosis, and passes force from the radius to the ulna."}, "hamate": {"k": "Bone", "n": "Hamate", "s": "Hamate", "sub": "Carpal bones · shown for context", "f": "Distal row, little-finger side. One of the eight carpal bones."}, "capitate": {"k": "Bone", "n": "Capitate", "s": "Capitate", "sub": "Carpal bones · shown for context", "f": "Distal row, centre. The largest carpal bone."}, "trapezoid": {"k": "Bone", "n": "Trapezoid", "s": "Trapezoid", "sub": "Carpal bones · shown for context", "f": "Distal row, under the index finger."}, "trapezium": {"k": "Bone", "n": "Trapezium", "s": "Trapezium", "sub": "Carpal bones · shown for context", "f": "Distal row, under the thumb."}, "scaphoid": {"k": "Bone", "n": "Scaphoid", "s": "Scaphoid", "sub": "Carpal bones · shown for context", "f": "Proximal row, thumb side. It sits on the lateral part of the radius."}, "lunate": {"k": "Bone", "n": "Lunate", "s": "Lunate", "sub": "Carpal bones · shown for context", "f": "Proximal row, centre. It sits on the medial part of the radius."}, "triquetrum": {"k": "Bone", "n": "Triquetrum", "s": "Triquetrum", "sub": "Carpal bones · shown for context", "f": "Proximal row, little-finger side. The articular disc separates it from the ulna."}, "pisiform": {"k": "Bone", "n": "Pisiform", "s": "Pisiform", "sub": "Carpal bones · shown for context", "f": "A pea-shaped bone on the palm side of the triquetrum. It faces the viewer in this view."}, "disc": {"k": "Cartilage", "n": "Articular disc", "s": "Articular disc", "sub": "Between the ulna and the carpal bones", "f": "A cartilage disc at the distal end of the ulna. It is part of the triangular fibrocartilage complex."}, "humerus": {"k": "Bone", "n": "Humerus", "s": "Humerus", "sub": "Upper arm bone · shown for context", "f": "The bone of the upper arm. Its capitulum meets the radial head and its trochlea meets the ulna."}, "capitulum": {"k": "Landmark", "n": "Capitulum", "s": "Capitulum", "sub": "Humerus · lateral part of the distal end", "f": "The rounded lateral part of the distal humerus. It meets the radial head."}, "trochlea": {"k": "Landmark", "n": "Trochlea", "s": "Trochlea", "sub": "Humerus · medial part of the distal end", "f": "The spool-shaped medial part of the distal humerus. It meets the trochlear notch of the ulna."}, "med-epi": {"k": "Landmark", "n": "Medial epicondyle", "s": "Medial epicondyle", "sub": "Humerus · medial side", "f": "The larger bump on the medial side of the distal humerus. The common flexor tendon attaches here."}, "lat-epi": {"k": "Landmark", "n": "Lateral epicondyle", "s": "Lateral epicondyle", "sub": "Humerus · lateral side", "f": "The smaller bump on the lateral side of the distal humerus. The common extensor tendon attaches here."}, "olecranon": {"k": "Landmark", "n": "Olecranon process", "s": "Olecranon process", "sub": "Ulna · proximal end, behind the humerus", "f": "The thick proximal end of the ulna. It forms the point of the elbow, and triceps attaches to it. Dashed because it sits behind the humerus in this view."}, "u-shaft": {"k": "Bone", "n": "Ulna", "s": "Ulna", "sub": "Shaft (body) of the ulna", "f": "The medial forearm bone. It is thick near the elbow and narrows toward the wrist."}, "u-styloid": {"k": "Landmark", "n": "Ulnar styloid process", "s": "Ulnar styloid process", "sub": "Ulna · distal end, medial tip", "f": "A small pointed tip on the medial, back side of the ulnar head."}, "u-head": {"k": "Landmark", "n": "Ulnar head", "s": "Ulnar head", "sub": "Ulna · distal end", "f": "The small rounded distal end of the ulna. The ulna has its head at the wrist, while the radius has its head at the elbow."}, "u-ib": {"k": "Landmark", "n": "Interosseous border of the ulna", "s": "Interosseous border (ulna)", "sub": "Ulna · lateral edge of the shaft", "f": "The sharp lateral edge of the shaft, facing the radius. The interosseous membrane attaches here."}, "u-tub": {"k": "Landmark", "n": "Ulnar tuberosity", "s": "Ulnar tuberosity", "sub": "Ulna · just distal to the coronoid process", "f": "A rough area just beyond the coronoid process. Brachialis attaches here."}, "u-coronoid": {"k": "Landmark", "n": "Coronoid process", "s": "Coronoid process", "sub": "Ulna · proximal end, front", "f": "The projection on the front of the ulna, at the distal edge of the trochlear notch."}, "u-trochlear": {"k": "Landmark", "n": "Trochlear notch", "s": "Trochlear notch", "sub": "Ulna · proximal end, front", "f": "The large C-shaped hollow that grips the trochlea of the humerus."}, "u-radial-notch": {"k": "Landmark", "n": "Radial notch of the ulna", "s": "Radial notch", "sub": "Ulna · lateral side of the coronoid process", "f": "A small hollow on the lateral side of the coronoid process. The radial head turns in it."}, "r-shaft": {"k": "Bone", "n": "Radius", "s": "Radius", "sub": "Shaft (body) of the radius", "f": "The lateral forearm bone, on the thumb side. Its shaft bows slightly outward, away from the ulna."}, "r-carpal": {"k": "Landmark", "n": "Carpal articular surface", "s": "Carpal articular surface", "sub": "Radius · distal end", "f": "The smooth distal surface of the radius. It meets the scaphoid and the lunate."}, "r-styloid": {"k": "Landmark", "n": "Radial styloid process", "s": "Radial styloid process", "sub": "Radius · distal end, lateral tip", "f": "The pointed lateral tip of the radius at the wrist. It reaches further toward the hand than the ulnar styloid process."}, "r-notch": {"k": "Landmark", "n": "Ulnar notch of the radius", "s": "Ulnar notch", "sub": "Radius · distal end, medial side", "f": "A small hollow on the medial side of the distal radius. The ulnar head sits in it."}, "r-lister": {"k": "Landmark", "n": "Dorsal tubercle of the radius", "s": "Dorsal tubercle", "sub": "Radius · distal end, back", "f": "A small ridge on the back of the distal radius, also called Lister's tubercle. The tendon of extensor pollicis longus turns around it. Dashed because it is on the back."}, "r-ib": {"k": "Landmark", "n": "Interosseous border of the radius", "s": "Interosseous border (radius)", "sub": "Radius · medial edge of the shaft", "f": "The sharp medial edge of the shaft, facing the ulna. The interosseous membrane attaches here."}, "r-tub": {"k": "Landmark", "n": "Radial tuberosity", "s": "Radial tuberosity", "sub": "Radius · medial side, just distal to the neck", "f": "A bump on the medial side of the radius, also called the radial tubercle. The biceps tendon attaches here."}, "r-neck": {"k": "Landmark", "n": "Radial neck", "s": "Radial neck", "sub": "Radius · between the head and the tuberosity", "f": "The narrow part of the radius between the radial head and the radial tuberosity."}, "r-head": {"k": "Landmark", "n": "Radial head", "s": "Radial head", "sub": "Radius · proximal end", "f": "The disc-shaped proximal end of the radius. Its end surface meets the capitulum, and its rim turns in the radial notch of the ulna."}, "rc": {"k": "Joint", "n": "Radiocarpal joint", "s": "Radiocarpal joint", "sub": "The wrist joint", "f": "The radius and its articular disc meet the scaphoid, lunate and triquetrum. The ulna is not part of it."}, "dru": {"k": "Joint", "n": "Distal radioulnar joint", "s": "Distal radioulnar joint", "sub": "Ulnar head and ulnar notch of the radius", "f": "A pivot joint. The distal radius swings around the ulnar head when the palm turns up and down."}, "pru": {"k": "Joint", "n": "Proximal radioulnar joint", "s": "Proximal radioulnar joint", "sub": "Radial head and radial notch of the ulna", "f": "A pivot joint. The radial head turns in the radial notch of the ulna, which lets the forearm rotate."}, "hr": {"k": "Joint", "n": "Humeroradial joint", "s": "Humeroradial joint", "sub": "Elbow · capitulum and radial head", "f": "The capitulum of the humerus meets the radial head. It is one part of the elbow joint."}, "hu": {"k": "Joint", "n": "Humeroulnar joint", "s": "Humeroulnar joint", "sub": "Elbow · trochlea and trochlear notch", "f": "The trochlea of the humerus meets the trochlear notch of the ulna. It is the hinge of the elbow."}};
+const IDS = Object.keys(PARTS);
+const TOTAL = IDS.length;
+const ROUND = 10;
+const hand = document.getElementById('hand');
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const el = id => document.getElementById(id);
+const nodeOf = id => hand.querySelector('[data-id="' + id + '"]');
+let mode = 'explore';
+let jointsOn = true;
+let current = null;
+let found = new Set();
+let quiz = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('forearm-found') || '[]');
+  found = new Set(saved.filter(id => PARTS[id]));
+} catch (e) {}
+function save() {
+  try { localStorage.setItem('forearm-found', JSON.stringify([...found])); } catch (e) {}
+}
+
+/* ---------- shared display ---------- */
+function showCount() {
+  let html;
+  if (mode === 'explore') html = 'Found <b>' + found.size + '</b> of ' + TOTAL;
+  else if (quiz.over) html = 'Score <b>' + quiz.score + '</b> of ' + quiz.ids.length;
+  else html = 'Score <b>' + quiz.score + '</b> · question ' + (quiz.i + 1) + ' of ' + quiz.ids.length;
+  el('count').innerHTML = html;
+}
+function setCard(tag, tone, name, sub, fact) {
+  el('kind').textContent = tag;
+  el('kind').dataset.k = tone;
+  el('name').textContent = name;
+  el('sub').textContent = sub;
+  el('fact').textContent = fact;
+}
+function setActions(showMe, nextLabel) {
+  el('show-me').hidden = !showMe;
+  el('next').hidden = !nextLabel;
+  if (nextLabel) el('next').textContent = nextLabel;
+  el('actions').hidden = !showMe && !nextLabel;
+}
+function placeTip(node) {
+  const r = node.querySelector('.vis').getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  tip.hidden = false;
+  const half = tip.offsetWidth / 2 + 8;
+  let x = r.left + r.width / 2 - s.left;
+  x = Math.max(half, Math.min(s.width - half, x));
+  const above = r.top - s.top - 10;
+  const below = above < tip.offsetHeight + 6;
+  tip.classList.toggle('below', below);
+  tip.style.left = x + 'px';
+  tip.style.top = (below ? r.bottom - s.top + 10 : above) + 'px';
+}
+function highlight(id, tone) {
+  const node = nodeOf(id);
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  node.classList.add('sel');
+  hand.classList.add('has-sel');
+  current = id;
+  tip.textContent = PARTS[id].s;
+  tip.classList.toggle('good', tone === 'good');
+  tip.classList.toggle('bad', tone === 'bad');
+  placeTip(node);
+}
+function clearSelection() {
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  hand.classList.remove('has-sel');
+  tip.hidden = true;
+  current = null;
+}
+
+/* ---------- explore ---------- */
+function explore(id, countIt = true) {
+  const p = PARTS[id];
+  highlight(id);
+  setCard(p.k, p.k, p.n, p.sub, p.f);
+  if (countIt) { found.add(id); save(); }
+  showCount();
+}
+function exploreIdle() {
+  clearSelection();
+  setCard('Bone', 'Bone', 'Tap a part of the drawing', 'Its name appears here. Tap the same spot again to see the part underneath.', '');
+  setActions(false, null);
+  showCount();
+}
+
+/* ---------- quiz ---------- */
+function startRound() {
+  const isJoint = id => PARTS[id].k === 'Joint' || PARTS[id].k === 'Suture';
+  const pool = IDS.filter(id => !PARTS[id].noquiz && (jointsOn || !isJoint(id)));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const seen = new Set();
+  const uniq = pool.filter(id => !seen.has(PARTS[id].n) && seen.add(PARTS[id].n));
+  quiz = { ids: uniq.slice(0, ROUND), i: 0, score: 0, missed: [], first: true, done: false, over: false };
+  ask();
+}
+/* Same name more than once in one view: the question says where, and only that one counts. */
+const DUP = (() => {
+  const g = {};
+  IDS.forEach(id => { const k = (PARTS[id].v || '') + '|' + PARTS[id].n; (g[k] = g[k] || new Set()).add(PARTS[id].sub); });
+  const d = {};
+  IDS.forEach(id => { if (g[(PARTS[id].v || '') + '|' + PARTS[id].n].size > 1) d[id] = true; });
+  return d;
+})();
+function where(id) {
+  const s = PARTS[id].sub || '';
+  const i = s.indexOf(' · ');
+  return i >= 0 ? s.slice(i + 3) : s;
+}
+function qLabel(id) { return DUP[id] ? PARTS[id].n + ' (' + where(id) + ')' : PARTS[id].n; }
+function tapLabel(id) { return DUP[id] ? PARTS[id].s + ' (' + where(id) + ')' : PARTS[id].s; }
+function isRight(id, target) {
+  if (id === target) return true;
+  if (PARTS[id].n !== PARTS[target].n) return false;
+  return !DUP[target] || PARTS[id].sub === PARTS[target].sub;
+}
+function ask() {
+  clearSelection();
+  quiz.first = true;
+  quiz.done = false;
+  const t = quiz.ids[quiz.i];
+  if (typeof showView === 'function' && PARTS[t].v) showView(PARTS[t].v);
+  setCard('Question ' + (quiz.i + 1) + ' of ' + quiz.ids.length, 'Question', qLabel(t), 'Tap it on the drawing.', '');
+  setActions(false, null);
+  showCount();
+}
+function nextLabel() {
+  return quiz.i === quiz.ids.length - 1 ? 'See results' : 'Next';
+}
+function miss() {
+  if (quiz.first) { quiz.first = false; quiz.missed.push(quiz.ids[quiz.i]); }
+}
+function answer(id, stack) {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  if (!isRight(id, target) && stack) { const hit = stack.find(s => isRight(s, target)); if (hit) id = hit; }
+  if (isRight(id, target)) {
+    quiz.done = true;
+    if (quiz.first) quiz.score++;
+    highlight(id, 'good');
+    setCard(quiz.first ? 'Correct' : 'Got it', 'Correct', qLabel(target), p.sub, p.f);
+    setActions(false, nextLabel());
+  } else {
+    miss();
+    highlight(id, 'bad');
+    const same = PARTS[id].n === p.n;
+    setCard('Try again', 'Wrong', qLabel(target),
+      (same ? 'Right structure, wrong one. You tapped the one at ' + where(id) + '.' : 'Not quite. You tapped: ' + tapLabel(id) + '.'), '');
+    setActions(true, null);
+  }
+  showCount();
+}
+function showAnswer() {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  miss();
+  quiz.done = true;
+  highlight(target);
+  setCard('Answer', 'Answer', qLabel(target), p.sub, p.f);
+  setActions(false, nextLabel());
+}
+function next() {
+  if (quiz.over) { startRound(); return; }
+  quiz.i++;
+  if (quiz.i < quiz.ids.length) { ask(); return; }
+  quiz.over = true;
+  quiz.i = quiz.ids.length - 1;
+  clearSelection();
+  const review = quiz.missed.length
+    ? 'Review these: ' + quiz.missed.map(id => tapLabel(id)).join('; ') + '.'
+    : 'Every one right on the first try.';
+  setCard('Round complete', 'Bone', 'You got ' + quiz.score + ' of ' + quiz.ids.length + ' on the first try', review, '');
+  setActions(false, 'New round');
+  showCount();
+}
+
+/* ---------- controls ---------- */
+function setMode(m) {
+  mode = m;
+  el('mode-explore').setAttribute('aria-pressed', String(m === 'explore'));
+  el('mode-quiz').setAttribute('aria-pressed', String(m === 'quiz'));
+  el('reset').textContent = m === 'quiz' ? 'New round' : 'Start over';
+  el('lede').textContent = m === 'quiz'
+    ? "Find each part the card names. Ten questions a round. Right forearm, AP view: hand at the top, radius on your right."
+    : "Tap any part of a bone or a red joint to see its name. This is a right forearm, AP view with the palm forward, shown the way the X-ray is displayed: hand at the top, elbow at the bottom, radius on your right.";
+  if (m === 'quiz') startRound(); else exploreIdle();
+}
+/* Every part stacked under the tapped point, top first. A bone covered by its own landmarks is still found:
+   in Explore, tapping the same spot again steps down to the part underneath; in the quiz, a tap counts if the
+   asked part lies under the finger. */
+function partsAt(x, y) {
+  const ids = [];
+  document.elementsFromPoint(x, y).forEach(e => {
+    const p = e.closest && e.closest('#hand .part');
+    if (p && !ids.includes(p.dataset.id)) ids.push(p.dataset.id);
+  });
+  return ids;
+}
+hand.addEventListener('click', e => {
+  const node = e.target.closest('.part');
+  const stack = node ? partsAt(e.clientX, e.clientY) : [];
+  if (mode === 'quiz') { if (node) answer(node.dataset.id, stack); return; }
+  if (!node) { exploreIdle(); return; }
+  const i = stack.indexOf(current);
+  explore(i >= 0 && stack.length > 1 ? stack[(i + 1) % stack.length] : node.dataset.id);
+});
+hand.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const node = e.target.closest('.part');
+  if (!node) return;
+  e.preventDefault();
+  if (mode === 'quiz') answer(node.dataset.id); else explore(node.dataset.id);
+});
+function labelParts() {
+  hand.querySelectorAll('.part').forEach(n => {
+    n.setAttribute('aria-label', mode === 'quiz' ? 'Part of the drawing' : PARTS[n.dataset.id].n);
+  });
+}
+el('mode-explore').addEventListener('click', () => { setMode('explore'); labelParts(); });
+el('mode-quiz').addEventListener('click', () => { setMode('quiz'); labelParts(); });
+el('show-me').addEventListener('click', showAnswer);
+el('next').addEventListener('click', next);
+el('toggle-joints').addEventListener('click', e => {
+  jointsOn = !jointsOn;
+  e.currentTarget.setAttribute('aria-pressed', String(jointsOn));
+  e.currentTarget.textContent = jointsOn ? 'Joints shown' : 'Joints hidden';
+  hand.classList.toggle('no-joints', !jointsOn);
+  if (mode === 'quiz') startRound();
+  else if (!jointsOn && current && PARTS[current].k === 'Joint') exploreIdle();
+});
+el('reset').addEventListener('click', () => {
+  if (mode === 'quiz') { startRound(); return; }
+  found = new Set();
+  save();
+  exploreIdle();
+});
+window.addEventListener('resize', () => { if (current) placeTip(nodeOf(current)); });
+
+/* A link ending in #quiz opens straight into the quiz. Otherwise open with one part named,
+   so the first view shows what a tap does. */
+requestAnimationFrame(() => {
+  if (location.hash === '#quiz') setMode('quiz');
+  else { showCount(); explore('r-head', false); }
+  labelParts();
+});
+const BANK = [{"id": "SAMPLE-meet-the-forearm-01", "t": "Sample question 1 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 1. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-02", "t": "Sample question 2 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 2. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-03", "t": "Sample question 3 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 3. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-04", "t": "Sample question 4 about the forearm. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 4. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-05", "t": "Sample question 5 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 5. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-06", "t": "Sample question 6 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 6. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-07", "t": "Sample question 7 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 7. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-08", "t": "Sample question 8 about the forearm. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 8. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-09", "t": "Sample question 9 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 9. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-forearm-10", "t": "Sample question 10 about the forearm. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 10. Replace with reviewed content in the real application."}];
+const BQ_INTRO = "Extra practice on the forearm: five synthetic placeholder questions (sample content only), picked at random each time you open this page.";
+
+/* ---------- practice questions from the synthetic placeholder set ---------- */
+{
+  const N = Math.min(5, BANK.length);
+  const deck = BANK.map((_, i) => i);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  let pos = 0, right = 0, done = 0;
+  const list = document.getElementById('bq-list');
+  function deal() {
+    if (pos + N > deck.length) pos = 0;
+    const set = deck.slice(pos, pos + N); pos += N;
+    right = 0; done = 0;
+    list.innerHTML = '';
+    document.getElementById('bq-score').textContent = '';
+    set.forEach((qi, n) => {
+      const q = BANK[qi];
+      const box = document.createElement('div'); box.className = 'bq-box';
+      const num = document.createElement('div'); num.className = 'bq-n'; num.textContent = 'Question ' + (n + 1) + ' of ' + N;
+      const t = document.createElement('p'); t.className = 'bq-t'; t.textContent = q.t;
+      const opts = document.createElement('div'); opts.className = 'bq-opts';
+      const why = document.createElement('p'); why.className = 'bq-why';
+      q.o.forEach((o, k) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'bq-opt';
+        const L = document.createElement('b'); L.textContent = 'ABCD'[k];
+        b.append(L, document.createTextNode(o));
+        b.addEventListener('click', () => {
+          const btns = [...opts.children];
+          btns.forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add('right'); });
+          const ok = k === q.a;
+          if (!ok) b.classList.add('wrong');
+          why.textContent = (ok ? 'Correct. ' : 'Not quite. The answer is ' + 'ABCD'[q.a] + '. ') + q.w + ' (Sample item ' + q.id + ')';
+          done++; if (ok) right++;
+          if (done === N) document.getElementById('bq-score').textContent = 'You got ' + right + ' of ' + N + ' right. Tap New questions for another set.';
+        });
+        opts.appendChild(b);
+      });
+      box.append(num, t, opts, why);
+      list.appendChild(box);
+    });
+  }
+  document.getElementById('bq-intro').textContent = BQ_INTRO;
+  document.getElementById('bq-new').addEventListener('click', deal);
+  deal();
+}
+function renderMCQ() {}
+</script>
+
+</body></html>

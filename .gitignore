@@ -1,0 +1,27 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets and local config (this sandbox needs none)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs, OS and editor files
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+
+# deployment tooling must never be linked to this sandbox
+.vercel/
+.supabase/
+.local-data/

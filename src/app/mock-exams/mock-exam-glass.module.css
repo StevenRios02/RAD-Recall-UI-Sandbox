@@ -1,0 +1,189 @@
+/* The existing learner shell supplies the theme, navigation and ambient backdrop. */
+:global(.dashboard-glass .learner-content):has(.surface) {
+  background: transparent;
+}
+.surface {
+  color: var(--glass-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.surface :global(:is(.mock-exam-stack, .mock-results-stack, .mock-exam-panel)) {
+  margin-inline: auto;
+}
+.surface :global(:is(.mock-exam-card, .mock-exam-panel, .mock-question-card, .mock-session-side, .mock-results-score, .mock-taxonomy-panel, .mock-review-panel, .mock-submit-dialog, .mock-calculator, .mock-session-header)) {
+  min-width: 0;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: var(--glass-radius);
+  color: var(--glass-text);
+  background: var(--glass-surface);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 15%), inset 0 1px rgb(255 255 255 / 10%);
+}
+.surface :global(:is(.mock-exam-card, .mock-question-card, .mock-results-score)) {
+  background: linear-gradient(145deg, var(--glass-surface), color-mix(in srgb, var(--glass-surface) 94%, transparent));
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+.surface :global(:is(.mock-exam-stack, .mock-results-stack) > :is(.page-eyebrow, .page-title, .page-subtitle, .mock-result-definition)) {
+  margin-block: 0;
+}
+.surface :global(.page-title) {
+  text-wrap: balance;
+}
+.surface :global(:is(h1, h2, h3, h4, .mock-exam-facts dd, .mock-results-score strong, .mock-taxonomy-row strong, .mock-question-stem, .mock-review-stem)) {
+  color: var(--glass-text);
+}
+.surface :global(:is(.page-eyebrow, .panel-kicker, .page-subtitle, .mock-exam-description, .mock-exam-panel p, .mock-exam-target, .mock-exam-disclaimer, .mock-exam-facts dt, .mock-timer-label, .mock-question-topline, .mock-response-hint, .mock-selection-count, .mock-save-state, .mock-nav-heading p, .mock-nav-legend, .mock-submit-area p, .mock-submit-dialog p, .mock-results-score span, .mock-result-definition, .mock-taxonomy-row, .mock-review-heading > div > p, .mock-review-total, .mock-review-qmeta, .mock-review-type, .mock-review-option-status, .mock-review-explanation p, .mock-review-empty)) {
+  color: var(--glass-muted);
+}
+.surface :global(:is(.mock-exam-notice, .mock-order-answer, .mock-review-explanation, .mock-calculator-display, .mock-option, .mock-ordered-list li, .mock-review-options li, .mock-option-mark, .mock-review-option-mark, .mock-nav-item, .mock-review-filters button, .mock-order-button, .mock-calculator-keys button)) {
+  color: var(--glass-text);
+  border-color: var(--rr-line-strong);
+  background: var(--glass-well);
+}
+.surface :global(:is(.mock-exam-notice strong, .mock-review-filters button span)) {
+  color: inherit;
+}
+.surface :global(:is(.mock-exam-notice, .mock-order-answer)) {
+  border-inline-start-color: var(--glass-action);
+}
+.surface :global(:is(.mock-exam-facts, .mock-question-actions, .mock-submit-area, .mock-taxonomy-row, .mock-review-filters)) {
+  border-color: var(--rr-line-strong);
+}
+.surface :global(:is(.mock-exam-status, .mock-pilot-tag, .mock-review-unanswered, .mock-review-right, .mock-review-wrong)) {
+  color: var(--glass-muted);
+  border-color: var(--rr-line-strong);
+  background: var(--glass-well);
+}
+.surface :global(.mock-exam-status > span) { background: currentColor; }
+.surface :global(:is(.mock-exam-status:not(.mock-exam-status-ready), .mock-pilot-tag, .mock-review-wrong)) { color: var(--glass-warning); }
+.surface :global(:is(.mock-exam-status-ready, .mock-review-right)) { color: var(--glass-success); }
+.surface :global(:is(.mock-exam-action-error, .mock-save-error, .mock-submit-error)) {
+  color: var(--glass-error);
+  background: var(--glass-well);
+  border-inline-start: 3px solid var(--glass-error);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: .875rem;
+}
+.surface :global(.mock-submit-error) { color: var(--glass-error) !important; }
+
+.surface :global(:is(.mock-exam-back, .mock-retry)) {
+  overflow-wrap: anywhere;
+  color: var(--glass-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.surface :global(.mock-exam-back) {
+  background: var(--glass-well);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.surface :global(.button.button-primary) {
+  min-height: 44px;
+  border: 1px solid var(--glass-outline);
+  color: var(--glass-action-text);
+  background: var(--glass-action);
+}
+.surface :global(.button.button-secondary) {
+  min-height: 44px;
+  border: 1px solid var(--glass-outline);
+  color: var(--glass-text);
+  background: var(--glass-well);
+}
+.surface :global(:is(button, a, input):focus-visible),
+.surface :global(.mock-option:has(input:focus-visible)),
+.surface :global(:is(.mock-question-stem, .mock-review-stem):focus) {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.surface :global(:is(button, a, .mock-question-stem, .mock-review-stem)) { scroll-margin-block-start: 84px; }
+
+.surface :global(.mock-session-header) { position: relative; z-index: 5; padding: 16px 20px; }
+.surface :global(.mock-session-tools) { gap: 10px; }
+.surface :global(.mock-timer) {
+  color: var(--glass-action);
+  background: var(--glass-well);
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.surface :global(.mock-session-progress) { background: var(--glass-well); }
+.surface :global(.mock-session-progress span) { background: var(--glass-action); }
+.surface :global(.mock-option-list) { min-width: 0; }
+.surface :global(.mock-option input) { flex: 0 0 18px; accent-color: var(--glass-action); }
+.surface :global(.mock-option:hover:not(:has(input:disabled))) { border-color: var(--glass-action); }
+.surface :global(:is(.mock-option-selected, .mock-option-selected:hover, .mock-review-filters button[aria-pressed="true"])) {
+  border-color: var(--glass-action);
+  background: color-mix(in srgb, var(--glass-action) 13%, var(--glass-well));
+}
+.surface :global(.mock-option-mark) { border-radius: 50%; }
+.surface :global(:is(.mock-nav-item, .mock-review-filters button, .mock-order-button, .mock-calculator-keys button)) { min-height: 44px; }
+.surface :global(.mock-question-nav) {
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+}
+.surface :global(.mock-nav-item) {
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.surface :global(.mock-nav-item.is-answered) {
+  color: var(--glass-success);
+  background: color-mix(in srgb, var(--glass-success) 12%, var(--glass-well));
+}
+.surface :global(.mock-nav-item.is-partial) { color: var(--glass-warning); }
+.surface :global(.mock-nav-item.is-current) { border-color: var(--glass-action); }
+.surface :global(.mock-nav-item.is-flagged) { box-shadow: inset 0 -3px var(--glass-warning); }
+.surface :global(.mock-nav-legend span:first-child::before) { border-color: var(--glass-action); }
+.surface :global(.mock-nav-legend span:nth-child(2)::before) { background: var(--glass-success); }
+.surface :global(.mock-nav-legend span:nth-child(3)::before) { background: var(--glass-warning); }
+.surface :global(.mock-nav-legend span:last-child::before) { background: var(--glass-well); }
+.surface :global(.mock-save-dot) { background: var(--glass-success); }
+.surface :global(:is(.mock-save-saving, .mock-save-reconnecting)) { background: var(--glass-warning); }
+.surface :global(:is(.mock-save-failed, .mock-save-offline, .mock-save-conflict)) { background: var(--glass-error); }
+
+.surface :global(.mock-submit-dialog::backdrop) { background: rgb(4 10 22 / 72%); }
+.surface :global(.mock-submit-dialog) {
+  inset: 0;
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.surface :global(.mock-submit-dialog .mock-submit-error) { margin-top: 12px; }
+/* Anchor below the header so the open calculator cannot cover its own toggle. */
+.surface :global(.mock-calculator) {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  width: min(270px, 100%);
+  max-height: min(320px, 55dvh);
+  overflow: auto;
+}
+.surface :global(.mock-review-options li.is-key) { border-color: var(--glass-success); }
+.surface :global(.mock-review-options li.is-wrong-choice) { border-color: var(--glass-error); }
+.surface :global(.mock-results-score > div:first-child strong) { font-family: var(--font-display); }
+.surface :global(:is(.mock-results-score strong, .mock-taxonomy-row strong)) {
+  font-variant-numeric: tabular-nums;
+}
+.surface :global(:is(.mock-review-options li, .mock-ordered-list li) > span) { min-width: 0; }
+
+@media (max-width: 1000px) {
+  .surface :global(.mock-session-layout) { grid-template-columns: minmax(0, 1fr); }
+  .surface :global(.mock-session-side) { position: static; }
+}
+@media (max-width: 620px) {
+  .surface :global(.mock-session-header) { padding: 14px; }
+  .surface :global(.mock-session-tools) { justify-content: flex-start; }
+  .surface :global(.mock-results-score) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .surface :global(:is(.mock-exam-card, .mock-question-card, .mock-results-score)) {
+    background: var(--glass-surface);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface :global(.mock-session-progress span) { transition: none; }
+}

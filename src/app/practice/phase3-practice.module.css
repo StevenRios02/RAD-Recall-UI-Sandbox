@@ -1,0 +1,427 @@
+/* Phase 3 Standard Quick Practice presentation; scoped by local module classes. */
+
+:global(.dashboard-glass:not(.learner-app-dashboard) .learner-content):has(.practicePage) {
+  color: var(--rr-text);
+  background: transparent;
+}
+
+.practicePage {
+  min-width: 0;
+  min-height: calc(100vh - 108px);
+  color: var(--rr-text);
+}
+.sessionPage {
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+.practicePage :global(.page-title) {
+  color: var(--rr-text);
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+.practicePage :global(.page-subtitle),
+.practicePage :global(.page-eyebrow) {
+  color: var(--rr-text-secondary);
+}
+.practicePage :global(.panel-kicker),
+.practicePage :global(.helper-copy) {
+  color: var(--rr-text-muted);
+}
+.practicePage :global(.page-stack) {
+  min-width: 0;
+}
+.practicePage .intro {
+  display: grid;
+  gap: 12px;
+}
+.practicePage .modeCard {
+  min-width: 0;
+  border-color: var(--rr-line-strong);
+  color: var(--rr-text);
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 14px 32px rgb(0 0 0 / 20%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+.practicePage .modeMark {
+  border: 1px solid var(--rr-line-strong);
+  color: var(--glass-action);
+  background: color-mix(in srgb, var(--rr-blue) 18%, var(--rr-surface));
+}
+.practicePage .modeCopy h2,
+.practicePage .questionTitle,
+.practicePage .feedback h2,
+.practicePage .resultCard h2,
+.practicePage .resultItem h2,
+.practicePage .resultItem h3 {
+  color: var(--rr-text);
+}
+.practicePage .modeCopy > p:not(:global(.panel-kicker)),
+.practicePage .sessionNote,
+.practicePage .questionMeta,
+.practicePage.statusPanel,
+.practicePage .statusPanel,
+.practicePage .resultCard p,
+.practicePage .resultItem p {
+  color: var(--rr-text-secondary);
+}
+.practicePage .modeCount {
+  border-color: var(--rr-line);
+  color: var(--rr-text-muted);
+}
+.practicePage .modeCount strong {
+  color: var(--glass-action);
+}
+.practicePage .sessionNote {
+  padding: 12px 15px;
+  border: 1px solid var(--rr-line);
+  border-inline-start: 3px solid var(--rr-blue-bright);
+  border-radius: 10px;
+  background: var(--glass-surface);
+  line-height: 1.65;
+}
+.practicePage .action {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 17px;
+  border: 1px solid var(--glass-outline);
+  border-radius: 10px;
+  color: var(--glass-action-text);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glass-action) 90%, #fff), var(--glass-action));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--rr-bg) 72%, #000), inset 0 1px 0 rgb(255 255 255 / 35%);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.practicePage .action:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.practicePage .action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.practicePage .action:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+.practicePage .action:focus-visible,
+.practicePage .option:focus-within,
+.practicePage .questionTitle:focus-visible,
+.practicePage .feedback:focus {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.practicePage .sessionTopline,
+.practicePage .progressLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.practicePage .sessionTopline {
+  color: var(--rr-text-secondary);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+.practicePage .sessionExit {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 9px;
+  color: var(--rr-text);
+  background: color-mix(in srgb, var(--rr-surface-raised) 80%, transparent);
+  cursor: pointer;
+}
+.practicePage .unsavedNotice {
+  padding: 12px 15px;
+  border: 1px solid var(--rr-line);
+  border-inline-start: 3px solid var(--rr-blue-bright);
+  border-radius: 10px;
+  color: var(--rr-text-secondary);
+  background: color-mix(in srgb, var(--rr-surface) 75%, transparent);
+  line-height: 1.6;
+}
+.practicePage .progressLine {
+  padding: 10px 14px;
+  border: 1px solid var(--rr-line);
+  border-radius: 10px;
+  color: var(--rr-text-secondary);
+  background: color-mix(in srgb, var(--rr-surface-raised) 80%, var(--rr-well));
+  font-size: 13px;
+  font-weight: 650;
+}
+.practicePage .questionPanel,
+.practicePage .resultCard,
+.practicePage .resultItem,
+.practicePage.statusPanel,
+.practicePage .statusPanel {
+  min-width: 0;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 16px;
+  color: var(--rr-text);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--rr-surface-raised) 85%, transparent), color-mix(in srgb, var(--rr-surface) 80%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 14px 32px rgb(0 0 0 / 18%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+.practicePage .questionTitle {
+  max-width: 760px;
+  margin: 20px 0 22px;
+  font-size: clamp(1.3rem, 2.25vw, 1.8rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.practicePage .questionTitle,
+.practicePage .feedback {
+  scroll-margin-block-start: 80px;
+}
+.practicePage .questionTitle:focus,
+.practicePage .feedback:focus {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--glass-focus);
+  border-radius: 4px;
+}
+.practicePage .questionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.practicePage .questionMeta span {
+  padding: 5px 9px;
+  border: 1px solid var(--rr-line);
+  border-radius: 999px;
+  color: var(--rr-text-secondary);
+  background: color-mix(in srgb, var(--rr-surface-raised) 72%, var(--rr-well));
+  font-size: 11px;
+}
+.practicePage .answerList {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.practicePage .option {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 11px;
+  color: var(--rr-text);
+  background: color-mix(in srgb, var(--rr-surface) 82%, transparent);
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.practicePage .option:hover:not(:has(input:disabled)) {
+  border-color: var(--rr-blue-bright);
+  background: color-mix(in srgb, var(--rr-surface-raised) 92%, transparent);
+}
+.practicePage .option input {
+  accent-color: var(--glass-action);
+}
+.practicePage .optionSelected {
+  border-color: var(--rr-blue-bright);
+  background: color-mix(in srgb, var(--rr-blue) 20%, var(--rr-surface));
+}
+.practicePage .answerLetter {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 50%;
+  color: var(--rr-text);
+  background: var(--glass-well);
+  font-size: 12px;
+  font-weight: 750;
+}
+.practicePage .answerStatus {
+  margin-inline-start: auto;
+  color: var(--rr-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.practicePage .optionCorrect {
+  border-color: var(--glass-success);
+  background: color-mix(in srgb, var(--glass-success) 16%, var(--rr-surface));
+}
+.practicePage .optionWrong {
+  border-color: var(--glass-error);
+  background: color-mix(in srgb, var(--glass-error) 14%, var(--rr-surface));
+}
+.practicePage .feedback {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: 13px;
+  color: var(--rr-text);
+  background: color-mix(in srgb, var(--rr-surface-raised) 83%, transparent);
+}
+.practicePage .feedbackGood {
+  border-inline-start: 4px solid var(--glass-success);
+}
+.practicePage .feedbackNeedsWork {
+  border-inline-start: 4px solid var(--glass-warning);
+}
+.practicePage .feedback p {
+  color: var(--rr-text-secondary);
+  line-height: 1.7;
+}
+.practicePage .feedback :global(.quick-correct-answer),
+.practicePage .feedback :global(.quick-option-explanation) {
+  color: var(--rr-text-secondary) !important;
+}
+.practicePage .feedbackHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rr-text);
+  font-size: 17px;
+}
+.practicePage .feedbackSymbol {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.practicePage .questionActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+.practicePage .error {
+  padding: 12px 14px;
+  border: 1px solid var(--glass-error);
+  border-radius: 10px;
+  color: var(--glass-error);
+  background: color-mix(in srgb, var(--glass-error) 12%, var(--rr-surface));
+}
+.practicePage .resultCard,
+.practicePage .resultItem {
+  padding: 22px;
+}
+.practicePage .resultCard,
+.practicePage .resultItem:global(.session-card) {
+  min-height: 0;
+}
+.practicePage .resultItems,
+.practicePage .resultChoices {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.practicePage .resultItems > li {
+  list-style: none;
+}
+.practicePage .resultChoices > li {
+  padding: 10px 12px;
+  border: 1px solid var(--rr-line);
+  border-radius: 9px;
+  color: var(--rr-text-secondary);
+  background: var(--glass-well);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.practicePage .emptyState {
+  padding: 18px;
+  border: 1px dashed var(--rr-line-strong);
+  border-radius: 12px;
+  color: var(--rr-text-secondary);
+  background: color-mix(in srgb, var(--rr-surface) 66%, transparent);
+}
+.practicePage.statusPanel,
+.practicePage .statusPanel {
+  min-height: 0;
+  padding: 18px 20px;
+  line-height: 1.7;
+}
+.practicePage a.resultLink {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--glass-action);
+  background: var(--glass-well);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.practicePage .resultLink:focus-visible {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.practicePage .mainAction {
+  align-self: flex-start;
+}
+.resultsPage {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+@media (max-width: 700px) {
+  .practicePage {
+    min-height: calc(100vh - 120px);
+  }
+  .practicePage .modeCard {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+  }
+  .practicePage .modeCount {
+    grid-column: 2;
+    width: fit-content;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 0 0;
+    border-top: 1px solid var(--rr-line);
+    border-inline-start: 0;
+  }
+  .practicePage .questionPanel {
+    padding: 21px 16px;
+  }
+  .practicePage .resultCard,
+  .practicePage .resultItem {
+    padding: 17px 15px;
+  }
+  .practicePage .sessionTopline,
+  .practicePage .progressLine {
+    align-items: flex-start;
+  }
+  .practicePage .questionActions {
+    align-items: stretch;
+  }
+  .practicePage .questionActions .action {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practicePage .option,
+  .practicePage .action {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :global(.dashboard-glass) .practicePage .modeCard,
+  :global(.dashboard-glass) .practicePage .questionPanel,
+  :global(.dashboard-glass) .practicePage .resultCard,
+  :global(.dashboard-glass) .practicePage .resultItem,
+  :global(.dashboard-glass) .practicePage.statusPanel,
+  :global(.dashboard-glass) .practicePage .statusPanel {
+    background: var(--rr-surface) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

@@ -1,0 +1,146 @@
+/* Phase 1 primitives: every rule is scoped to the existing app shell. */
+.dashboard-glass {
+  --glass-space-1: 4px;
+  --glass-space-2: 8px;
+  --glass-space-3: 12px;
+  --glass-space-4: 16px;
+  --glass-space-6: 24px;
+  --glass-radius: 18px;
+  --glass-surface: rgb(18 32 52 / 78%);
+  --glass-well: rgb(8 16 30 / 82%);
+  --glass-text: #edf7ff;
+  --glass-muted: #acc0d3;
+  --glass-outline: rgb(138 176 212 / 42%);
+  --glass-focus: #96deff;
+  --glass-action: #80d1f7;
+  --glass-action-text: #071b2c;
+  --glass-success: #76dcb4;
+  --glass-warning: #ffd27e;
+  --glass-error: #ffadb5;
+  color-scheme: dark;
+}
+.dashboard-glass[data-theme="light"] {
+  --glass-surface: rgb(246 250 254 / 78%);
+  --glass-well: rgb(232 241 250 / 86%);
+  --glass-text: #10243a;
+  --glass-muted: #465d74;
+  --glass-outline: rgb(108 142 174 / 52%);
+  --glass-focus: #075a91;
+  --glass-action: #075a91;
+  --glass-action-text: #fff;
+  --glass-success: #166449;
+  --glass-warning: #74500b;
+  --glass-error: #a52740;
+  color-scheme: light;
+}
+.dashboard-glass .glass-panel,
+.dashboard-glass .glass-well,
+.dashboard-glass .glass-status {
+  min-width: 0;
+  padding: var(--glass-space-6);
+  border: 1px solid var(--glass-outline);
+  border-radius: var(--glass-radius);
+  color: var(--glass-text);
+  background: var(--glass-surface);
+}
+.dashboard-glass .glass-panel {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 8px 24px rgb(0 0 0 / 14%);
+}
+.dashboard-glass .glass-well { background: var(--glass-well); }
+.dashboard-glass .glass-status { border-inline-start-width: 4px; }
+.dashboard-glass .glass-status[data-tone="success"] { border-inline-start-color: var(--glass-success); }
+.dashboard-glass .glass-status[data-tone="warning"] { border-inline-start-color: var(--glass-warning); }
+.dashboard-glass .glass-status[data-tone="error"] { border-inline-start-color: var(--glass-error); }
+.dashboard-glass .glass-muted { color: var(--glass-muted); }
+.dashboard-glass .glass-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: var(--glass-space-2);
+  padding: 10px 16px;
+  border: 1px solid var(--glass-outline);
+  border-radius: 10px;
+  color: var(--glass-action-text);
+  background: var(--glass-action);
+  font: inherit;
+  cursor: pointer;
+}
+.dashboard-glass .glass-action[data-variant="secondary"] {
+  color: var(--glass-text);
+  background: var(--glass-well);
+}
+.dashboard-glass .glass-action:hover:not(:disabled) { filter: brightness(1.06); }
+.dashboard-glass .glass-action:active:not(:disabled) { transform: translateY(1px); }
+.dashboard-glass .glass-action:disabled { opacity: .65; cursor: default; }
+.dashboard-glass .glass-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-outline);
+  border-radius: 8px;
+  color: var(--glass-text);
+  background: var(--glass-well);
+  font: inherit;
+}
+.dashboard-glass .glass-field[aria-invalid="true"] { border-color: var(--glass-error); }
+.dashboard-glass .glass-field:disabled { opacity: .65; }
+.dashboard-glass :is(.glass-action, .glass-field):focus-visible,
+.dashboard-glass .shell-skip-link:focus-visible {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 4px;
+}
+.dashboard-glass .shell-skip-link {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  z-index: 50;
+  padding: 12px 16px;
+  color: var(--glass-action-text);
+  background: var(--glass-action);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+.dashboard-glass .shell-skip-link:focus { transform: none; }
+.dashboard-glass .icon-quiet { width: 44px; height: 44px; }
+.dashboard-glass .theme-toggle-button { min-height: 44px; }
+.dashboard-glass[data-theme="light"] .theme-toggle-label { color: #182534; }
+/* Non-dashboard learner routes share the translucent glass chassis and backdrop. */
+.dashboard-glass .learner-content { min-width: 0; }
+@media (max-width: 760px) {
+  .dashboard-glass .glass-panel,
+  .dashboard-glass .glass-well,
+  .dashboard-glass .glass-status { padding: var(--glass-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-glass .glass-action { transition: none; transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dashboard-glass {
+    --glass-surface: #122238;
+    --glass-well: #081321;
+  }
+  .dashboard-glass[data-theme="light"] {
+    --glass-surface: #ffffff;
+    --glass-well: #edf4fa;
+  }
+  .dashboard-glass .learner-glass-frame,
+  .dashboard-glass .learner-sidebar { background: var(--glass-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .dashboard-glass :is(.glass-panel, .glass-well, .glass-status, .glass-action, .glass-field) {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .dashboard-glass :is(.side-link-active, .glass-action, .glass-field, .shell-skip-link):focus-visible { outline: 3px solid Highlight; }
+}
+
+.dashboard-glass:not(.learner-app-dashboard) .learner-content {
+  flex: 1;
+  color: var(--rr-text);
+  background: transparent;
+}

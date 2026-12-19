@@ -1,0 +1,461 @@
+.page {
+  --cyan: #39d0f5;
+  --cyan-bright: #80e7ff;
+  --text: #f5f8fd;
+  --muted: #c3d0e0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: var(--text);
+  background: #020916;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.content {
+  width: min(100%, 1536px);
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.hero {
+  margin: 0;
+}
+
+.heroArtwork {
+  margin: 0;
+}
+
+.mockupImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.signup {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  width: min(1120px, calc(100% - 48px));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(24px, 2.5vw, 36px) clamp(22px, 2.8vw, 42px);
+  border: 1px solid rgba(80, 194, 232, 0.86);
+  border-radius: 22px;
+  background: #030e20;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(217, 246, 255, 0.15);
+}
+
+.signupCopy {
+  min-width: 0;
+}
+
+.sectionEyebrow {
+  margin: 0 0 8px;
+  color: #8ce8ff;
+  font-size: 0.68rem;
+  font-weight: 760;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.signupCopy h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 1.7vw, 1.5rem);
+  font-weight: 760;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.signupCopy > p:last-child {
+  max-width: 470px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.signupCopy a {
+  color: #ecf8ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(128, 231, 255, 0.78);
+  text-underline-offset: 3px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(228px, max-content);
+  grid-template-areas:
+    "field submit"
+    "consent consent"
+    "message message";
+  align-items: end;
+  gap: 11px 12px;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  grid-area: field;
+  min-width: 0;
+  gap: 7px;
+}
+
+.field label {
+  color: #e7f2fa;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.inputFrame {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 2px;
+  border: 1px solid #668096;
+  border-radius: 13px;
+  background: #06142a;
+}
+
+.inputFrame:focus-within {
+  border-color: var(--cyan-bright);
+}
+
+.emailInput {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  color: #0b1730;
+  background: #f3f6fb;
+  font: inherit;
+}
+
+.emailInput::placeholder {
+  color: #627183;
+}
+
+.emailInput:focus-visible,
+.consentRow input:focus-visible,
+.submit:focus-visible,
+.privacyLink:focus-visible,
+.signupCopy a:focus-visible {
+  outline: 3px solid var(--cyan-bright);
+  outline-offset: 3px;
+}
+
+.consentRow {
+  display: flex;
+  grid-area: consent;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.consentRow input {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--cyan);
+}
+
+.consentRow label {
+  cursor: pointer;
+}
+
+.submit {
+  grid-area: submit;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid rgba(191, 239, 255, 0.48);
+  border-radius: 13px;
+  color: #04122a;
+  background: var(--cyan);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 820;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow:
+    0 2px 0 rgba(1, 12, 29, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: background 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit:hover:not(:disabled) {
+    background: var(--cyan-bright);
+    box-shadow:
+      0 4px 11px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .inputFrame:hover::before {
+    opacity: 0.66;
+    animation: email-ring-orbit 10s linear infinite;
+  }
+}
+
+.submit:active:not(:disabled) {
+  background: #27b9dc;
+  box-shadow:
+    0 1px 0 rgba(1, 12, 29, 0.62),
+    inset 0 2px 4px rgba(1, 12, 29, 0.2);
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+.message {
+  grid-area: message;
+  min-height: 1.35em;
+  margin: 0;
+  color: #e5eff9;
+  font-size: 0.87rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.message:empty {
+  min-height: 0;
+}
+
+.error {
+  color: #ff9ba6;
+}
+
+.success {
+  color: #73f0b2;
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 48px));
+  box-sizing: border-box;
+  margin: 24px auto 0;
+  color: #a7b7ca;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  gap: 16px;
+}
+
+.privacyLink {
+  text-decoration: underline;
+  text-decoration-color: rgba(168, 187, 208, 0.7);
+  text-underline-offset: 3px;
+}
+
+@supports (background: conic-gradient(red, blue)) {
+  .inputFrame::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 296deg,
+      rgba(57, 208, 245, 0.12) 316deg,
+      rgba(128, 231, 255, 0.76) 332deg,
+      rgba(57, 208, 245, 0.2) 344deg,
+      transparent 360deg
+    );
+    opacity: 0;
+    pointer-events: none;
+    animation: email-ring-entry 1.2s ease-out 1 both;
+  }
+
+  .inputFrame:focus-within::before {
+    opacity: 0.66;
+    animation: email-ring-orbit 10s linear infinite;
+  }
+}
+
+@keyframes email-ring-entry {
+  0% {
+    opacity: 0;
+    transform: rotate(-28deg);
+  }
+  30% {
+    opacity: 0.66;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(332deg);
+  }
+}
+
+@keyframes email-ring-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .signup {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(760px, calc(100% - 40px));
+    gap: 20px;
+    padding: 26px clamp(22px, 4vw, 38px);
+  }
+
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "field"
+      "consent"
+      "submit"
+      "message";
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .content {
+    padding-bottom: 20px;
+  }
+
+  .signup {
+    width: calc(100% - 32px);
+    padding: 21px 18px;
+    border-radius: 17px;
+    gap: 17px;
+  }
+
+  .sectionEyebrow {
+    font-size: 0.64rem;
+  }
+
+  .signupCopy h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+  }
+
+  .signupCopy > p:last-child {
+    margin-top: 8px;
+    font-size: 0.86rem;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100% - 32px);
+    text-align: center;
+    gap: 7px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit {
+    transition: none;
+  }
+
+  .inputFrame::before,
+  .inputFrame:hover::before,
+  .inputFrame:focus-within::before {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .signup {
+    border-color: #bceeff;
+    background: #020916;
+    box-shadow: none;
+  }
+
+  .inputFrame {
+    border-color: #9db6ca;
+  }
+}
+
+@media (forced-colors: active) {
+  .signup {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    color: CanvasText;
+  }
+
+  .sectionEyebrow,
+  .signupCopy > p:last-child,
+  .consentRow,
+  .field label {
+    color: CanvasText;
+  }
+
+  .signupCopy a {
+    color: LinkText;
+  }
+
+  .inputFrame {
+    border-color: FieldText;
+    background: Field;
+  }
+
+  .inputFrame::before {
+    display: none;
+  }
+
+  .emailInput {
+    color: FieldText;
+    background: Field;
+  }
+
+  .submit {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+
+  .emailInput:focus-visible,
+  .consentRow input:focus-visible,
+  .submit:focus-visible,
+  .privacyLink:focus-visible,
+  .signupCopy a:focus-visible {
+    outline-color: Highlight;
+  }
+}

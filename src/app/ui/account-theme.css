@@ -1,0 +1,175 @@
+.dashboard-glass.account-theme-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 5vh, 48px);
+  min-height: 100svh;
+  padding: clamp(16px, 3vw, 30px);
+}
+.dashboard-glass.account-theme-shell .account-shell-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 1120px);
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto;
+}
+.dashboard-glass.account-theme-shell .account-brand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  color: var(--rr-text);
+}
+.dashboard-glass.account-theme-shell .account-brand > img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgb(105 205 250 / 34%));
+}
+.dashboard-glass.account-theme-shell .account-brand > span { display: grid; gap: 2px; }
+.dashboard-glass.account-theme-shell .account-brand strong {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 16px;
+  letter-spacing: .12em;
+}
+.dashboard-glass.account-theme-shell .account-brand strong span { color: var(--rr-blue-bright); }
+.dashboard-glass.account-theme-shell .account-brand small {
+  color: var(--rr-text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.dashboard-glass.account-theme-shell .account-theme-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--glass-outline);
+  border-radius: 12px;
+  color: var(--glass-text);
+  background: var(--glass-surface);
+  font: inherit;
+  cursor: pointer;
+}
+.dashboard-glass.account-theme-shell .account-theme-toggle:hover { background: var(--glass-well); }
+.dashboard-glass.account-theme-shell .account-theme-toggle:focus-visible {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.dashboard-glass.account-theme-shell .account-theme-toggle > span { font-size: 18px; line-height: 1; }
+.dashboard-glass.account-theme-shell .account-shell-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  flex: 1;
+  align-content: start;
+  justify-items: center;
+  padding-bottom: clamp(20px, 5vh, 48px);
+}
+.dashboard-glass.account-theme-shell .account-page-main {
+  width: min(100%, 560px);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(22px, 5vw, 40px);
+  border-color: rgb(145 206 245 / 34%);
+  color: var(--glass-text);
+  background:
+    radial-gradient(circle at 12% 0%, rgb(164 224 255 / 10%), transparent 52%),
+    linear-gradient(155deg, rgb(16 30 52 / 92%), rgb(8 16 30 / 94%));
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: 0 22px 54px rgb(0 0 0 / 34%), inset 0 1px 0 rgb(236 246 255 / 16%);
+}
+.dashboard-glass.account-theme-shell .account-page-main--wide { width: min(100%, 820px); }
+.dashboard-glass.account-theme-shell .account-page-main h1,
+.dashboard-glass.account-theme-shell .account-page-main h2 {
+  margin-top: 0;
+  color: var(--glass-text);
+  font-family: var(--font-geist-sans), sans-serif;
+  line-height: 1.2;
+}
+.dashboard-glass.account-theme-shell .account-page-main h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); letter-spacing: -.035em; }
+.dashboard-glass.account-theme-shell .account-page-main h2 { font-size: 1.35rem; }
+.dashboard-glass.account-theme-shell .account-page-main p { color: var(--glass-muted); line-height: 1.65; }
+.dashboard-glass.account-theme-shell .account-page-main a {
+  color: var(--glass-action);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+.dashboard-glass.account-theme-shell .account-page-main a:hover { color: var(--glass-focus); }
+.dashboard-glass.account-theme-shell .account-page-main .glass-field {
+  color: var(--glass-text);
+  background: var(--glass-well);
+}
+.dashboard-glass.account-theme-shell .account-page-main .glass-action {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border-color: transparent;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.dashboard-glass.account-theme-shell .account-page-main .account-subsection {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-outline);
+}
+.dashboard-glass.account-theme-shell .account-page-main .glass-well {
+  padding: 20px;
+  border-color: var(--glass-outline);
+  color: var(--glass-text);
+  background: var(--glass-well);
+}
+.dashboard-glass.account-theme-shell .account-page-main [role="alert"]:not(:empty) {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--glass-error);
+  color: var(--glass-error);
+}
+.dashboard-glass.account-theme-shell .account-page-main [role="status"]:not(:empty) {
+  color: var(--glass-success);
+}
+.dashboard-glass.account-theme-shell .account-page-main button:not(.glass-action) {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.dashboard-glass[data-theme="light"].account-theme-shell .account-page-main {
+  border-color: rgb(89 125 156 / 42%);
+  background:
+    radial-gradient(circle at 12% 0%, rgb(255 255 255 / 62%), transparent 54%),
+    linear-gradient(155deg, rgb(239 246 251 / 94%), rgb(222 234 243 / 96%));
+  box-shadow: 0 22px 54px rgb(16 36 58 / 14%), inset 0 1px 0 rgb(255 255 255 / 90%);
+}
+.dashboard-glass[data-theme="light"].account-theme-shell .account-brand strong span { color: #075a91; }
+@media (max-width: 560px) {
+  .dashboard-glass.account-theme-shell { gap: 28px; padding: 14px; }
+  .dashboard-glass.account-theme-shell .account-shell-header { gap: 8px; }
+  .dashboard-glass.account-theme-shell .account-brand { gap: 8px; }
+  .dashboard-glass.account-theme-shell .account-brand > img { width: 36px; height: 36px; }
+  .dashboard-glass.account-theme-shell .account-brand strong { font-size: 13px; }
+  .dashboard-glass.account-theme-shell .account-brand small { font-size: 8px; }
+  .dashboard-glass.account-theme-shell .account-theme-toggle { min-height: 44px; padding-inline: 10px; font-size: 13px; }
+  .dashboard-glass.account-theme-shell .account-page-main { padding: 22px 18px; }
+  .dashboard-glass.account-theme-shell .account-page-main .glass-well { padding: 16px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dashboard-glass.account-theme-shell .account-page-main { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .dashboard-glass.account-theme-shell .account-page-main,
+  .dashboard-glass.account-theme-shell .account-theme-toggle {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .dashboard-glass.account-theme-shell .account-theme-toggle:focus-visible { outline: 3px solid Highlight; }
+}

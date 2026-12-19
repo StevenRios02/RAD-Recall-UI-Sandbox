@@ -1,0 +1,621 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Meet the Scapula</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: one study card. The hand is the stage; the name of the tapped part (or the quiz question)
+   sits in a card that stays in reach: pinned to the bottom on phones, beside the hand on wide screens.
+   Single dark look on purpose, to match the course's navy "Meet the Hand" poster and page. */
+:root {
+  color-scheme: dark;
+  --bg: #141C3F;
+  --stage: #1E2B57;
+  --card: #26356B;
+  --line: #3B4C8F;
+  --fg: #F4F6FF;
+  --muted: #B4BFEA;
+  --ink: #18203F;
+  --glove: #FBD3BF;
+  --phal: #F7941D;
+  --phal2: #FFD23F;
+  --meta: #4A90E2;
+  --carp: #3DBE7B;
+  --carp2: #A6EBC4;
+  --hook: #2A9A60;
+  --fore: #F58BB5;
+  --disc: #BFE6F5;
+  --hum: #A78BFA;
+  --hum-l: #DDD2FF;
+  --fore-l: #FFD3E4;
+  --fore2: #E96AA2;
+  --fore2-l: #FFC1DA;
+  --ctx: #C8D3F0;
+  --ctx-l: #E9EEFB;
+  --scap: #35BDB0;
+  --scap-l: #BDEEE8;
+  --clav: #57B8EA;
+  --clav-l: #CFEBFB;
+  --tib: #F2A65A;
+  --tib-l: #FCDDB8;
+  --fib: #D9C24A;
+  --fib-l: #F3EAB0;
+  --joint: #FF4D5E;
+  --joint-ring: #FFFFFF;
+  --accent: #FFD23F;
+  --good: #4FE0A0;
+  --eye: #2A1D1A;
+  --mouth: #7A2E3A;
+  --blush: #FF6F8E;
+  --shadow: rgba(8, 12, 32, 0.55);
+  --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+html, body { background: var(--bg); }
+body { color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.layout { display: flex; flex-direction: column; gap: 14px; }
+.panel { display: contents; }
+
+.controls { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stage { order: 2; position: relative; background: var(--stage); border-radius: 22px; overflow: hidden; }
+.card { order: 3; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.legend { order: 4; }
+
+button { font: 600 15px var(--font-display); color: var(--fg); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, .part:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#toggle-joints[aria-pressed="true"] { background: var(--joint); border-color: var(--joint); color: var(--ink); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.modes { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.modes button { border: 0; background: transparent; padding: 7px 18px; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.count { margin-left: auto; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.count b { color: var(--fg); }
+
+#hand { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.glove { fill: none; stroke: var(--glove); stroke-linecap: round; stroke-linejoin: round; }
+.glove.fill { fill: var(--glove); }
+.part { cursor: pointer; outline: none; transition: opacity 0.15s ease; }
+.part .hit { fill: transparent; stroke: transparent; pointer-events: all; }
+.bone .vis { stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.phal .vis { fill: var(--phal); }
+.phal2 .vis { fill: var(--phal2); }
+.meta .vis { fill: var(--meta); }
+.carp .vis { fill: var(--carp); }
+.pisi .vis { fill: var(--carp2); stroke-dasharray: 9 7; }
+.fore .vis { fill: var(--fore); }
+.disc .vis { fill: var(--disc); stroke-width: 5; }
+.hum .vis { fill: var(--hum); }
+.rad .vis { fill: var(--fore); }
+.uln .vis { fill: var(--fore2); }
+.ctx .vis { fill: var(--ctx); }
+.scap .vis { fill: var(--scap); }
+.clav .vis { fill: var(--clav); }
+.tib .vis { fill: var(--tib); }
+.fib .vis { fill: var(--fib); }
+.mark.scap .vis { fill: var(--scap-l); }
+.mark.clav .vis { fill: var(--clav-l); }
+.mark.tib .vis { fill: var(--tib-l); }
+.mark.fib .vis { fill: var(--fib-l); }
+.mark.carp .vis { fill: var(--carp2); }
+.mark.meta .vis { fill: var(--disc); }
+.mark.phal .vis { fill: var(--phal2); }
+.see .vis { fill-opacity: 0.82; }
+.capbg { fill: var(--stage); opacity: 0.94; }
+.viewbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 10px 0; }
+.viewbar button { font-size: 14px; padding: 6px 13px; }
+.viewbar button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--ink); }
+.memb .vis { fill: var(--disc); fill-opacity: 0.9; stroke-width: 3; stroke-dasharray: 3 9; }
+.mark .vis { stroke-width: 4; }
+.mark.hum .vis { fill: var(--hum-l); }
+.mark.rad .vis { fill: var(--fore-l); }
+.mark.uln .vis { fill: var(--fore2-l); }
+.mark.ctx .vis { fill: var(--ctx-l); }
+.mark.back .vis { stroke-dasharray: 9 7; fill-opacity: 0.6; }
+.cap { font: 600 34px var(--font-display); fill: var(--muted); }
+.cap.small { font-size: 24px; font-weight: 500; }
+.hook { fill: var(--hook); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 6 5; pointer-events: none; }
+.joint .vis { fill: var(--joint); stroke: var(--joint-ring); stroke-width: 4; }
+.joint.line .vis { fill: none; stroke: var(--joint); stroke-width: 8; stroke-dasharray: 4 14; stroke-linecap: round; }
+.joint.line .hit { fill: none; }
+.face { pointer-events: none; }
+.eye { fill: var(--eye); } .shine { fill: var(--joint-ring); }
+.mouth { fill: var(--mouth); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.tongue { fill: var(--blush); } .cheek { fill: var(--blush); opacity: 0.75; }
+.has-sel .part:not(.sel) { opacity: 0.55; }
+.has-sel .face { opacity: 0.5; }
+.part.sel .vis { stroke-width: 8; }
+.mark.sel .vis { stroke-width: 6; fill-opacity: 1; }
+.joint.sel .vis { stroke-width: 6; }
+.joint.line.sel .vis { stroke-width: 11; }
+.no-joints .joints { display: none; }
+
+.tip { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); background: var(--fg); color: var(--ink); font: 600 15px/1.2 var(--font-display); padding: 7px 11px; border-radius: 11px; pointer-events: none; text-align: center; max-width: min(240px, calc(100% - 16px)); box-shadow: 0 6px 18px var(--shadow); }
+.tip.below { transform: translate(-50%, 0); }
+.tip.good { background: var(--good); }
+.tip.bad { background: var(--joint); }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px 15px; box-shadow: 0 10px 28px var(--shadow); }
+.kind { display: inline-block; font: 600 12px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: var(--ink); background: var(--accent); }
+.kind[data-k="Joint"], .kind[data-k="Wrong"] { background: var(--joint); }
+.kind[data-k="Cartilage"], .kind[data-k="Membrane"], .kind[data-k="Answer"] { background: var(--disc); }
+.kind[data-k="Landmark"] { background: var(--carp2); }
+.kind[data-k="Question"] { background: var(--fg); }
+.kind[data-k="Correct"] { background: var(--good); }
+.card h2 { font: 700 1.45rem/1.15 var(--font-display); margin: 8px 0 2px; text-wrap: balance; }
+.sub { color: var(--muted); font-weight: 600; margin: 0; }
+.fact { margin: 8px 0 0; max-width: 60ch; }
+.fact:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.sw.dash { background: transparent; border: 2px dashed var(--muted); }
+
+@media (min-width: 860px) {
+  .layout { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .panel { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(20px + env(safe-area-inset-top, 0px)); min-width: 0; }
+  .card { position: static; order: 0; padding: 20px 22px; }
+  .card h2 { font-size: 1.9rem; }
+  .stage, .legend { order: 0; }
+  .controls { order: -1; }
+  .count { margin-left: 0; flex-basis: 100%; }
+  #hand { max-height: 88vh; }
+}
+@media (prefers-reduced-motion: reduce) { .part { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Meet the Scapula</h1>
+    <p class="lede" id="lede">Tap any part of the bone to see its name. This is a right scapula (shoulder blade). Use the buttons above the drawing to switch between the view from the front and the view from behind.</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="Meet the Scapula diagram">
+      <div class="viewbar" id="viewbar" role="group" aria-label="X-ray view" hidden></div>
+      <svg id="hand" viewBox="0 0 850 930" xmlns="http://www.w3.org/2000/svg" aria-label="Unlabelled right scapula. Tap a part to see its name."><style>#hand .bone:not(.mark) .vis{stroke-width:5.5}#hand .mark .vis{stroke-width:3.6}#hand .mark.sel .vis{stroke-width:5.5}
+/* Practice questions: 5 placeholder questions about this body part, new random set on every visit */
+.mcq { display: none !important; }
+.bq { order: 6; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.bq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bq-head h3 { font: 700 1.2rem var(--font-display, 'Fredoka', sans-serif); margin: 0; }
+.bq-intro { margin: 0; color: var(--muted, #B4BFEA); font-size: 14px; }
+.bq-box { background: var(--card, #26356B); border: 1.5px solid var(--line, #3B4C8F); border-radius: 16px; padding: 14px 16px; }
+.bq-n { font: 600 12px var(--font-display, 'Fredoka', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #B4BFEA); }
+.bq-t { margin: 6px 0 10px; font-weight: 700; white-space: pre-line; }
+.bq-opts { display: grid; gap: 8px; }
+.bq-opt { text-align: left; border-radius: 12px; font: 600 15px/1.35 var(--font-body, 'Nunito', sans-serif); padding: 10px 12px; }
+.bq-opt b { font-family: var(--font-display, 'Fredoka', sans-serif); margin-right: 8px; }
+.bq-opt.right { background: var(--good, #4FE0A0); border-color: var(--good, #4FE0A0); color: var(--ink, #18203F); }
+.bq-opt.wrong { background: var(--joint, #FF4D5E); border-color: var(--joint, #FF4D5E); color: var(--ink, #18203F); }
+.bq-opt:disabled { cursor: default; }
+.bq-opt:disabled:not(.right):not(.wrong) { opacity: 0.6; }
+.bq-why { margin: 10px 0 0; color: var(--muted, #B4BFEA); }
+.bq-why:empty { display: none; }
+.bq-score { margin: 0; color: var(--muted, #B4BFEA); font-weight: 600; }
+</style><g class="view" data-view="anterior" style="display:none"><polyline class="glove" points="210,300 211,301" stroke-width="440"/>
+<polyline class="glove" points="176,300 176,1200" stroke-width="250"/>
+<polyline class="glove" points="560,240 600,1200" stroke-width="640"/>
+<polyline class="glove" points="240,150 900,70" stroke-width="200"/>
+<g class="part bone mark scap" data-id="ant-acromion" tabindex="0" role="button"><path class="hit" d="M302.0,178.0 C308.7,169.7 312.0,151.7 310.0,140.0 C308.0,128.3 301.7,116.0 290.0,108.0 C278.3,100.0 256.7,94.0 240.0,92.0 C223.3,90.0 203.3,91.3 190.0,96.0 C176.7,100.7 164.3,111.0 160.0,120.0 C155.7,129.0 157.3,143.3 164.0,150.0 C170.7,156.7 187.3,160.0 200.0,160.0 C212.7,160.0 229.3,150.0 240.0,150.0 C250.7,150.0 259.0,153.3 264.0,160.0 C269.0,166.7 263.7,187.0 270.0,190.0 C276.3,193.0 295.3,186.3 302.0,178.0 Z" stroke-width="12"/><path class="vis" d="M302.0,178.0 C308.7,169.7 312.0,151.7 310.0,140.0 C308.0,128.3 301.7,116.0 290.0,108.0 C278.3,100.0 256.7,94.0 240.0,92.0 C223.3,90.0 203.3,91.3 190.0,96.0 C176.7,100.7 164.3,111.0 160.0,120.0 C155.7,129.0 157.3,143.3 164.0,150.0 C170.7,156.7 187.3,160.0 200.0,160.0 C212.7,160.0 229.3,150.0 240.0,150.0 C250.7,150.0 259.0,153.3 264.0,160.0 C269.0,166.7 263.7,187.0 270.0,190.0 C276.3,193.0 295.3,186.3 302.0,178.0 Z"/></g>
+<g class="part bone hum" data-id="ant-humerus" tabindex="0" role="button"><path class="vis" d="M132.0,226.0 C143.7,219.7 162.3,212.0 178.0,212.0 C193.7,212.0 213.3,217.7 226.0,226.0 C238.7,234.3 248.3,248.7 254.0,262.0 C259.7,275.3 261.3,291.7 260.0,306.0 C258.7,320.3 252.3,336.3 246.0,348.0 C239.7,359.7 226.7,360.7 222.0,376.0 C217.3,391.3 219.0,319.3 218.0,440.0 C217.0,560.7 230.3,990.0 216.0,1100.0 C201.7,1210.0 146.0,1210.0 132.0,1100.0 C118.0,990.0 134.3,560.0 132.0,440.0 C129.7,320.0 123.3,396.7 118.0,380.0 C112.7,363.3 103.7,355.0 100.0,340.0 C96.3,325.0 94.7,305.0 96.0,290.0 C97.3,275.0 102.0,260.7 108.0,250.0 C114.0,239.3 120.3,232.3 132.0,226.0 Z"/></g>
+<g class="part bone scap" data-id="ant-body" tabindex="0" role="button"><path class="vis" d="M288.0,224.0 C293.0,213.0 297.3,215.3 306.0,214.0 C314.7,212.7 329.0,217.0 340.0,216.0 C351.0,215.0 362.0,210.7 372.0,208.0 C382.0,205.3 392.7,201.0 400.0,200.0 C407.3,199.0 411.0,199.7 416.0,202.0 C421.0,204.3 425.0,213.7 430.0,214.0 C435.0,214.3 434.3,207.3 446.0,204.0 C457.7,200.7 474.3,200.0 500.0,194.0 C525.7,188.0 568.3,175.7 600.0,168.0 C631.7,160.3 671.0,142.7 690.0,148.0 C709.0,153.3 708.7,174.7 714.0,200.0 C719.3,225.3 721.3,256.7 722.0,300.0 C722.7,343.3 721.0,403.3 718.0,460.0 C715.0,516.7 711.0,583.3 704.0,640.0 C697.0,696.7 686.0,761.3 676.0,800.0 C666.0,838.7 654.0,862.0 644.0,872.0 C634.0,882.0 627.7,874.3 616.0,860.0 C604.3,845.7 595.3,822.7 574.0,786.0 C552.7,749.3 517.7,690.3 488.0,640.0 C458.3,589.7 423.7,529.7 396.0,484.0 C368.3,438.3 338.7,386.7 322.0,366.0 C305.3,345.3 303.0,366.0 296.0,360.0 C289.0,354.0 283.3,343.3 280.0,330.0 C276.7,316.7 274.7,297.7 276.0,280.0 C277.3,262.3 283.0,235.0 288.0,224.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-subscap" tabindex="0" role="button"><path class="hit" d="M430.0,300.0 C448.3,258.3 520.0,256.3 560.0,250.0 C600.0,243.7 648.7,230.3 670.0,262.0 C691.3,293.7 687.7,377.0 688.0,440.0 C688.3,503.0 681.7,581.7 672.0,640.0 C662.3,698.3 652.0,783.3 630.0,790.0 C608.0,796.7 570.0,728.3 540.0,680.0 C510.0,631.7 468.3,563.3 450.0,500.0 C431.7,436.7 411.7,341.7 430.0,300.0 Z" stroke-width="12"/><path class="vis" d="M430.0,300.0 C448.3,258.3 520.0,256.3 560.0,250.0 C600.0,243.7 648.7,230.3 670.0,262.0 C691.3,293.7 687.7,377.0 688.0,440.0 C688.3,503.0 681.7,581.7 672.0,640.0 C662.3,698.3 652.0,783.3 630.0,790.0 C608.0,796.7 570.0,728.3 540.0,680.0 C510.0,631.7 468.3,563.3 450.0,500.0 C431.7,436.7 411.7,341.7 430.0,300.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-neck" tabindex="0" role="button"><path class="hit" d="M326.0,230.0 C332.0,218.3 357.7,212.0 366.0,222.0 C374.3,232.0 376.0,268.3 376.0,290.0 C376.0,311.7 373.3,341.0 366.0,352.0 C358.7,363.0 338.0,366.0 332.0,356.0 C326.0,346.0 331.0,313.0 330.0,292.0 C329.0,271.0 320.0,241.7 326.0,230.0 Z" stroke-width="12"/><path class="vis" d="M326.0,230.0 C332.0,218.3 357.7,212.0 366.0,222.0 C374.3,232.0 376.0,268.3 376.0,290.0 C376.0,311.7 373.3,341.0 366.0,352.0 C358.7,363.0 338.0,366.0 332.0,356.0 C326.0,346.0 331.0,313.0 330.0,292.0 C329.0,271.0 320.0,241.7 326.0,230.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-glenoid" tabindex="0" role="button"><path class="hit" d="M288.0,226.0 C292.3,218.7 300.7,214.0 306.0,218.0 C311.3,222.0 317.0,237.7 320.0,250.0 C323.0,262.3 324.3,277.0 324.0,292.0 C323.7,307.0 321.3,328.3 318.0,340.0 C314.7,351.7 309.0,360.0 304.0,362.0 C299.0,364.0 292.0,360.7 288.0,352.0 C284.0,343.3 281.3,325.0 280.0,310.0 C278.7,295.0 278.7,276.0 280.0,262.0 C281.3,248.0 283.7,233.3 288.0,226.0 Z" stroke-width="12"/><path class="vis" d="M288.0,226.0 C292.3,218.7 300.7,214.0 306.0,218.0 C311.3,222.0 317.0,237.7 320.0,250.0 C323.0,262.3 324.3,277.0 324.0,292.0 C323.7,307.0 321.3,328.3 318.0,340.0 C314.7,351.7 309.0,360.0 304.0,362.0 C299.0,364.0 292.0,360.7 288.0,352.0 C284.0,343.3 281.3,325.0 280.0,310.0 C278.7,295.0 278.7,276.0 280.0,262.0 C281.3,248.0 283.7,233.3 288.0,226.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-notch" tabindex="0" role="button"><path class="hit" d="M418.0,198.0 C420.7,196.3 427.3,207.7 432.0,208.0 C436.7,208.3 444.0,198.0 446.0,200.0 C448.0,202.0 446.7,215.3 444.0,220.0 C441.3,224.7 434.7,228.3 430.0,228.0 C425.3,227.7 418.0,223.0 416.0,218.0 C414.0,213.0 415.3,199.7 418.0,198.0 Z" stroke-width="12"/><path class="vis" d="M418.0,198.0 C420.7,196.3 427.3,207.7 432.0,208.0 C436.7,208.3 444.0,198.0 446.0,200.0 C448.0,202.0 446.7,215.3 444.0,220.0 C441.3,224.7 434.7,228.3 430.0,228.0 C425.3,227.7 418.0,223.0 416.0,218.0 C414.0,213.0 415.3,199.7 418.0,198.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-sup-border" tabindex="0" role="button"><path class="hit" d="M452.0,202.0 C459.7,198.0 475.3,198.0 500.0,192.0 C524.7,186.0 571.3,173.0 600.0,166.0 C628.7,159.0 659.7,150.3 672.0,150.0 C684.3,149.7 685.7,159.0 674.0,164.0 C662.3,169.0 630.7,173.0 602.0,180.0 C573.3,187.0 526.7,200.0 502.0,206.0 C477.3,212.0 462.3,216.7 454.0,216.0 C445.7,215.3 444.3,206.0 452.0,202.0 Z" stroke-width="12"/><path class="vis" d="M452.0,202.0 C459.7,198.0 475.3,198.0 500.0,192.0 C524.7,186.0 571.3,173.0 600.0,166.0 C628.7,159.0 659.7,150.3 672.0,150.0 C684.3,149.7 685.7,159.0 674.0,164.0 C662.3,169.0 630.7,173.0 602.0,180.0 C573.3,187.0 526.7,200.0 502.0,206.0 C477.3,212.0 462.3,216.7 454.0,216.0 C445.7,215.3 444.3,206.0 452.0,202.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-sup-angle" tabindex="0" role="button"><path class="hit" d="M676.0,146.0 C678.3,142.0 687.7,139.7 694.0,144.0 C700.3,148.3 711.3,163.0 714.0,172.0 C716.7,181.0 713.7,194.7 710.0,198.0 C706.3,201.3 697.0,197.0 692.0,192.0 C687.0,187.0 682.7,175.7 680.0,168.0 C677.3,160.3 673.7,150.0 676.0,146.0 Z" stroke-width="12"/><path class="vis" d="M676.0,146.0 C678.3,142.0 687.7,139.7 694.0,144.0 C700.3,148.3 711.3,163.0 714.0,172.0 C716.7,181.0 713.7,194.7 710.0,198.0 C706.3,201.3 697.0,197.0 692.0,192.0 C687.0,187.0 682.7,175.7 680.0,168.0 C677.3,160.3 673.7,150.0 676.0,146.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-med-border" tabindex="0" role="button"><path class="hit" d="M716.0,212.0 C719.3,226.3 723.3,258.7 724.0,300.0 C724.7,341.3 723.0,403.3 720.0,460.0 C717.0,516.7 712.3,586.7 706.0,640.0 C699.7,693.3 688.3,757.3 682.0,780.0 C675.7,802.7 666.3,799.7 668.0,776.0 C669.7,752.3 685.7,691.0 692.0,638.0 C698.3,585.0 703.0,514.3 706.0,458.0 C709.0,401.7 710.3,340.7 710.0,300.0 C709.7,259.3 703.0,228.7 704.0,214.0 C705.0,199.3 712.7,197.7 716.0,212.0 Z" stroke-width="12"/><path class="vis" d="M716.0,212.0 C719.3,226.3 723.3,258.7 724.0,300.0 C724.7,341.3 723.0,403.3 720.0,460.0 C717.0,516.7 712.3,586.7 706.0,640.0 C699.7,693.3 688.3,757.3 682.0,780.0 C675.7,802.7 666.3,799.7 668.0,776.0 C669.7,752.3 685.7,691.0 692.0,638.0 C698.3,585.0 703.0,514.3 706.0,458.0 C709.0,401.7 710.3,340.7 710.0,300.0 C709.7,259.3 703.0,228.7 704.0,214.0 C705.0,199.3 712.7,197.7 716.0,212.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-inf-angle" tabindex="0" role="button"><path class="hit" d="M664.0,806.0 C672.3,800.0 683.3,793.0 684.0,800.0 C684.7,807.0 674.7,835.3 668.0,848.0 C661.3,860.7 652.7,873.7 644.0,876.0 C635.3,878.3 617.7,868.7 616.0,862.0 C614.3,855.3 626.0,845.3 634.0,836.0 C642.0,826.7 655.7,812.0 664.0,806.0 Z" stroke-width="12"/><path class="vis" d="M664.0,806.0 C672.3,800.0 683.3,793.0 684.0,800.0 C684.7,807.0 674.7,835.3 668.0,848.0 C661.3,860.7 652.7,873.7 644.0,876.0 C635.3,878.3 617.7,868.7 616.0,862.0 C614.3,855.3 626.0,845.3 634.0,836.0 C642.0,826.7 655.7,812.0 664.0,806.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-lat-border" tabindex="0" role="button"><path class="hit" d="M326.0,378.0 C339.7,395.3 369.0,445.3 396.0,490.0 C423.0,534.7 458.7,596.0 488.0,646.0 C517.3,696.0 553.3,758.3 572.0,790.0 C590.7,821.7 597.7,827.0 600.0,836.0 C602.3,845.0 593.0,850.3 586.0,844.0 C579.0,837.7 576.7,829.7 558.0,798.0 C539.3,766.3 503.3,704.0 474.0,654.0 C444.7,604.0 408.7,542.7 382.0,498.0 C355.3,453.3 323.3,406.0 314.0,386.0 C304.7,366.0 312.3,360.7 326.0,378.0 Z" stroke-width="12"/><path class="vis" d="M326.0,378.0 C339.7,395.3 369.0,445.3 396.0,490.0 C423.0,534.7 458.7,596.0 488.0,646.0 C517.3,696.0 553.3,758.3 572.0,790.0 C590.7,821.7 597.7,827.0 600.0,836.0 C602.3,845.0 593.0,850.3 586.0,844.0 C579.0,837.7 576.7,829.7 558.0,798.0 C539.3,766.3 503.3,704.0 474.0,654.0 C444.7,604.0 408.7,542.7 382.0,498.0 C355.3,453.3 323.3,406.0 314.0,386.0 C304.7,366.0 312.3,360.7 326.0,378.0 Z"/></g>
+<g class="part bone mark scap" data-id="ant-coracoid" tabindex="0" role="button"><path class="hit" d="M412.0,206.0 C413.0,193.3 409.3,172.7 404.0,160.0 C398.7,147.3 390.7,135.3 380.0,130.0 C369.3,124.7 350.3,124.7 340.0,128.0 C329.7,131.3 320.3,141.7 318.0,150.0 C315.7,158.3 318.7,171.7 326.0,178.0 C333.3,184.3 352.7,182.0 362.0,188.0 C371.3,194.0 376.0,206.0 382.0,214.0 C388.0,222.0 393.0,237.3 398.0,236.0 C403.0,234.7 411.0,218.7 412.0,206.0 Z" stroke-width="12"/><path class="vis" d="M412.0,206.0 C413.0,193.3 409.3,172.7 404.0,160.0 C398.7,147.3 390.7,135.3 380.0,130.0 C369.3,124.7 350.3,124.7 340.0,128.0 C329.7,131.3 320.3,141.7 318.0,150.0 C315.7,158.3 318.7,171.7 326.0,178.0 C333.3,184.3 352.7,182.0 362.0,188.0 C371.3,194.0 376.0,206.0 382.0,214.0 C388.0,222.0 393.0,237.3 398.0,236.0 C403.0,234.7 411.0,218.7 412.0,206.0 Z"/></g>
+<g class="face" aria-hidden="true"><circle class="eye" cx="159.0" cy="620.0" r="10.0"/><circle class="shine" cx="162.5" cy="616.5" r="3.5"/><circle class="shine" cx="156.0" cy="623.5" r="1.8"/><circle class="eye" cx="193.0" cy="620.0" r="10.0"/><circle class="shine" cx="196.5" cy="616.5" r="3.5"/><circle class="shine" cx="190.0" cy="623.5" r="1.8"/><path class="mouth" d="M166.0,637.0 Q176.0,639.5 186.0,637.0 Q184.5,652.0 176.0,653.0 Q167.5,652.0 166.0,637.0 Z"/><path class="tongue" d="M170.0,647.5 Q176.0,643.0 182.0,647.5 Q180.0,651.5 176.0,652.0 Q172.0,651.5 170.0,647.5 Z"/><ellipse class="cheek" cx="143.0" cy="635.0" rx="8.5" ry="5.5"/><ellipse class="cheek" cx="209.0" cy="635.0" rx="8.5" ry="5.5"/></g>
+<rect class="capbg" x="560" y="18" width="253" height="96" rx="14"/>
+<text class="cap" x="576" y="60">Anterior view</text>
+<text class="cap small" x="576" y="90">outer side on left</text>
+<g class="joints"><g class="part joint line" data-id="ant-gh" tabindex="0" role="button"><path class="hit" d="M266.0,236.0 C266.7,245.3 270.3,272.7 270.0,292.0 C269.7,311.3 265.0,342.0 264.0,352.0" stroke-width="30"/><path class="vis" d="M266.0,236.0 C266.7,245.3 270.3,272.7 270.0,292.0 C269.7,311.3 265.0,342.0 264.0,352.0"/></g></g></g><g class="view" data-view="posterior" style="display:none"><polyline class="glove" points="640,300 641,301" stroke-width="440"/>
+<polyline class="glove" points="674,300 674,1200" stroke-width="250"/>
+<polyline class="glove" points="290,240 250,1200" stroke-width="640"/>
+<polyline class="glove" points="610,150 -50,70" stroke-width="200"/>
+<g class="part bone mark scap" data-id="post-coracoid" tabindex="0" role="button"><path class="hit" d="M438.0,206.0 C437.0,193.3 440.7,172.7 446.0,160.0 C451.3,147.3 459.3,135.3 470.0,130.0 C480.7,124.7 499.7,124.7 510.0,128.0 C520.3,131.3 529.7,141.7 532.0,150.0 C534.3,158.3 531.3,171.7 524.0,178.0 C516.7,184.3 497.3,182.0 488.0,188.0 C478.7,194.0 474.0,206.0 468.0,214.0 C462.0,222.0 457.0,237.3 452.0,236.0 C447.0,234.7 439.0,218.7 438.0,206.0 Z" stroke-width="12"/><path class="vis" d="M438.0,206.0 C437.0,193.3 440.7,172.7 446.0,160.0 C451.3,147.3 459.3,135.3 470.0,130.0 C480.7,124.7 499.7,124.7 510.0,128.0 C520.3,131.3 529.7,141.7 532.0,150.0 C534.3,158.3 531.3,171.7 524.0,178.0 C516.7,184.3 497.3,182.0 488.0,188.0 C478.7,194.0 474.0,206.0 468.0,214.0 C462.0,222.0 457.0,237.3 452.0,236.0 C447.0,234.7 439.0,218.7 438.0,206.0 Z"/></g>
+<g class="part bone hum" data-id="post-humerus" tabindex="0" role="button"><path class="vis" d="M718.0,226.0 C706.3,219.7 687.7,212.0 672.0,212.0 C656.3,212.0 636.7,217.7 624.0,226.0 C611.3,234.3 601.7,248.7 596.0,262.0 C590.3,275.3 588.7,291.7 590.0,306.0 C591.3,320.3 597.7,336.3 604.0,348.0 C610.3,359.7 623.3,360.7 628.0,376.0 C632.7,391.3 631.0,319.3 632.0,440.0 C633.0,560.7 619.7,990.0 634.0,1100.0 C648.3,1210.0 704.0,1210.0 718.0,1100.0 C732.0,990.0 715.7,560.0 718.0,440.0 C720.3,320.0 726.7,396.7 732.0,380.0 C737.3,363.3 746.3,355.0 750.0,340.0 C753.7,325.0 755.3,305.0 754.0,290.0 C752.7,275.0 748.0,260.7 742.0,250.0 C736.0,239.3 729.7,232.3 718.0,226.0 Z"/></g>
+<g class="part bone scap" data-id="post-body" tabindex="0" role="button"><path class="vis" d="M562.0,224.0 C557.0,213.0 552.7,215.3 544.0,214.0 C535.3,212.7 521.0,217.0 510.0,216.0 C499.0,215.0 488.0,210.7 478.0,208.0 C468.0,205.3 457.3,201.0 450.0,200.0 C442.7,199.0 439.0,199.7 434.0,202.0 C429.0,204.3 425.0,213.7 420.0,214.0 C415.0,214.3 415.7,207.3 404.0,204.0 C392.3,200.7 375.7,200.0 350.0,194.0 C324.3,188.0 281.7,175.7 250.0,168.0 C218.3,160.3 179.0,142.7 160.0,148.0 C141.0,153.3 141.3,174.7 136.0,200.0 C130.7,225.3 128.7,256.7 128.0,300.0 C127.3,343.3 129.0,403.3 132.0,460.0 C135.0,516.7 139.0,583.3 146.0,640.0 C153.0,696.7 164.0,761.3 174.0,800.0 C184.0,838.7 196.0,862.0 206.0,872.0 C216.0,882.0 222.3,874.3 234.0,860.0 C245.7,845.7 254.7,822.7 276.0,786.0 C297.3,749.3 332.3,690.3 362.0,640.0 C391.7,589.7 426.3,529.7 454.0,484.0 C481.7,438.3 511.3,386.7 528.0,366.0 C544.7,345.3 547.0,366.0 554.0,360.0 C561.0,354.0 566.7,343.3 570.0,330.0 C573.3,316.7 575.3,297.7 574.0,280.0 C572.7,262.3 567.0,235.0 562.0,224.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-supraspinous" tabindex="0" role="button"><path class="hit" d="M170.0,290.0 C151.7,279.7 150.0,240.3 150.0,222.0 C150.0,203.7 151.7,188.3 170.0,180.0 C188.3,171.7 225.0,169.0 260.0,172.0 C295.0,175.0 345.7,192.0 380.0,198.0 C414.3,204.0 456.0,201.3 466.0,208.0 C476.0,214.7 454.3,230.0 440.0,238.0 C425.7,246.0 410.0,248.3 380.0,256.0 C350.0,263.7 295.0,278.3 260.0,284.0 C225.0,289.7 188.3,300.3 170.0,290.0 Z" stroke-width="12"/><path class="vis" d="M170.0,290.0 C151.7,279.7 150.0,240.3 150.0,222.0 C150.0,203.7 151.7,188.3 170.0,180.0 C188.3,171.7 225.0,169.0 260.0,172.0 C295.0,175.0 345.7,192.0 380.0,198.0 C414.3,204.0 456.0,201.3 466.0,208.0 C476.0,214.7 454.3,230.0 440.0,238.0 C425.7,246.0 410.0,248.3 380.0,256.0 C350.0,263.7 295.0,278.3 260.0,284.0 C225.0,289.7 188.3,300.3 170.0,290.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-infraspinous" tabindex="0" role="button"><path class="hit" d="M154.0,384.0 C179.0,362.7 254.0,364.0 300.0,352.0 C346.0,340.0 396.7,315.3 430.0,312.0 C463.3,308.7 495.3,310.7 500.0,332.0 C504.7,353.3 478.0,398.7 458.0,440.0 C438.0,481.3 408.0,531.7 380.0,580.0 C352.0,628.3 316.0,693.3 290.0,730.0 C264.0,766.7 243.3,815.0 224.0,800.0 C204.7,785.0 186.3,693.3 174.0,640.0 C161.7,586.7 153.3,522.7 150.0,480.0 C146.7,437.3 129.0,405.3 154.0,384.0 Z" stroke-width="12"/><path class="vis" d="M154.0,384.0 C179.0,362.7 254.0,364.0 300.0,352.0 C346.0,340.0 396.7,315.3 430.0,312.0 C463.3,308.7 495.3,310.7 500.0,332.0 C504.7,353.3 478.0,398.7 458.0,440.0 C438.0,481.3 408.0,531.7 380.0,580.0 C352.0,628.3 316.0,693.3 290.0,730.0 C264.0,766.7 243.3,815.0 224.0,800.0 C204.7,785.0 186.3,693.3 174.0,640.0 C161.7,586.7 153.3,522.7 150.0,480.0 C146.7,437.3 129.0,405.3 154.0,384.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-neck" tabindex="0" role="button"><path class="hit" d="M524.0,230.0 C518.0,218.3 492.3,212.0 484.0,222.0 C475.7,232.0 474.0,268.3 474.0,290.0 C474.0,311.7 476.7,341.0 484.0,352.0 C491.3,363.0 512.0,366.0 518.0,356.0 C524.0,346.0 519.0,313.0 520.0,292.0 C521.0,271.0 530.0,241.7 524.0,230.0 Z" stroke-width="12"/><path class="vis" d="M524.0,230.0 C518.0,218.3 492.3,212.0 484.0,222.0 C475.7,232.0 474.0,268.3 474.0,290.0 C474.0,311.7 476.7,341.0 484.0,352.0 C491.3,363.0 512.0,366.0 518.0,356.0 C524.0,346.0 519.0,313.0 520.0,292.0 C521.0,271.0 530.0,241.7 524.0,230.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-glenoid" tabindex="0" role="button"><path class="hit" d="M562.0,226.0 C557.7,218.7 549.3,214.0 544.0,218.0 C538.7,222.0 533.0,237.7 530.0,250.0 C527.0,262.3 525.7,277.0 526.0,292.0 C526.3,307.0 528.7,328.3 532.0,340.0 C535.3,351.7 541.0,360.0 546.0,362.0 C551.0,364.0 558.0,360.7 562.0,352.0 C566.0,343.3 568.7,325.0 570.0,310.0 C571.3,295.0 571.3,276.0 570.0,262.0 C568.7,248.0 566.3,233.3 562.0,226.0 Z" stroke-width="12"/><path class="vis" d="M562.0,226.0 C557.7,218.7 549.3,214.0 544.0,218.0 C538.7,222.0 533.0,237.7 530.0,250.0 C527.0,262.3 525.7,277.0 526.0,292.0 C526.3,307.0 528.7,328.3 532.0,340.0 C535.3,351.7 541.0,360.0 546.0,362.0 C551.0,364.0 558.0,360.7 562.0,352.0 C566.0,343.3 568.7,325.0 570.0,310.0 C571.3,295.0 571.3,276.0 570.0,262.0 C568.7,248.0 566.3,233.3 562.0,226.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-notch" tabindex="0" role="button"><path class="hit" d="M432.0,198.0 C429.3,196.3 422.7,207.7 418.0,208.0 C413.3,208.3 406.0,198.0 404.0,200.0 C402.0,202.0 403.3,215.3 406.0,220.0 C408.7,224.7 415.3,228.3 420.0,228.0 C424.7,227.7 432.0,223.0 434.0,218.0 C436.0,213.0 434.7,199.7 432.0,198.0 Z" stroke-width="12"/><path class="vis" d="M432.0,198.0 C429.3,196.3 422.7,207.7 418.0,208.0 C413.3,208.3 406.0,198.0 404.0,200.0 C402.0,202.0 403.3,215.3 406.0,220.0 C408.7,224.7 415.3,228.3 420.0,228.0 C424.7,227.7 432.0,223.0 434.0,218.0 C436.0,213.0 434.7,199.7 432.0,198.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-sup-border" tabindex="0" role="button"><path class="hit" d="M398.0,202.0 C390.3,198.0 374.7,198.0 350.0,192.0 C325.3,186.0 278.7,173.0 250.0,166.0 C221.3,159.0 190.3,150.3 178.0,150.0 C165.7,149.7 164.3,159.0 176.0,164.0 C187.7,169.0 219.3,173.0 248.0,180.0 C276.7,187.0 323.3,200.0 348.0,206.0 C372.7,212.0 387.7,216.7 396.0,216.0 C404.3,215.3 405.7,206.0 398.0,202.0 Z" stroke-width="12"/><path class="vis" d="M398.0,202.0 C390.3,198.0 374.7,198.0 350.0,192.0 C325.3,186.0 278.7,173.0 250.0,166.0 C221.3,159.0 190.3,150.3 178.0,150.0 C165.7,149.7 164.3,159.0 176.0,164.0 C187.7,169.0 219.3,173.0 248.0,180.0 C276.7,187.0 323.3,200.0 348.0,206.0 C372.7,212.0 387.7,216.7 396.0,216.0 C404.3,215.3 405.7,206.0 398.0,202.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-sup-angle" tabindex="0" role="button"><path class="hit" d="M174.0,146.0 C171.7,142.0 162.3,139.7 156.0,144.0 C149.7,148.3 138.7,163.0 136.0,172.0 C133.3,181.0 136.3,194.7 140.0,198.0 C143.7,201.3 153.0,197.0 158.0,192.0 C163.0,187.0 167.3,175.7 170.0,168.0 C172.7,160.3 176.3,150.0 174.0,146.0 Z" stroke-width="12"/><path class="vis" d="M174.0,146.0 C171.7,142.0 162.3,139.7 156.0,144.0 C149.7,148.3 138.7,163.0 136.0,172.0 C133.3,181.0 136.3,194.7 140.0,198.0 C143.7,201.3 153.0,197.0 158.0,192.0 C163.0,187.0 167.3,175.7 170.0,168.0 C172.7,160.3 176.3,150.0 174.0,146.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-med-border" tabindex="0" role="button"><path class="hit" d="M134.0,212.0 C130.7,226.3 126.7,258.7 126.0,300.0 C125.3,341.3 127.0,403.3 130.0,460.0 C133.0,516.7 137.7,586.7 144.0,640.0 C150.3,693.3 161.7,757.3 168.0,780.0 C174.3,802.7 183.7,799.7 182.0,776.0 C180.3,752.3 164.3,691.0 158.0,638.0 C151.7,585.0 147.0,514.3 144.0,458.0 C141.0,401.7 139.7,340.7 140.0,300.0 C140.3,259.3 147.0,228.7 146.0,214.0 C145.0,199.3 137.3,197.7 134.0,212.0 Z" stroke-width="12"/><path class="vis" d="M134.0,212.0 C130.7,226.3 126.7,258.7 126.0,300.0 C125.3,341.3 127.0,403.3 130.0,460.0 C133.0,516.7 137.7,586.7 144.0,640.0 C150.3,693.3 161.7,757.3 168.0,780.0 C174.3,802.7 183.7,799.7 182.0,776.0 C180.3,752.3 164.3,691.0 158.0,638.0 C151.7,585.0 147.0,514.3 144.0,458.0 C141.0,401.7 139.7,340.7 140.0,300.0 C140.3,259.3 147.0,228.7 146.0,214.0 C145.0,199.3 137.3,197.7 134.0,212.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-inf-angle" tabindex="0" role="button"><path class="hit" d="M186.0,806.0 C177.7,800.0 166.7,793.0 166.0,800.0 C165.3,807.0 175.3,835.3 182.0,848.0 C188.7,860.7 197.3,873.7 206.0,876.0 C214.7,878.3 232.3,868.7 234.0,862.0 C235.7,855.3 224.0,845.3 216.0,836.0 C208.0,826.7 194.3,812.0 186.0,806.0 Z" stroke-width="12"/><path class="vis" d="M186.0,806.0 C177.7,800.0 166.7,793.0 166.0,800.0 C165.3,807.0 175.3,835.3 182.0,848.0 C188.7,860.7 197.3,873.7 206.0,876.0 C214.7,878.3 232.3,868.7 234.0,862.0 C235.7,855.3 224.0,845.3 216.0,836.0 C208.0,826.7 194.3,812.0 186.0,806.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-lat-border" tabindex="0" role="button"><path class="hit" d="M524.0,378.0 C510.3,395.3 481.0,445.3 454.0,490.0 C427.0,534.7 391.3,596.0 362.0,646.0 C332.7,696.0 296.7,758.3 278.0,790.0 C259.3,821.7 252.3,827.0 250.0,836.0 C247.7,845.0 257.0,850.3 264.0,844.0 C271.0,837.7 273.3,829.7 292.0,798.0 C310.7,766.3 346.7,704.0 376.0,654.0 C405.3,604.0 441.3,542.7 468.0,498.0 C494.7,453.3 526.7,406.0 536.0,386.0 C545.3,366.0 537.7,360.7 524.0,378.0 Z" stroke-width="12"/><path class="vis" d="M524.0,378.0 C510.3,395.3 481.0,445.3 454.0,490.0 C427.0,534.7 391.3,596.0 362.0,646.0 C332.7,696.0 296.7,758.3 278.0,790.0 C259.3,821.7 252.3,827.0 250.0,836.0 C247.7,845.0 257.0,850.3 264.0,844.0 C271.0,837.7 273.3,829.7 292.0,798.0 C310.7,766.3 346.7,704.0 376.0,654.0 C405.3,604.0 441.3,542.7 468.0,498.0 C494.7,453.3 526.7,406.0 536.0,386.0 C545.3,366.0 537.7,360.7 524.0,378.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-lat-angle" tabindex="0" role="button"><path class="hit" d="M550.0,362.0 C547.0,357.7 534.7,360.3 528.0,366.0 C521.3,371.7 510.7,388.3 510.0,396.0 C509.3,403.7 518.0,412.7 524.0,412.0 C530.0,411.3 541.7,400.3 546.0,392.0 C550.3,383.7 553.0,366.3 550.0,362.0 Z" stroke-width="12"/><path class="vis" d="M550.0,362.0 C547.0,357.7 534.7,360.3 528.0,366.0 C521.3,371.7 510.7,388.3 510.0,396.0 C509.3,403.7 518.0,412.7 524.0,412.0 C530.0,411.3 541.7,400.3 546.0,392.0 C550.3,383.7 553.0,366.3 550.0,362.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-spine" tabindex="0" role="button"><path class="hit" d="M132.0,318.0 C152.7,309.0 215.3,305.3 260.0,296.0 C304.7,286.7 360.0,274.3 400.0,262.0 C440.0,249.7 474.0,236.3 500.0,222.0 C526.0,207.7 543.0,182.0 556.0,176.0 C569.0,170.0 580.7,175.7 578.0,186.0 C575.3,196.3 566.3,221.3 540.0,238.0 C513.7,254.7 465.0,271.3 420.0,286.0 C375.0,300.7 317.3,315.3 270.0,326.0 C222.7,336.7 159.0,351.3 136.0,350.0 C113.0,348.7 111.3,327.0 132.0,318.0 Z" stroke-width="12"/><path class="vis" d="M132.0,318.0 C152.7,309.0 215.3,305.3 260.0,296.0 C304.7,286.7 360.0,274.3 400.0,262.0 C440.0,249.7 474.0,236.3 500.0,222.0 C526.0,207.7 543.0,182.0 556.0,176.0 C569.0,170.0 580.7,175.7 578.0,186.0 C575.3,196.3 566.3,221.3 540.0,238.0 C513.7,254.7 465.0,271.3 420.0,286.0 C375.0,300.7 317.3,315.3 270.0,326.0 C222.7,336.7 159.0,351.3 136.0,350.0 C113.0,348.7 111.3,327.0 132.0,318.0 Z"/></g>
+<g class="part bone mark scap" data-id="post-acromion" tabindex="0" role="button"><path class="hit" d="M548.0,178.0 C541.3,169.7 538.0,151.7 540.0,140.0 C542.0,128.3 548.3,116.0 560.0,108.0 C571.7,100.0 593.3,94.0 610.0,92.0 C626.7,90.0 646.7,91.3 660.0,96.0 C673.3,100.7 685.7,111.0 690.0,120.0 C694.3,129.0 692.7,143.3 686.0,150.0 C679.3,156.7 662.7,160.0 650.0,160.0 C637.3,160.0 620.7,150.0 610.0,150.0 C599.3,150.0 591.0,153.3 586.0,160.0 C581.0,166.7 586.3,187.0 580.0,190.0 C573.7,193.0 554.7,186.3 548.0,178.0 Z" stroke-width="12"/><path class="vis" d="M548.0,178.0 C541.3,169.7 538.0,151.7 540.0,140.0 C542.0,128.3 548.3,116.0 560.0,108.0 C571.7,100.0 593.3,94.0 610.0,92.0 C626.7,90.0 646.7,91.3 660.0,96.0 C673.3,100.7 685.7,111.0 690.0,120.0 C694.3,129.0 692.7,143.3 686.0,150.0 C679.3,156.7 662.7,160.0 650.0,160.0 C637.3,160.0 620.7,150.0 610.0,150.0 C599.3,150.0 591.0,153.3 586.0,160.0 C581.0,166.7 586.3,187.0 580.0,190.0 C573.7,193.0 554.7,186.3 548.0,178.0 Z"/></g>
+<g class="face" aria-hidden="true"><circle class="eye" cx="657.0" cy="620.0" r="10.0"/><circle class="shine" cx="660.5" cy="616.5" r="3.5"/><circle class="shine" cx="654.0" cy="623.5" r="1.8"/><circle class="eye" cx="691.0" cy="620.0" r="10.0"/><circle class="shine" cx="694.5" cy="616.5" r="3.5"/><circle class="shine" cx="688.0" cy="623.5" r="1.8"/><path class="mouth" d="M664.0,637.0 Q674.0,639.5 684.0,637.0 Q682.5,652.0 674.0,653.0 Q665.5,652.0 664.0,637.0 Z"/><path class="tongue" d="M668.0,647.5 Q674.0,643.0 680.0,647.5 Q678.0,651.5 674.0,652.0 Q670.0,651.5 668.0,647.5 Z"/><ellipse class="cheek" cx="641.0" cy="635.0" rx="8.5" ry="5.5"/><ellipse class="cheek" cx="707.0" cy="635.0" rx="8.5" ry="5.5"/></g>
+<rect class="capbg" x="14" y="18" width="265" height="96" rx="14"/>
+<text class="cap" x="30" y="60">Posterior view</text>
+<text class="cap small" x="30" y="90">outer side on right</text>
+<g class="joints"><g class="part joint line" data-id="post-gh" tabindex="0" role="button"><path class="hit" d="M584.0,236.0 C583.3,245.3 579.7,272.7 580.0,292.0 C580.3,311.3 585.0,342.0 586.0,352.0" stroke-width="30"/><path class="vis" d="M584.0,236.0 C583.3,245.3 579.7,272.7 580.0,292.0 C580.3,311.3 585.0,342.0 586.0,352.0"/></g></g></g></svg>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <div class="panel">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Mode">
+          <button type="button" id="mode-explore" aria-pressed="true">Explore</button>
+          <button type="button" id="mode-quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <button type="button" id="toggle-joints" aria-pressed="true">Joints shown</button>
+        <button type="button" id="reset">Start over</button>
+        <span class="count" id="count"></span>
+      </div>
+
+      <article class="card" id="card" aria-live="polite">
+        <span class="kind" id="kind" data-k="Bone">Bone</span>
+        <h2 id="name">Tap a part of the drawing</h2>
+        <p class="sub" id="sub">Its name appears here.</p>
+        <p class="fact" id="fact"></p>
+        <div class="actions" id="actions" hidden>
+          <button type="button" id="show-me">Show me</button>
+          <button type="button" id="next" class="primary">Next</button>
+        </div>
+      </article>
+
+      <ul class="legend" aria-label="Color coding">
+        <li><span class="sw" style="background:var(--scap)"></span>Scapula</li>
+        <li><span class="sw" style="background:var(--scap-l)"></span>Landmarks</li>
+        <li><span class="sw" style="background:var(--hum)"></span>Humerus</li>
+        <li><span class="sw" style="background:var(--joint)"></span>Joints</li>
+      </ul>
+    
+      <section class="bq" id="bq" aria-label="Practice questions">
+        <div class="bq-head"><h3>Practice questions</h3><button type="button" id="bq-new">New questions</button></div>
+        <p class="bq-intro" id="bq-intro"></p>
+        <div id="bq-list"></div>
+        <p class="bq-score" id="bq-score" aria-live="polite"></p>
+      </section>
+</div>
+  </div>
+</main>
+
+<script>
+const PARTS = {"ant-acromion": {"k": "Landmark", "n": "Acromion", "s": "Acromion", "sub": "Anterior view · scapula, behind and above the shoulder joint", "f": "The flat outer end of the spine of the scapula. It forms the bony roof over the shoulder joint and meets the clavicle.", "v": "anterior"}, "ant-humerus": {"k": "Bone", "n": "Humerus", "s": "Humerus", "sub": "Anterior view · upper arm bone, shown for context", "f": "The bone of the upper arm. Its head sits against the glenoid cavity.", "v": "anterior"}, "ant-body": {"k": "Bone", "n": "Body of the scapula", "s": "Body", "sub": "Anterior view · scapula", "f": "The flat triangular blade of the scapula.", "v": "anterior"}, "ant-subscap": {"k": "Landmark", "n": "Subscapular fossa", "s": "Subscapular fossa", "sub": "Anterior view · scapula, front surface", "f": "The broad shallow hollow that covers most of the front of the scapula. Subscapularis arises from it.", "v": "anterior"}, "ant-neck": {"k": "Landmark", "n": "Neck of the scapula", "s": "Neck of the scapula", "sub": "Anterior view · scapula", "f": "The slightly narrowed part between the glenoid cavity and the body of the scapula.", "v": "anterior"}, "ant-glenoid": {"k": "Landmark", "n": "Glenoid cavity", "s": "Glenoid cavity", "sub": "Anterior view · scapula", "f": "The shallow socket at the lateral angle of the scapula, also called the glenoid fossa. The head of the humerus sits against it.", "v": "anterior"}, "ant-notch": {"k": "Landmark", "n": "Scapular notch", "s": "Scapular notch", "sub": "Anterior view · scapula", "f": "A small notch in the superior border, next to the base of the coracoid process. The suprascapular nerve passes through it. Also called the suprascapular notch.", "v": "anterior"}, "ant-sup-border": {"k": "Landmark", "n": "Superior border", "s": "Superior border", "sub": "Anterior view · scapula", "f": "The thin, short top edge of the scapula, between the superior angle and the scapular notch.", "v": "anterior"}, "ant-sup-angle": {"k": "Landmark", "n": "Superior angle", "s": "Superior angle", "sub": "Anterior view · scapula", "f": "The top inner corner of the scapula, where the superior and medial borders meet. Levator scapulae attaches here.", "v": "anterior"}, "ant-med-border": {"k": "Landmark", "n": "Medial border", "s": "Medial border", "sub": "Anterior view · scapula", "f": "The long inner edge of the scapula, nearest the spine. Also called the vertebral border.", "v": "anterior"}, "ant-inf-angle": {"k": "Landmark", "n": "Inferior angle", "s": "Inferior angle", "sub": "Anterior view · scapula", "f": "The bottom corner of the scapula, where the medial and lateral borders meet.", "v": "anterior"}, "ant-lat-border": {"k": "Landmark", "n": "Lateral border", "s": "Lateral border", "sub": "Anterior view · scapula", "f": "The thick outer edge of the scapula, running from the glenoid cavity down to the inferior angle. Also called the axillary border.", "v": "anterior"}, "ant-coracoid": {"k": "Landmark", "n": "Coracoid process", "s": "Coracoid process", "sub": "Anterior view · scapula, pointing toward you", "f": "A hooked projection that points forward from the top of the neck. Pectoralis minor, coracobrachialis and the short head of biceps attach here.", "v": "anterior"}, "ant-gh": {"k": "Joint", "n": "Glenohumeral (shoulder) joint", "s": "Glenohumeral joint", "sub": "Anterior view · humerus and glenoid cavity", "f": "A ball-and-socket joint between the head of the humerus and the glenoid cavity.", "v": "anterior"}, "post-coracoid": {"k": "Landmark", "n": "Coracoid process", "s": "Coracoid process", "sub": "Posterior view · scapula, on the front", "f": "A hooked projection that points forward from the top of the neck. Pectoralis minor, coracobrachialis and the short head of biceps attach here. From behind, only its tip shows above the scapula.", "v": "posterior"}, "post-humerus": {"k": "Bone", "n": "Humerus", "s": "Humerus", "sub": "Posterior view · upper arm bone, shown for context", "f": "The bone of the upper arm. Its head sits against the glenoid cavity.", "v": "posterior"}, "post-body": {"k": "Bone", "n": "Body of the scapula", "s": "Body", "sub": "Posterior view · scapula", "f": "The flat triangular blade of the scapula.", "v": "posterior"}, "post-supraspinous": {"k": "Landmark", "n": "Supraspinous fossa", "s": "Supraspinous fossa", "sub": "Posterior view · scapula, above the spine", "f": "The hollow above the spine of the scapula. Supraspinatus arises from it.", "v": "posterior"}, "post-infraspinous": {"k": "Landmark", "n": "Infraspinous fossa", "s": "Infraspinous fossa", "sub": "Posterior view · scapula, below the spine", "f": "The large hollow below the spine of the scapula. Infraspinatus arises from it.", "v": "posterior"}, "post-neck": {"k": "Landmark", "n": "Neck of the scapula", "s": "Neck of the scapula", "sub": "Posterior view · scapula", "f": "The slightly narrowed part between the glenoid cavity and the body of the scapula.", "v": "posterior"}, "post-glenoid": {"k": "Landmark", "n": "Glenoid cavity", "s": "Glenoid cavity", "sub": "Posterior view · scapula", "f": "The shallow socket at the lateral angle of the scapula, also called the glenoid fossa. The head of the humerus sits against it.", "v": "posterior"}, "post-notch": {"k": "Landmark", "n": "Scapular notch", "s": "Scapular notch", "sub": "Posterior view · scapula", "f": "A small notch in the superior border, next to the base of the coracoid process. The suprascapular nerve passes through it. Also called the suprascapular notch.", "v": "posterior"}, "post-sup-border": {"k": "Landmark", "n": "Superior border", "s": "Superior border", "sub": "Posterior view · scapula", "f": "The thin, short top edge of the scapula, between the superior angle and the scapular notch.", "v": "posterior"}, "post-sup-angle": {"k": "Landmark", "n": "Superior angle", "s": "Superior angle", "sub": "Posterior view · scapula", "f": "The top inner corner of the scapula, where the superior and medial borders meet. Levator scapulae attaches here.", "v": "posterior"}, "post-med-border": {"k": "Landmark", "n": "Medial border", "s": "Medial border", "sub": "Posterior view · scapula", "f": "The long inner edge of the scapula, nearest the spine. Also called the vertebral border.", "v": "posterior"}, "post-inf-angle": {"k": "Landmark", "n": "Inferior angle", "s": "Inferior angle", "sub": "Posterior view · scapula", "f": "The bottom corner of the scapula, where the medial and lateral borders meet.", "v": "posterior"}, "post-lat-border": {"k": "Landmark", "n": "Lateral border", "s": "Lateral border", "sub": "Posterior view · scapula", "f": "The thick outer edge of the scapula, running from the glenoid cavity down to the inferior angle. Also called the axillary border.", "v": "posterior"}, "post-lat-angle": {"k": "Landmark", "n": "Lateral angle", "s": "Lateral angle", "sub": "Posterior view · scapula, outer corner", "f": "The thick outer corner of the scapula. It carries the glenoid cavity, so it is also called the head of the scapula.", "v": "posterior"}, "post-spine": {"k": "Landmark", "n": "Spine of the scapula", "s": "Spine of the scapula", "sub": "Posterior view · scapula, back surface", "f": "The ridge that crosses the back of the scapula. Its free edge is the crest of the spine, and it ends laterally as the acromion.", "v": "posterior"}, "post-acromion": {"k": "Landmark", "n": "Acromion", "s": "Acromion", "sub": "Posterior view · scapula, outer end of the spine", "f": "The flat outer end of the spine of the scapula. It forms the bony roof over the shoulder joint and meets the clavicle.", "v": "posterior"}, "post-gh": {"k": "Joint", "n": "Glenohumeral (shoulder) joint", "s": "Glenohumeral joint", "sub": "Posterior view · humerus and glenoid cavity", "f": "A ball-and-socket joint between the head of the humerus and the glenoid cavity.", "v": "posterior"}};
+const IDS = Object.keys(PARTS);
+const TOTAL = IDS.length;
+const ROUND = 10;
+const VIEWS = [["anterior", "Anterior (front)"], ["posterior", "Posterior (back)"]];   // [key, label] pairs; empty when the page has a single drawing
+const hand = document.getElementById('hand');
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const el = id => document.getElementById(id);
+const nodeOf = id => hand.querySelector('[data-id="' + id + '"]');
+let view = null;
+let mode = 'explore';
+let jointsOn = true;
+let current = null;
+let found = new Set();
+let quiz = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('scapula-found') || '[]');
+  found = new Set(saved.filter(id => PARTS[id]));
+} catch (e) {}
+function save() {
+  try { localStorage.setItem('scapula-found', JSON.stringify([...found])); } catch (e) {}
+}
+
+/* ---------- views ---------- */
+function showView(v) {
+  if (!v || !VIEWS.length || v === view) return;
+  view = v;
+  hand.querySelectorAll('.view').forEach(g => { g.style.display = g.dataset.view === v ? '' : 'none'; });
+  el('viewbar').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+}
+function buildViewBar() {
+  if (!VIEWS.length) return;
+  const bar = el('viewbar');
+  bar.hidden = false;
+  VIEWS.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.view = key;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      showView(key);
+      if (mode === 'explore') exploreIdle(); else clearSelection();
+    });
+    bar.appendChild(b);
+  });
+  showView(VIEWS[0][0]);
+}
+
+/* ---------- shared display ---------- */
+function showCount() {
+  let html;
+  if (mode === 'explore') html = 'Found <b>' + found.size + '</b> of ' + TOTAL;
+  else if (quiz.over) html = 'Score <b>' + quiz.score + '</b> of ' + quiz.ids.length;
+  else html = 'Score <b>' + quiz.score + '</b> · question ' + (quiz.i + 1) + ' of ' + quiz.ids.length;
+  el('count').innerHTML = html;
+}
+function setCard(tag, tone, name, sub, fact) {
+  el('kind').textContent = tag;
+  el('kind').dataset.k = tone;
+  el('name').textContent = name;
+  el('sub').textContent = sub;
+  el('fact').textContent = fact;
+}
+function setActions(showMe, nextLabel) {
+  el('show-me').hidden = !showMe;
+  el('next').hidden = !nextLabel;
+  if (nextLabel) el('next').textContent = nextLabel;
+  el('actions').hidden = !showMe && !nextLabel;
+}
+function placeTip(node) {
+  const r = node.querySelector('.vis').getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  tip.hidden = false;
+  const half = tip.offsetWidth / 2 + 8;
+  let x = r.left + r.width / 2 - s.left;
+  x = Math.max(half, Math.min(s.width - half, x));
+  const above = r.top - s.top - 10;
+  const below = above < tip.offsetHeight + 6;
+  tip.classList.toggle('below', below);
+  tip.style.left = x + 'px';
+  tip.style.top = (below ? r.bottom - s.top + 10 : above) + 'px';
+}
+function highlight(id, tone) {
+  showView(PARTS[id].v);
+  const node = nodeOf(id);
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  node.classList.add('sel');
+  hand.classList.add('has-sel');
+  current = id;
+  tip.textContent = PARTS[id].s;
+  tip.classList.toggle('good', tone === 'good');
+  tip.classList.toggle('bad', tone === 'bad');
+  placeTip(node);
+}
+function clearSelection() {
+  hand.querySelectorAll('.sel').forEach(n => n.classList.remove('sel'));
+  hand.classList.remove('has-sel');
+  tip.hidden = true;
+  current = null;
+}
+
+/* ---------- explore ---------- */
+function explore(id, countIt = true) {
+  const p = PARTS[id];
+  highlight(id);
+  setCard(p.k, p.k, p.n, p.sub, p.f);
+  if (countIt) { found.add(id); save(); }
+  showCount();
+}
+function exploreIdle() {
+  clearSelection();
+  setCard('Bone', 'Bone', 'Tap a part of the drawing', 'Its name appears here. Tap the same spot again to see the part underneath.', '');
+  setActions(false, null);
+  showCount();
+}
+
+/* ---------- quiz ---------- */
+function startRound() {
+  const isJoint = id => PARTS[id].k === 'Joint' || PARTS[id].k === 'Suture';
+  const pool = IDS.filter(id => !PARTS[id].noquiz && (jointsOn || !isJoint(id)));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const seen = new Set();
+  const uniq = pool.filter(id => !seen.has(PARTS[id].n) && seen.add(PARTS[id].n));
+  quiz = { ids: uniq.slice(0, ROUND), i: 0, score: 0, missed: [], first: true, done: false, over: false };
+  ask();
+}
+/* Same name more than once in one view: the question says where, and only that one counts. */
+const DUP = (() => {
+  const g = {};
+  IDS.forEach(id => { const k = (PARTS[id].v || '') + '|' + PARTS[id].n; (g[k] = g[k] || new Set()).add(PARTS[id].sub); });
+  const d = {};
+  IDS.forEach(id => { if (g[(PARTS[id].v || '') + '|' + PARTS[id].n].size > 1) d[id] = true; });
+  return d;
+})();
+function where(id) {
+  const s = PARTS[id].sub || '';
+  const i = s.indexOf(' · ');
+  return i >= 0 ? s.slice(i + 3) : s;
+}
+function qLabel(id) { return DUP[id] ? PARTS[id].n + ' (' + where(id) + ')' : PARTS[id].n; }
+function tapLabel(id) { return DUP[id] ? PARTS[id].s + ' (' + where(id) + ')' : PARTS[id].s; }
+function isRight(id, target) {
+  if (id === target) return true;
+  if (PARTS[id].n !== PARTS[target].n) return false;
+  return !DUP[target] || PARTS[id].sub === PARTS[target].sub;
+}
+function ask() {
+  clearSelection();
+  quiz.first = true;
+  quiz.done = false;
+  const t = quiz.ids[quiz.i];
+  if (typeof showView === 'function' && PARTS[t].v) showView(PARTS[t].v);
+  setCard('Question ' + (quiz.i + 1) + ' of ' + quiz.ids.length, 'Question', qLabel(t), 'Tap it on the drawing.', '');
+  setActions(false, null);
+  showCount();
+}
+function nextLabel() {
+  return quiz.i === quiz.ids.length - 1 ? 'See results' : 'Next';
+}
+function miss() {
+  if (quiz.first) { quiz.first = false; quiz.missed.push(quiz.ids[quiz.i]); }
+}
+function answer(id, stack) {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  if (!isRight(id, target) && stack) { const hit = stack.find(s => isRight(s, target)); if (hit) id = hit; }
+  if (isRight(id, target)) {
+    quiz.done = true;
+    if (quiz.first) quiz.score++;
+    highlight(id, 'good');
+    setCard(quiz.first ? 'Correct' : 'Got it', 'Correct', qLabel(target), p.sub, p.f);
+    setActions(false, nextLabel());
+  } else {
+    miss();
+    highlight(id, 'bad');
+    const same = PARTS[id].n === p.n;
+    setCard('Try again', 'Wrong', qLabel(target),
+      (same ? 'Right structure, wrong one. You tapped the one at ' + where(id) + '.' : 'Not quite. You tapped: ' + tapLabel(id) + '.'), '');
+    setActions(true, null);
+  }
+  showCount();
+}
+function showAnswer() {
+  if (quiz.over || quiz.done) return;
+  const target = quiz.ids[quiz.i];
+  const p = PARTS[target];
+  miss();
+  quiz.done = true;
+  highlight(target);
+  setCard('Answer', 'Answer', qLabel(target), p.sub, p.f);
+  setActions(false, nextLabel());
+}
+function next() {
+  if (quiz.over) { startRound(); return; }
+  quiz.i++;
+  if (quiz.i < quiz.ids.length) { ask(); return; }
+  quiz.over = true;
+  quiz.i = quiz.ids.length - 1;
+  clearSelection();
+  const review = quiz.missed.length
+    ? 'Review these: ' + quiz.missed.map(id => tapLabel(id)).join('; ') + '.'
+    : 'Every one right on the first try.';
+  setCard('Round complete', 'Bone', 'You got ' + quiz.score + ' of ' + quiz.ids.length + ' on the first try', review, '');
+  setActions(false, 'New round');
+  showCount();
+}
+
+/* ---------- controls ---------- */
+function setMode(m) {
+  mode = m;
+  el('mode-explore').setAttribute('aria-pressed', String(m === 'explore'));
+  el('mode-quiz').setAttribute('aria-pressed', String(m === 'quiz'));
+  el('reset').textContent = m === 'quiz' ? 'New round' : 'Start over';
+  el('lede').textContent = m === 'quiz'
+    ? "Find each part the card names. Ten questions a round. The drawing switches to the view each question is about."
+    : "Tap any part of the bone to see its name. This is a right scapula (shoulder blade). Use the buttons above the drawing to switch between the view from the front and the view from behind.";
+  if (m === 'quiz') startRound(); else exploreIdle();
+}
+/* Every part stacked under the tapped point, top first. A bone covered by its own landmarks is still found:
+   in Explore, tapping the same spot again steps down to the part underneath; in the quiz, a tap counts if the
+   asked part lies under the finger. */
+function partsAt(x, y) {
+  const ids = [];
+  document.elementsFromPoint(x, y).forEach(e => {
+    const p = e.closest && e.closest('#hand .part');
+    if (p && !ids.includes(p.dataset.id)) ids.push(p.dataset.id);
+  });
+  return ids;
+}
+hand.addEventListener('click', e => {
+  const node = e.target.closest('.part');
+  const stack = node ? partsAt(e.clientX, e.clientY) : [];
+  if (mode === 'quiz') { if (node) answer(node.dataset.id, stack); return; }
+  if (!node) { exploreIdle(); return; }
+  const i = stack.indexOf(current);
+  explore(i >= 0 && stack.length > 1 ? stack[(i + 1) % stack.length] : node.dataset.id);
+});
+hand.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const node = e.target.closest('.part');
+  if (!node) return;
+  e.preventDefault();
+  if (mode === 'quiz') answer(node.dataset.id); else explore(node.dataset.id);
+});
+function labelParts() {
+  hand.querySelectorAll('.part').forEach(n => {
+    n.setAttribute('aria-label', mode === 'quiz' ? 'Part of the drawing' : PARTS[n.dataset.id].n);
+  });
+}
+el('mode-explore').addEventListener('click', () => { setMode('explore'); labelParts(); });
+el('mode-quiz').addEventListener('click', () => { setMode('quiz'); labelParts(); });
+el('show-me').addEventListener('click', showAnswer);
+el('next').addEventListener('click', next);
+el('toggle-joints').addEventListener('click', e => {
+  jointsOn = !jointsOn;
+  e.currentTarget.setAttribute('aria-pressed', String(jointsOn));
+  e.currentTarget.textContent = jointsOn ? 'Joints shown' : 'Joints hidden';
+  hand.classList.toggle('no-joints', !jointsOn);
+  if (mode === 'quiz') startRound();
+  else if (!jointsOn && current && PARTS[current].k === 'Joint') exploreIdle();
+});
+el('reset').addEventListener('click', () => {
+  if (mode === 'quiz') { startRound(); return; }
+  found = new Set();
+  save();
+  exploreIdle();
+});
+window.addEventListener('resize', () => { if (current) placeTip(nodeOf(current)); });
+
+/* A link ending in #quiz opens straight into the quiz. Otherwise open with one part named,
+   so the first view shows what a tap does. */
+requestAnimationFrame(() => {
+  buildViewBar();
+  if (location.hash === '#quiz') setMode('quiz');
+  else { showCount(); explore('ant-glenoid', false); }
+  labelParts();
+});
+const BANK = [{"id": "SAMPLE-meet-the-scapula-01", "t": "Sample question 1 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 1. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-02", "t": "Sample question 2 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 2. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-03", "t": "Sample question 3 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 3. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-04", "t": "Sample question 4 about the scapula. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 4. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-05", "t": "Sample question 5 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 5. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-06", "t": "Sample question 6 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 6. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-07", "t": "Sample question 7 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 1, "w": "Sample rationale for placeholder item 7. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-08", "t": "Sample question 8 about the scapula. Which option is the placeholder answer? This longer placeholder stem exists only to test wrapping of multi-line question text in narrow layouts and dense panels.\n1. Placeholder statement one\n2. Placeholder statement two", "o": ["Sample option A", "Sample option B", "Sample option C with longer placeholder wording to test wrapping", "Sample option D"], "a": 0, "w": "Sample rationale for placeholder item 8. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-09", "t": "Sample question 9 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 3, "w": "Sample rationale for placeholder item 9. Replace with reviewed content in the real application."}, {"id": "SAMPLE-meet-the-scapula-10", "t": "Sample question 10 about the scapula. Which option is the placeholder answer?", "o": ["Sample option A", "Sample option B", "Sample option C", "Sample option D"], "a": 2, "w": "Sample rationale for placeholder item 10. Replace with reviewed content in the real application."}];
+const BQ_INTRO = "Extra practice on the scapula: five synthetic placeholder questions (sample content only), picked at random each time you open this page.";
+
+/* ---------- practice questions from the synthetic placeholder set ---------- */
+{
+  const N = Math.min(5, BANK.length);
+  const deck = BANK.map((_, i) => i);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  let pos = 0, right = 0, done = 0;
+  const list = document.getElementById('bq-list');
+  function deal() {
+    if (pos + N > deck.length) pos = 0;
+    const set = deck.slice(pos, pos + N); pos += N;
+    right = 0; done = 0;
+    list.innerHTML = '';
+    document.getElementById('bq-score').textContent = '';
+    set.forEach((qi, n) => {
+      const q = BANK[qi];
+      const box = document.createElement('div'); box.className = 'bq-box';
+      const num = document.createElement('div'); num.className = 'bq-n'; num.textContent = 'Question ' + (n + 1) + ' of ' + N;
+      const t = document.createElement('p'); t.className = 'bq-t'; t.textContent = q.t;
+      const opts = document.createElement('div'); opts.className = 'bq-opts';
+      const why = document.createElement('p'); why.className = 'bq-why';
+      q.o.forEach((o, k) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'bq-opt';
+        const L = document.createElement('b'); L.textContent = 'ABCD'[k];
+        b.append(L, document.createTextNode(o));
+        b.addEventListener('click', () => {
+          const btns = [...opts.children];
+          btns.forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add('right'); });
+          const ok = k === q.a;
+          if (!ok) b.classList.add('wrong');
+          why.textContent = (ok ? 'Correct. ' : 'Not quite. The answer is ' + 'ABCD'[q.a] + '. ') + q.w + ' (Sample item ' + q.id + ')';
+          done++; if (ok) right++;
+          if (done === N) document.getElementById('bq-score').textContent = 'You got ' + right + ' of ' + N + ' right. Tap New questions for another set.';
+        });
+        opts.appendChild(b);
+      });
+      box.append(num, t, opts, why);
+      list.appendChild(box);
+    });
+  }
+  document.getElementById('bq-intro').textContent = BQ_INTRO;
+  document.getElementById('bq-new').addEventListener('click', deal);
+  deal();
+}
+function renderMCQ() {}
+</script>
+
+</body></html>

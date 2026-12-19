@@ -1,0 +1,137 @@
+/* Games owns the reading surfaces around the existing, independently styled players. */
+:global(.dashboard-glass:not(.learner-app-dashboard) .learner-content):has(.surface) {
+  background: transparent;
+}
+.surface {
+  color: var(--glass-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.surface :global(:is(.page-eyebrow, .page-title, .page-subtitle)) {
+  margin-block: 0;
+}
+.surface :global(:is(.page-title, h1, h2, h3)) {
+  color: var(--glass-text);
+}
+.surface :global(.page-title) {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+.surface :global(:is(.page-eyebrow, .page-subtitle, .games-card-description, .games-empty p, .game-unavailable p, .game-loading, .game-load-error p, .game-player-note)) {
+  color: var(--glass-muted);
+  line-height: 1.6;
+}
+.surface :global(:is(.games-library-card, .games-empty, .game-unavailable, .game-frame-wrap, .game-load-error, .games-category-heading)) {
+  min-width: 0;
+  border: 1px solid var(--rr-line-strong);
+  border-radius: var(--glass-radius);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 15%), inset 0 1px rgb(255 255 255 / 10%);
+}
+.surface :global(.games-category-heading) {
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 16px;
+}
+.surface :global(.games-category-heading > span) {
+  color: var(--glass-muted);
+  font-size: .75rem;
+}
+.surface :global(.games-library-grid) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  gap: 14px;
+}
+.surface :global(.games-library-card) {
+  min-height: 0;
+  padding: 16px;
+  gap: 9px;
+}
+.surface :global(.games-library-card h3) {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.surface :global(.games-card-description) { font-size: .875rem; }
+.surface :global(.games-card-eyebrow) {
+  color: var(--glass-action);
+  font-family: var(--font-mono, monospace);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.surface :global(.games-card-meta) {
+  margin: 0 0 5px;
+  color: var(--glass-muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.surface :global(.games-tag-list) { margin: 0 0 5px; }
+.surface :global(:is(.games-category-chip, .games-tag-list li, .game-player-tags li)) {
+  max-width: 100%;
+  border-color: var(--rr-line-strong);
+  color: var(--glass-muted);
+  background: var(--glass-well);
+  font-size: .75rem;
+}
+.surface :global(.games-card-mark) { color: var(--glass-action); }
+.surface :global(.game-player-tags) { margin-block-start: 0; }
+.surface :global(:is(.games-play-link, .game-player-standalone, .quiet-link, .button.button-secondary, .button.button-primary)) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 13px;
+  border: 1px solid var(--glass-outline);
+  border-radius: 9px;
+  color: var(--glass-action);
+  background: var(--glass-well);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.surface :global(:is(.games-play-link, .button.button-primary)) {
+  color: var(--glass-action-text);
+  background: var(--glass-action);
+}
+.surface :global(:is(.games-play-link, .game-player-standalone, .quiet-link):hover) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.surface :global(:is(a, button, iframe):focus-visible) {
+  outline: 3px solid var(--glass-focus);
+  outline-offset: 3px;
+}
+.surface :global(.session-topline) { flex-wrap: wrap; }
+.surface :global(.game-player-frame) {
+  border-color: var(--glass-outline);
+  background: var(--glass-well);
+}
+.surface :global(.game-player-note) {
+  justify-self: start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--glass-surface);
+  font-size: .8125rem;
+}
+.surface :global(.game-loading) {
+  padding-inline: 12px;
+  font-size: .875rem;
+}
+.surface :global(.game-unavailable) { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
+.surface :global(.game-unavailable .unavailable-tag) { color: var(--glass-action); }
+.surface :global(.unavailable-illustration) {
+  color: var(--glass-action);
+  border-color: var(--rr-line-strong);
+  background: var(--glass-well);
+}
+@media (max-width: 620px) {
+  .surface :global(.game-unavailable) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .surface :global(:is(.games-library-card, .games-empty, .game-unavailable, .game-frame-wrap, .game-load-error, .games-category-heading)) {
+    background: var(--glass-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

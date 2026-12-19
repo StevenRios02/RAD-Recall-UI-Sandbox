@@ -1,0 +1,2888 @@
+/* V2 dashboard presentation. Every selector is scoped to this shell. */
+.dashboard-glass * {
+  box-sizing: border-box;
+}
+
+.dashboard-glass a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dashboard-glass button {
+  font: inherit;
+}
+
+/* ============================================================================
+   SKEUOMORPHIC DIAGNOSTIC CONSOLE — DARK ANODIZED WORKSTATION CHASSIS
+   ============================================================================ */
+
+.dashboard-glass {
+  --rr-bg: #12171f;
+  --rr-surface: #1e2531;
+  --rr-surface-raised: #262f3e;
+  --rr-well: #0e131b;
+  --rr-line: rgba(255, 255, 255, 0.09);
+  --rr-line-strong: rgba(255, 255, 255, 0.18);
+  --rr-text: #f0f4fa;
+  --rr-text-secondary: #c7d2e2;
+  --rr-text-muted: #93a3b8;
+  --rr-blue: #6aa8ff;
+  --rr-blue-bright: #69cdfa;
+  --rr-green: #39d98a;
+  --rr-red: #ff667d;
+  --rr-gold: #f5c351;
+  --rr-purple: #b29eff;
+  --rr-radius: 18px;
+  position: relative;
+  min-height: 100vh;
+  padding: 22px 26px;
+  font-family: var(--font-sans);
+  color: var(--rr-text);
+  overflow-x: clip;
+}
+
+/* Minimal radiographic X-ray backdrop behind frosted console chassis */
+.dashboard-glass .learner-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #07101d;
+}
+
+.dashboard-glass .ambient-xray-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.dashboard-glass .ambient-xray-dark {
+  display: block;
+  opacity: 0.88;
+  transform: scale(1.03);
+  object-position: center 48%;
+  filter: blur(2.5px) saturate(1.16) contrast(0.98) brightness(0.88);
+}
+
+.dashboard-glass .ambient-xray-light {
+  display: none;
+}
+
+.dashboard-glass .ambient-xray-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 82% 68% at 50% 44%, rgba(4, 14, 30, 0.14) 0%, rgba(2, 8, 18, 0.52) 100%),
+    linear-gradient(180deg, rgba(4, 12, 26, 0.28) 0%, rgba(6, 18, 36, 0.14) 52%, rgba(3, 10, 22, 0.44) 100%);
+}
+
+.dashboard-glass .ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(110px);
+  opacity: 0.28;
+}
+
+.dashboard-glass .ambient-orb-one {
+  top: -140px;
+  left: -90px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(105, 205, 250, 0.28), transparent 70%);
+}
+
+.dashboard-glass .ambient-orb-two {
+  right: -110px;
+  bottom: -140px;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(68, 134, 196, 0.2), transparent 70%);
+}
+
+.dashboard-glass .ambient-arch {
+  display: none;
+}
+
+/* Translucent outer workstation chassis letting minimal X-ray backdrop remain crisp behind frosted cards */
+.dashboard-glass .learner-glass-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100vh - 44px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  border-radius: 24px;
+  background: rgba(8, 16, 28, 0.1);
+  border: 1px solid rgba(145, 206, 245, 0.24);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(236, 246, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+}
+
+.dashboard-glass .brand-copy strong,
+.dashboard-glass .learner-sidebar h2,
+.dashboard-glass .dashboard-page h1,
+.dashboard-glass .dashboard-page h2,
+.dashboard-glass .dashboard-page h3 {
+  font-family: var(--font-display);
+}
+
+.dashboard-glass a:focus-visible,
+.dashboard-glass button:focus-visible,
+.dashboard-glass input:focus-visible,
+.dashboard-glass select:focus-visible,
+.dashboard-glass summary:focus-visible {
+  outline: 2px solid var(--rr-blue-bright);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   FROSTED GLASS NAVIGATION RAIL (DESKTOP) & EXPANDED MOBILE DRAWER
+   ============================================================================ */
+
+.dashboard-glass .learner-sidebar {
+  position: relative;
+  z-index: 30;
+  width: 78px;
+  padding: 20px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(14, 25, 42, 0.44) 0%, rgba(9, 17, 30, 0.36) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-right: 1px solid rgba(145, 206, 245, 0.18);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08);
+  border-radius: 23px 0 0 23px;
+}
+
+.dashboard-glass .sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 24px;
+}
+
+.dashboard-glass .learner-sidebar .brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-glass .brand-mark-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  padding: 2px;
+  flex: none;
+  overflow: hidden;
+  display: block;
+  background: #01060f;
+  border: 1px solid #2b4768;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.58),
+    0 2px 0 #06090f,
+    inset 0 1px 0 rgba(105, 205, 250, 0.28);
+}
+
+.dashboard-glass .brand-mark-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 10px;
+  object-fit: contain;
+  transform: scale(1.44) translateY(15.5%);
+  transform-origin: center center;
+}
+
+.dashboard-glass .brand-copy,
+.dashboard-glass .learner-sidebar .nav-caption,
+.dashboard-glass .sidebar-user-text,
+.dashboard-glass .learner-sidebar .sidebar-note > span:not(.sidebar-note-rivet) {
+  display: none;
+}
+
+.dashboard-glass .brand-copy {
+  gap: 3px;
+}
+
+.dashboard-glass .brand-copy strong {
+  color: var(--rr-text);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-glass .brand-copy strong span {
+  color: #7cd8ff;
+}
+
+.dashboard-glass .brand-copy small {
+  color: var(--rr-text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.dashboard-glass .learner-sidebar .nav-caption {
+  margin: 0;
+  padding: 0 12px 11px;
+  color: var(--rr-text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.dashboard-glass .learner-sidebar .side-nav {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+
+/* Tactile console push-keys */
+.dashboard-glass .learner-sidebar .side-link {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #303b4d;
+  border-radius: 13px;
+  color: #9baac0;
+  background: linear-gradient(180deg, #273142 0%, #1c2432 100%);
+  box-shadow:
+    0 3px 0 #0b0f16,
+    0 5px 10px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    color 0.14s ease,
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.12s ease;
+}
+
+.dashboard-glass .learner-sidebar .side-link:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #2f3b4f 0%, #212a3a 100%);
+  border-color: #44536b;
+}
+
+.dashboard-glass .learner-sidebar .side-link:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #0b0f16,
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Active key pressed/seated into backlit socket */
+.dashboard-glass .learner-sidebar .side-link-active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #1b283b 0%, #253650 100%);
+  border-color: #4f79b0;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(124, 216, 255, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+
+.dashboard-glass .learner-sidebar .side-link-active::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 11px;
+  bottom: 11px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(#7cd8ff, #4d8dff);
+  box-shadow: 0 0 10px rgba(124, 216, 255, 0.85);
+}
+
+.dashboard-glass .learner-sidebar .side-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.dashboard-glass .learner-sidebar .side-icon svg {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55));
+}
+
+.dashboard-glass .learner-sidebar .side-link-active .side-icon {
+  color: #7cd8ff;
+}
+
+/* Desktop physical tag tooltip */
+.dashboard-glass .learner-sidebar .side-link-label {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #252f3f 0%, #19202c 100%);
+  border: 1px solid #3c4a60;
+  color: #f4f8ff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.55),
+    0 2px 0 #0a0d12,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.dashboard-glass .learner-sidebar .side-link:hover .side-link-label,
+.dashboard-glass .learner-sidebar .side-link:focus-visible .side-link-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.dashboard-glass .sidebar-spacer {
+  flex: 1;
+  min-height: 24px;
+}
+
+.dashboard-glass .sidebar-user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 0 10px;
+  border-top: 1px solid #0b0f16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  width: 100%;
+  transition: opacity 0.15s ease;
+}
+
+.dashboard-glass .sidebar-user:hover {
+  opacity: 0.92;
+}
+
+.dashboard-glass .avatar-initials {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #495d7a;
+  background: radial-gradient(circle at 32% 28%, #4d7ab8 0%, #1c3152 75%);
+  color: #f1f6ff;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-glass .sidebar-user-text {
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-glass .sidebar-user-text strong {
+  color: #eef4fd;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-glass .sidebar-user-text span {
+  color: var(--rr-text-muted);
+  font-size: 10px;
+}
+
+.dashboard-glass .learner-sidebar .sidebar-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #0b0f16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--rr-text-muted);
+  font-size: 11px;
+}
+
+/* Machined slotted metallic rivet */
+.dashboard-glass .sidebar-note-rivet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 30%, #63748c 0%, #2b3545 72%, #141922 100%);
+  border: 1px solid #0b0e14;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  position: relative;
+}
+
+.dashboard-glass .sidebar-note-rivet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1.5px;
+  right: 1.5px;
+  height: 1px;
+  background: rgba(8, 11, 16, 0.78);
+  transform: translateY(-50%) rotate(-32deg);
+}
+
+.dashboard-glass .sidebar-scrim,
+.dashboard-glass .mobile-menu-button,
+.dashboard-glass .mobile-drawer-close {
+  display: none;
+}
+
+.dashboard-glass .icon-quiet {
+  color: #b4c2d6;
+  cursor: pointer;
+  background: linear-gradient(180deg, #293344 0%, #1d2533 100%);
+  border: 1px solid #364357;
+  border-radius: 10px;
+  box-shadow:
+    0 2px 0 #0a0e14,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transition: all 0.15s ease;
+}
+
+.dashboard-glass .icon-quiet svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dashboard-glass .icon-quiet:hover {
+  border-color: #4d5e78;
+  color: #ffffff;
+  background: linear-gradient(180deg, #323e52 0%, #222c3c 100%);
+}
+
+.dashboard-glass .icon-quiet:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================================
+   MAIN CONSOLE STAGE & RECESSED INSTRUMENT TOPBAR
+   ============================================================================ */
+
+.dashboard-glass .learner-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-glass .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 30px;
+  background: linear-gradient(180deg, rgba(15, 27, 45, 0.44) 0%, rgba(10, 19, 33, 0.34) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(145, 206, 245, 0.18);
+  box-shadow:
+    0 4px 18px rgba(2, 8, 18, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-radius: 0 23px 0 0;
+}
+
+.dashboard-glass .topbar-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.dashboard-glass .topbar-muted,
+.dashboard-glass .topbar-separator {
+  color: #8b9cb3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-glass .topbar-location strong {
+  color: #f3f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.dashboard-glass .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Engraved nameplate badge */
+.dashboard-glass .prototype-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border: 1px solid #2f3b4d;
+  border-radius: 8px;
+  color: #a9b9cf;
+  background: linear-gradient(180deg, #141923 0%, #1a212e 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+/* Mechanical Rocker Switch Theme Control */
+.dashboard-glass .theme-toggle-button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid #38465b;
+  background: linear-gradient(180deg, #293446 0%, #1c2432 100%);
+  box-shadow:
+    0 2px 0 #0a0e14,
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #e6effc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.dashboard-glass .theme-toggle-button:hover {
+  border-color: #506380;
+  background: linear-gradient(180deg, #313d52 0%, #222c3c 100%);
+  color: #ffffff;
+}
+
+.dashboard-glass .theme-toggle-button:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 #0a0e14,
+    inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-glass .theme-switch-well {
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0b0f16 0%, #141a24 100%);
+  border: 1px solid #090c11;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-glass .theme-switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #4b5d78 0%, #2a3648 100%);
+  border: 1px solid #6b81a3;
+  color: #f6d57a;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateX(0);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background 0.18s ease, color 0.18s ease;
+}
+
+.dashboard-glass .theme-switch-thumb.is-light {
+  transform: translateX(18px);
+  background: linear-gradient(180deg, #ffffff 0%, #dce4ee 100%);
+  border-color: #ffffff;
+  color: #164854;
+}
+
+.dashboard-glass .theme-switch-thumb svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+/* Account control plate inside topbar */
+.dashboard-glass .account-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dashboard-glass .welcome-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid #374458;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #273243 0%, #1c2432 100%);
+  box-shadow:
+    0 2px 0 #0a0e14,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dashboard-glass .welcome-chip:hover {
+  border-color: #4f617c;
+  background: linear-gradient(180deg, #2e3b4f 0%, #222b3b 100%);
+}
+
+.dashboard-glass .welcome-chip > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #5982ba;
+  color: #f3f7ff;
+  background: radial-gradient(circle at 32% 28%, #5487cc 0%, #1d355a 78%);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-glass .welcome-chip div {
+  display: grid;
+  gap: 1px;
+}
+
+.dashboard-glass .welcome-chip strong {
+  color: #f2f7ff;
+  font-size: 12px;
+}
+
+.dashboard-glass .welcome-chip small {
+  color: var(--rr-text-muted);
+  font-size: 10px;
+}
+
+.dashboard-glass .account-actions {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-glass .account-menu-trigger,
+.dashboard-glass .account-actions summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a9b9cf;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dashboard-glass .account-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.dashboard-glass .account-menu-trigger:hover,
+.dashboard-glass .account-menu-trigger[aria-expanded="true"],
+.dashboard-glass .account-actions summary:hover,
+.dashboard-glass .account-actions[open] summary {
+  background: linear-gradient(180deg, #2c3749 0%, #1e2635 100%);
+  border-color: #3f4e66;
+  color: #ffffff;
+}
+
+.dashboard-glass .account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 196px;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #3d4b61;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #252f3f 0%, #181f2b 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    0 4px 0 #0a0e14,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dashboard-glass .account-menu::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 10px;
+}
+
+.dashboard-glass .account-menu[data-open="true"],
+.dashboard-glass .account-actions[open] ~ .account-menu {
+  display: grid;
+}
+
+.dashboard-glass .account-menu > a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: #e4eefb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-glass .account-menu > a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.dashboard-glass .account-menu button {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #3a475c;
+  border-radius: 8px;
+  color: #e4eefb;
+  background: linear-gradient(180deg, #2b3648 0%, #1d2533 100%);
+  box-shadow:
+    0 2px 0 #0a0e14,
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-glass .account-menu button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #334056 0%, #232c3d 100%);
+  color: #ffffff;
+}
+
+/* ============================================================================
+   SCOPED DASHBOARD CANVAS & TACTILE MOLDED MODULES (.dashboard-page)
+   ============================================================================ */
+
+.dashboard-glass.learner-app-dashboard {
+  color: var(--rr-text);
+  color-scheme: dark;
+}
+
+.dashboard-glass.learner-app-dashboard .learner-content {
+  width: 100%;
+  padding: 24px 28px 32px;
+}
+
+.dashboard-glass .page-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-glass .dashboard-page {
+  gap: 16px;
+}
+
+.dashboard-glass .dashboard-page.page-enter {
+  animation: rad-dashboard-v2-rise-in 0.24s both;
+}
+
+@keyframes rad-dashboard-v2-rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Frosted glass console card allowing radiology X-ray scene to shine through */
+.dashboard-glass .dashboard-page .panel {
+  border-radius: var(--rr-radius);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(164, 224, 255, 0.12), transparent 54%),
+    linear-gradient(155deg, rgba(16, 30, 52, 0.36) 0%, rgba(8, 16, 30, 0.26) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(145, 212, 250, 0.26);
+  box-shadow:
+    0 12px 32px rgba(2, 8, 18, 0.34),
+    inset 0 1px 0 rgba(236, 246, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+}
+
+.dashboard-glass .dashboard-page .panel-kicker {
+  margin: 0;
+  color: #9bb0ca;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-glass .dashboard-page .profile-reminder {
+  margin: 0;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 168, 72, 0.38);
+  background: rgba(51, 42, 23, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 204, 0.14),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+  color: #fde3a3;
+  font-size: 12px;
+}
+
+.dashboard-glass .dashboard-page .profile-reminder a {
+  color: #fff2cc;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================================
+   OPEN DASHBOARD HEADER OVER X-RAY SCENE + COMPACT TOP ACTION ROW
+   ============================================================================ */
+
+.dashboard-glass .dashboard-page .dashboard-open-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2px 2px 4px;
+}
+
+.dashboard-glass .dashboard-page .dashboard-open-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.dashboard-glass .dashboard-page .hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.dashboard-glass .dashboard-page .quick-practice-card {
+  position: relative;
+  min-height: 152px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dashboard-glass .dashboard-page .quick-practice-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.dashboard-glass .dashboard-page .quick-practice-copy h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-glass .dashboard-page .quick-practice-desc {
+  margin: 0;
+  max-width: 44ch;
+  color: #d0dfef;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.dashboard-glass .dashboard-page .hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.dashboard-glass .dashboard-page .welcome-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  color: #a9c6eb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-glass .dashboard-page .kicker-divider {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.dashboard-glass .dashboard-page .page-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.58);
+}
+
+.dashboard-glass .dashboard-page .page-subtitle {
+  margin: 0;
+  color: #d6e2f3;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-glass .dashboard-page .page-subtitle strong {
+  color: #8fd2ff;
+  font-weight: 700;
+}
+
+.dashboard-glass .dashboard-page .text-link {
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #93ccff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: gap 0.17s ease, color 0.17s ease;
+}
+
+.dashboard-glass .dashboard-page .text-link:hover {
+  color: #ffffff;
+  gap: 10px;
+}
+
+/* Digital LCD Milestone Readout Card */
+.dashboard-glass .dashboard-page .exam-countdown {
+  position: relative;
+  overflow: hidden;
+  min-height: 152px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-glass .dashboard-page .countdown-topline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dashboard-glass .dashboard-page .countdown-topline h2 {
+  margin: 0;
+  color: #edf3fc;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Recessed glass socket for calendar icon */
+.dashboard-glass .dashboard-page .countdown-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid rgba(145, 206, 245, 0.22);
+  background: rgba(8, 15, 27, 0.56);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #8bc7ff;
+}
+
+.dashboard-glass .dashboard-page .countdown-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dashboard-glass .dashboard-page .countdown-live {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(57, 217, 138, 0.34);
+  background: rgba(18, 43, 33, 0.62);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #62eba8;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Recessed smoked glass display well */
+.dashboard-glass .dashboard-page .countdown-lcd-well {
+  position: relative;
+  z-index: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(6, 13, 24, 0.44);
+  border: 1px solid rgba(145, 206, 245, 0.18);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.56),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-glass .dashboard-page .countdown-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.dashboard-glass .dashboard-page .countdown-main > strong {
+  color: #7ee8ff;
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(100, 215, 255, 0.42);
+}
+
+.dashboard-glass .dashboard-page .countdown-main > div {
+  display: grid;
+  gap: 4px;
+}
+
+.dashboard-glass .dashboard-page .countdown-main b {
+  color: #eef5ff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dashboard-glass .dashboard-page .countdown-date-line {
+  color: #93acc9;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dashboard-glass .dashboard-page .countdown-missing {
+  margin: 0;
+}
+
+.dashboard-glass .dashboard-page .countdown-missing p {
+  margin: 0;
+  color: #b5c6dc;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.dashboard-glass .dashboard-page .countdown-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--rr-text-muted);
+  font-size: 11px;
+}
+
+.dashboard-glass .dashboard-page .exam-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8bc7ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-glass .dashboard-page .exam-edit:hover {
+  color: #ffffff;
+}
+
+/* ============================================================================
+   ASYMMETRICAL BENTO WORKSPACE (5FR GAUGE HOUSING + 7FR KPIS & MODULES)
+   ============================================================================ */
+
+.dashboard-glass .dashboard-page .bento-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dashboard-glass .dashboard-page .bento-analytics-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-glass .dashboard-page .bento-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 3-Card Bento KPI Layout: 2 clean counts + full-width accuracy trend card */
+.dashboard-glass .dashboard-page .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-glass .dashboard-page .stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  padding: 18px 20px;
+}
+
+.dashboard-glass .dashboard-page .stat-card-wide {
+  grid-column: 1 / -1;
+  min-height: 152px;
+}
+
+.dashboard-glass .dashboard-page .stat-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.dashboard-glass .dashboard-page .stat-label {
+  color: #b2c1d6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-glass .dashboard-page .stat-period {
+  color: #8499b5;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-glass .dashboard-page .stat-value {
+  margin-top: 8px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.dashboard-glass .dashboard-page .stat-trend {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rr-text-muted);
+  font-size: 11px;
+}
+
+.dashboard-glass .dashboard-page .stat-trend.trend-positive {
+  color: #62eba8;
+}
+
+.dashboard-glass .dashboard-page .accuracy-card-layout {
+  display: grid;
+  grid-template-columns: minmax(176px, 0.86fr) minmax(0, 1.45fr);
+  gap: 18px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.dashboard-glass .dashboard-page .accuracy-summary-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-glass .dashboard-page .accuracy-summary-col .stat-card-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+/* Recessed smoked glass display well for Accuracy Line Chart */
+.dashboard-glass .dashboard-page .accuracy-chart-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px 6px;
+  border-radius: 12px;
+  background: rgba(6, 13, 24, 0.44);
+  border: 1px solid rgba(145, 206, 245, 0.18);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.58),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  min-height: 114px;
+}
+
+.dashboard-glass .dashboard-page .accuracy-line-svg {
+  width: 100%;
+  height: auto;
+  max-height: 108px;
+  display: block;
+}
+
+.dashboard-glass .dashboard-page .accuracy-grid-line {
+  stroke: rgba(154, 180, 212, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.dashboard-glass .dashboard-page .accuracy-axis-text {
+  fill: #859cb8;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.dashboard-glass .dashboard-page .accuracy-chart-empty {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  color: #8ea3be;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dashboard-glass .dashboard-page .dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ============================================================================
+   SAVED PRACTICE HISTORY — PHYSICAL INSTRUMENT GAUGE DIAL MODULE
+   ============================================================================ */
+
+.dashboard-glass .dashboard-page .chart-panel,
+.dashboard-glass .dashboard-page .session-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 248px;
+  padding: 22px;
+}
+
+.dashboard-glass .dashboard-page .session-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-glass .dashboard-page .session-card-heading .panel-kicker {
+  margin-bottom: 4px;
+}
+
+.dashboard-glass .dashboard-page .session-card h2,
+.dashboard-glass .dashboard-page .study-routes-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-glass .dashboard-page .outline-badge {
+  color: #cbd8eb;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  border: 1px solid rgba(145, 206, 245, 0.18);
+  background: rgba(8, 15, 27, 0.56);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.dashboard-glass .dashboard-page .bento-analytics-card .donut-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: auto 0;
+  padding: 18px 0 14px;
+}
+
+/* Concave frosted dial bezel housing around the donut ring */
+.dashboard-glass .dashboard-page .donut-dial-housing {
+  position: relative;
+  width: 198px;
+  height: 198px;
+  padding: 11px;
+  border-radius: 50%;
+  background: rgba(7, 14, 26, 0.46);
+  border: 1px solid rgba(145, 206, 245, 0.2);
+  box-shadow:
+    inset 0 5px 14px rgba(0, 0, 0, 0.68),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.06),
+    0 2px 0 rgba(255, 255, 255, 0.12),
+    0 10px 24px rgba(0, 0, 0, 0.34);
+  display: grid;
+  place-items: center;
+}
+
+/* Specular dial crystal cover highlight */
+.dashboard-glass .dashboard-page .dial-glass-glare {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    transparent 52%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-glass .dashboard-page .donut-wrap {
+  position: relative;
+  width: 174px;
+  height: 174px;
+}
+
+.dashboard-glass .dashboard-page .donut-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(57, 217, 138, 0.22));
+}
+
+.dashboard-glass .dashboard-page .donut-track-circle {
+  stroke: #18273a;
+}
+
+.dashboard-glass .dashboard-page .donut-center {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dashboard-glass .dashboard-page .donut-center strong {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-glass .dashboard-page .donut-center span {
+  margin-top: 5px;
+  color: var(--rr-text-muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.dashboard-glass .dashboard-page .donut-details {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Recessed groove holding the horizontal breakdown meter */
+.dashboard-glass .dashboard-page .split-ratio-groove {
+  padding: 3px;
+  border-radius: 999px;
+  background: #0c1018;
+  border: 1px solid #070a10;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dashboard-glass .dashboard-page .split-ratio-bar {
+  width: 100%;
+  height: 6px;
+  display: block;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dashboard-glass .dashboard-page .split-ratio-track {
+  fill: #17202e;
+}
+
+.dashboard-glass .dashboard-page .current-session-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--rr-text-muted);
+}
+
+.dashboard-glass .dashboard-page .current-session-score strong {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-glass .dashboard-page .current-session-score span {
+  font-size: 12px;
+}
+
+.dashboard-glass .dashboard-page .current-session-note {
+  margin: 0;
+  color: var(--rr-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-glass .dashboard-page .donut-legend {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(7, 14, 26, 0.42);
+  border: 1px solid rgba(145, 206, 245, 0.18);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-glass .dashboard-page .legend-row {
+  display: grid;
+  grid-template-columns: 9px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  color: #c2d0e3;
+  font-size: 11px;
+}
+
+.dashboard-glass .dashboard-page .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dashboard-glass .dashboard-page .legend-dot-correct {
+  background: radial-gradient(circle at 35% 30%, #98f7c6 0%, #39d98a 65%, #16854e 100%);
+  box-shadow: 0 0 8px rgba(57, 217, 138, 0.65);
+}
+
+.dashboard-glass .dashboard-page .legend-dot-incorrect {
+  background: radial-gradient(circle at 35% 30%, #ffb2be 0%, #ff667d 65%, #a12036 100%);
+  box-shadow: 0 0 8px rgba(255, 102, 125, 0.6);
+}
+
+.dashboard-glass .dashboard-page .legend-row strong {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-glass .dashboard-page .session-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 110px;
+  margin: 8px 0;
+  color: var(--rr-text-muted);
+}
+
+.dashboard-glass .dashboard-page .session-empty > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px dashed #3d4e66;
+  border-radius: 50%;
+  color: #93ccff;
+  font-size: 21px;
+}
+
+.dashboard-glass .dashboard-page .session-empty p {
+  max-width: none;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.dashboard-glass .dashboard-page .session-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #0b0f16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================================
+   LOWER BENTO MODULES: X-RAY LIGHTBOX DRILL CARD & MOCK EXAMS MODULE
+   ============================================================================ */
+
+.dashboard-glass .dashboard-page .dashboard-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
+  margin-top: 0;
+}
+
+.dashboard-glass .dashboard-page .game-feature-card,
+.dashboard-glass .dashboard-page .study-routes-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 206px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dashboard-glass .dashboard-page .feature-header-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.dashboard-glass .dashboard-page .feature-header-row .panel-kicker {
+  margin-bottom: 4px;
+}
+
+/* Physical Backlit Radiograph Viewbox Film Holder */
+.dashboard-glass .dashboard-page .hand-preview-frame.hand-lightbox-bezel {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0b0f16 0%, #151c27 100%);
+  border: 1px solid #05080c;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 16px rgba(124, 216, 255, 0.16);
+}
+
+.dashboard-glass .dashboard-page .hand-preview-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 7px;
+  border: 1px solid rgba(155, 224, 255, 0.35);
+}
+
+.dashboard-glass .dashboard-page .game-feature-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-glass .dashboard-page .game-feature-card > p,
+.dashboard-glass .dashboard-page .study-routes-copy {
+  max-width: 340px;
+  margin: 0 0 14px;
+  color: var(--rr-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dashboard-glass .dashboard-page .mock-exam-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #a9bcd4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dashboard-glass .dashboard-page .spec-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #7cd8ff;
+}
+
+.dashboard-glass .dashboard-page .study-routes-card .panel-heading {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dashboard-glass .dashboard-page .panel-heading .panel-kicker {
+  margin-bottom: 4px;
+}
+
+.dashboard-glass .dashboard-page .study-routes-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============================================================================
+   TACTILE 3D SCULPTED PUSH BUTTONS (WITH PHYSICAL PRESS DISPLACEMENT)
+   ============================================================================ */
+
+.dashboard-glass .dashboard-page .button {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.12s ease;
+}
+
+.dashboard-glass .dashboard-page .button-primary {
+  color: #0e1929;
+  background: linear-gradient(180deg, #ffffff 0%, #dce7f7 52%, #c3d4ec 100%);
+  border-color: #ffffff;
+  box-shadow:
+    0 4px 0 #7088ab,
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 #ffffff;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dashboard-glass .dashboard-page .button-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #e9f1fc 60%, #d3e1f4 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 #7088ab,
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass .dashboard-page .button-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #7088ab,
+    0 3px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(14, 25, 41, 0.25);
+}
+
+.dashboard-glass .dashboard-page .button-secondary {
+  color: #eef5ff;
+  background: linear-gradient(180deg, #323e52 0%, #222b3a 100%);
+  border-color: #46566f;
+  box-shadow:
+    0 3px 0 #0b0f16,
+    0 6px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.dashboard-glass .dashboard-page .button-secondary:hover {
+  background: linear-gradient(180deg, #3b4960 0%, #293446 100%);
+  border-color: #596d8c;
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 #0b0f16,
+    0 8px 16px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.dashboard-glass .dashboard-page .button-secondary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #0b0f16,
+    inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-glass .dashboard-page .dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid #0b0f16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-glass .dashboard-page .honesty-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  color: var(--rr-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dashboard-glass .dashboard-page .honesty-note > span {
+  color: #8bc7ff;
+}
+
+.dashboard-glass .dashboard-page .dashboard-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-glass .dashboard-page .dashboard-account > span {
+  max-width: none;
+  color: var(--rr-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Preview subview frosted glass panels & recessed inputs */
+
+/* ============================================================================
+   LIGHT MODE: BRUSHED MEDICAL ALUMINUM & CLINICAL IVORY INSTRUMENT STUDIO
+   ============================================================================ */
+
+.dashboard-glass[data-theme="light"] {
+  --rr-bg: #cdd5df;
+  --rr-surface: #eef2f6;
+  --rr-surface-raised: #f8fafc;
+  --rr-line: #bec8d4;
+  --rr-line-strong: #9fb0c2;
+  --rr-text: #182534;
+  --rr-text-secondary: #394b60;
+  --rr-text-muted: #51657a;
+}
+
+.dashboard-glass[data-theme="light"] .learner-ambient-bg {
+  background: #cdd9e6;
+}
+
+.dashboard-glass[data-theme="light"] .ambient-xray-dark {
+  display: none;
+}
+
+.dashboard-glass[data-theme="light"] .ambient-xray-light {
+  display: block;
+  opacity: 0.96;
+  transform: scale(1.02);
+  object-position: center 44%;
+  filter: blur(1.5px) brightness(1.04) contrast(1.06) saturate(1.06);
+}
+
+.dashboard-glass[data-theme="light"] .ambient-xray-veil {
+  background:
+    radial-gradient(ellipse 84% 66% at 50% 48%, rgba(232, 241, 249, 0.08) 0%, rgba(210, 224, 238, 0.28) 100%),
+    linear-gradient(180deg, rgba(238, 245, 251, 0.46) 0%, rgba(226, 237, 247, 0.14) 48%, rgba(228, 238, 248, 0.36) 100%);
+}
+
+.dashboard-glass[data-theme="light"] .ambient-orb-one {
+  opacity: 0.18;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 70%);
+}
+
+.dashboard-glass[data-theme="light"] .ambient-orb-two {
+  opacity: 0.18;
+  background: radial-gradient(circle, rgba(145, 184, 218, 0.3), transparent 70%);
+}
+
+/* Light translucent glass frame preserving crisp clinical X-ray gallery backdrop */
+.dashboard-glass[data-theme="light"] .learner-glass-frame {
+  background: rgba(236, 244, 251, 0.1);
+  border-color: rgba(128, 160, 190, 0.48);
+  box-shadow:
+    0 24px 56px rgba(16, 36, 58, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(142, 172, 200, 0.34);
+}
+
+.dashboard-glass[data-theme="light"] a:focus-visible,
+.dashboard-glass[data-theme="light"] button:focus-visible,
+.dashboard-glass[data-theme="light"] input:focus-visible,
+.dashboard-glass[data-theme="light"] select:focus-visible,
+.dashboard-glass[data-theme="light"] summary:focus-visible {
+  outline-color: #1a5b67;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar {
+  background: linear-gradient(180deg, rgba(244, 249, 254, 0.56) 0%, rgba(224, 236, 247, 0.46) 100%);
+  border-right-color: rgba(132, 164, 194, 0.42);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-glass[data-theme="light"] .brand-mark-badge {
+  border-color: #7c95af;
+  box-shadow:
+    0 3px 8px rgba(16, 36, 58, 0.25),
+    0 2px 0 #95a3b4,
+    inset 0 1px 0 rgba(105, 205, 250, 0.3);
+}
+
+.dashboard-glass[data-theme="light"] .brand-copy strong {
+  color: #182534;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .brand-copy strong span {
+  color: #1b5e6b;
+}
+
+.dashboard-glass[data-theme="light"] .brand-copy small,
+.dashboard-glass[data-theme="light"] .learner-sidebar .nav-caption {
+  color: #54687d;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link {
+  color: #42556b;
+  background: linear-gradient(180deg, #ffffff 0%, #e5ebf2 100%);
+  border-color: #bcc6d2;
+  box-shadow:
+    0 3px 0 #b1bcc9,
+    0 4px 8px rgba(24, 38, 56, 0.1),
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link:hover {
+  color: #154d58;
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+  border-color: #a6b4c4;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link-active {
+  color: #144d58;
+  background: linear-gradient(180deg, #cfd9e4 0%, #dde5ee 100%);
+  border-color: #93a6bb;
+  box-shadow:
+    inset 0 2px 5px rgba(24, 38, 56, 0.22),
+    0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link-active::before {
+  background: linear-gradient(#267d8d, #185662);
+  box-shadow: 0 0 8px rgba(31, 108, 122, 0.45);
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link-active .side-icon {
+  color: #165561;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-icon svg {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .side-link-label {
+  background: linear-gradient(180deg, #ffffff 0%, #edf1f6 100%);
+  border-color: #b7c2ce;
+  color: #182534;
+  box-shadow:
+    0 8px 18px rgba(24, 38, 56, 0.18),
+    0 2px 0 #aeb9c6,
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .sidebar-user {
+  border-top-color: #c2ccd8;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .avatar-initials {
+  border-color: #9bb8be;
+  background: radial-gradient(circle at 32% 28%, #eef7f6 0%, #c8dfe2 78%);
+  color: #144953;
+  box-shadow:
+    0 2px 5px rgba(24, 38, 56, 0.14),
+    inset 0 1px 1px #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .sidebar-user-text strong {
+  color: #182534;
+}
+
+.dashboard-glass[data-theme="light"] .learner-sidebar .sidebar-note {
+  border-top-color: #c2ccd8;
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: #4f6277;
+}
+
+.dashboard-glass[data-theme="light"] .sidebar-note-rivet {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #b5c1ce 72%, #8d9aa9 100%);
+  border-color: #93a0ae;
+  box-shadow:
+    0 1px 0 #ffffff,
+    inset 0 1px 1px #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .sidebar-note-rivet::after {
+  background: rgba(52, 68, 86, 0.65);
+}
+
+.dashboard-glass[data-theme="light"] .icon-quiet {
+  color: #3f5267;
+  background: linear-gradient(180deg, #ffffff 0%, #e4eaf1 100%);
+  border-color: #bcc6d2;
+  box-shadow:
+    0 2px 0 #b1bcc9,
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .icon-quiet:hover {
+  border-color: #9eacb9;
+  color: #182534;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+}
+
+.dashboard-glass[data-theme="light"] .sidebar-scrim {
+  background: rgba(24, 38, 56, 0.35);
+}
+
+.dashboard-glass[data-theme="light"] .topbar {
+  background: linear-gradient(180deg, rgba(250, 253, 255, 0.52) 0%, rgba(236, 244, 251, 0.42) 100%);
+  border-bottom-color: rgba(145, 176, 204, 0.36);
+  box-shadow:
+    0 4px 14px rgba(16, 36, 58, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.dashboard-glass[data-theme="light"] .topbar-muted,
+.dashboard-glass[data-theme="light"] .topbar-separator {
+  color: #54687d;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .topbar-location strong {
+  color: #182534;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .theme-toggle-button {
+  border-color: #b7c2ce;
+  background: linear-gradient(180deg, #ffffff 0%, #e4eaf1 100%);
+  box-shadow:
+    0 2px 0 #aeb9c6,
+    0 4px 8px rgba(24, 38, 56, 0.1),
+    inset 0 1px 0 #ffffff;
+  color: #182534;
+}
+
+.dashboard-glass[data-theme="light"] .theme-toggle-button:hover {
+  border-color: #9eadbc;
+  background: linear-gradient(180deg, #ffffff 0%, #edf1f6 100%);
+}
+
+.dashboard-glass[data-theme="light"] .theme-switch-well {
+  background: linear-gradient(180deg, #c1ccd8 0%, #d7e0ea 100%);
+  border-color: #a6b4c4;
+  box-shadow:
+    inset 0 2px 4px rgba(24, 38, 56, 0.28),
+    0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .prototype-pill {
+  border-color: #bcc6d2;
+  color: #465a70;
+  background: linear-gradient(180deg, #d9e1ea 0%, #e6ecf2 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(24, 38, 56, 0.16),
+    0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .welcome-chip {
+  border-color: #b7c2ce;
+  background: linear-gradient(180deg, #ffffff 0%, #e4eaf1 100%);
+  box-shadow:
+    0 2px 0 #aeb9c6,
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .welcome-chip:hover {
+  border-color: #9eadbc;
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+}
+
+.dashboard-glass[data-theme="light"] .welcome-chip > span {
+  border-color: #9ab7bd;
+  color: #144953;
+  background: radial-gradient(circle at 32% 28%, #eef7f6 0%, #c8dfe2 78%);
+}
+
+.dashboard-glass[data-theme="light"] .welcome-chip strong {
+  color: #182534;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu-trigger,
+.dashboard-glass[data-theme="light"] .account-actions summary {
+  color: #485d73;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu-trigger:hover,
+.dashboard-glass[data-theme="light"] .account-menu-trigger[aria-expanded="true"],
+.dashboard-glass[data-theme="light"] .account-actions summary:hover,
+.dashboard-glass[data-theme="light"] .account-actions[open] summary {
+  background: linear-gradient(180deg, #ffffff 0%, #e4eaf1 100%);
+  border-color: #bcc6d2;
+  color: #182534;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu {
+  border-color: #b7c2ce;
+  background: linear-gradient(180deg, #ffffff 0%, #edf1f6 100%);
+  box-shadow:
+    0 16px 34px rgba(24, 38, 56, 0.2),
+    0 3px 0 #aeb9c6,
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu > a {
+  color: #1d3145;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu > a:hover {
+  background: #e1e9f2;
+  color: #144953;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu button {
+  border-color: #bcc6d2;
+  color: #1d3145;
+  background: linear-gradient(180deg, #ffffff 0%, #e5ebf2 100%);
+  box-shadow:
+    0 2px 0 #aeb9c6,
+    inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .account-menu button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%);
+  color: #144953;
+}
+
+.dashboard-glass.learner-app-dashboard[data-theme="light"] {
+  color: var(--rr-text);
+  color-scheme: light;
+}
+
+/* Light Mode Frosted Clinical Glass Cards */
+.dashboard-glass[data-theme="light"] .dashboard-page .panel {
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.36), transparent 54%),
+    linear-gradient(155deg, rgba(246, 250, 254, 0.56) 0%, rgba(226, 238, 249, 0.46) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(135%);
+  border-color: rgba(128, 162, 192, 0.46);
+  box-shadow:
+    0 12px 28px rgba(16, 36, 58, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(142, 172, 200, 0.28);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .panel-kicker {
+  color: #30455a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .profile-reminder {
+  border-color: #d6b66f;
+  background: rgba(254, 248, 232, 0.84);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 16px rgba(120, 90, 20, 0.1);
+  color: #6f4c09;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .profile-reminder a {
+  color: #4e3404;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .welcome-kicker {
+  color: #294056;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .kicker-divider {
+  color: rgba(16, 36, 58, 0.34);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .page-title {
+  color: #0b1c2e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .page-subtitle {
+  color: #21374d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .page-subtitle strong {
+  color: #075488;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .quick-practice-copy h2 {
+  color: #0d1f33;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .quick-practice-desc {
+  color: #293e54;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .text-link {
+  color: #0f4c58;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .text-link:hover {
+  color: #08323b;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-topline h2 {
+  color: #10243a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-icon {
+  border-color: #aebbc9;
+  background: linear-gradient(180deg, #dde4ec 0%, #eef3f8 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(24, 38, 56, 0.18),
+    0 1px 0 #ffffff;
+  color: #165561;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-live {
+  border-color: #93cab0;
+  background: linear-gradient(180deg, #dbf3e7 0%, #eef9f3 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(20, 90, 56, 0.14),
+    0 1px 0 #ffffff;
+  color: #14633e;
+}
+
+/* Frosted recessed clinical readout well for Light Mode */
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-lcd-well {
+  background: linear-gradient(180deg, rgba(214, 229, 243, 0.62) 0%, rgba(238, 245, 252, 0.72) 100%);
+  border-color: rgba(128, 162, 192, 0.46);
+  box-shadow:
+    inset 0 2px 6px rgba(16, 36, 58, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-main > strong {
+  color: #0b5d6e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-main b {
+  color: #0e1f33;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-date-line {
+  color: #344a60;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-missing p {
+  color: #2c4156;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .countdown-footer {
+  color: #2c4156;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .exam-edit {
+  color: #0f4c58;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .exam-edit:hover {
+  color: #08323b;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .stat-label {
+  color: #2c4055;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .stat-period {
+  color: #3e5368;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .stat-value {
+  color: #0e1e30;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .stat-trend {
+  color: #3a4f64;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .stat-trend.trend-positive {
+  color: #0f6b41;
+}
+
+/* Frosted recessed clinical chart well & WCAG-safe emerald palette for Light Mode */
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-chart-well {
+  background: linear-gradient(180deg, rgba(216, 230, 244, 0.58) 0%, rgba(238, 245, 252, 0.7) 100%);
+  border-color: rgba(128, 162, 192, 0.46);
+  box-shadow:
+    inset 0 2px 6px rgba(16, 36, 58, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-grid-line {
+  stroke: rgba(24, 52, 82, 0.14);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-axis-text {
+  fill: #32485e;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-area-stop-top {
+  stop-color: #13854e;
+  stop-opacity: 0.24;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-area-stop-bottom {
+  stop-color: #13854e;
+  stop-opacity: 0;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-line-path {
+  stroke: #12804b;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-dot-halo {
+  fill: rgba(18, 128, 75, 0.22);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-dot {
+  fill: #12804b;
+  stroke: #edf4fb;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-dot-last {
+  fill: #0b5e36;
+  stroke: #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .accuracy-chart-empty {
+  color: #2c4156;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .session-card h2,
+.dashboard-glass[data-theme="light"] .dashboard-page .study-routes-card h2,
+.dashboard-glass[data-theme="light"] .dashboard-page .game-feature-card h2 {
+  color: #0e1f33;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .outline-badge {
+  color: #2c4156;
+  border-color: rgba(130, 162, 192, 0.46);
+  background: linear-gradient(180deg, rgba(223, 234, 245, 0.72) 0%, rgba(240, 246, 252, 0.82) 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(16, 36, 58, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Light mode clinical frosted dial housing matching the light workstation palette */
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-dial-housing {
+  background: radial-gradient(circle at 50% 42%, rgba(246, 250, 254, 0.76) 0%, rgba(212, 227, 242, 0.64) 100%);
+  border-color: rgba(128, 162, 192, 0.5);
+  box-shadow:
+    inset 0 4px 10px rgba(16, 36, 58, 0.14),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.78),
+    0 2px 0 rgba(255, 255, 255, 0.85),
+    0 8px 20px rgba(16, 36, 58, 0.1);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .dial-glass-glare {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    transparent 56%
+  );
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-svg {
+  filter: drop-shadow(0 2px 6px rgba(16, 36, 58, 0.12));
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-track-circle {
+  stroke: rgba(168, 190, 212, 0.56);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-seg-correct {
+  stroke: #149e5d;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-seg-incorrect {
+  stroke: #e0465e;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-center strong {
+  color: #0d1f33;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-center span {
+  color: #354b62;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .split-ratio-groove {
+  background: rgba(212, 226, 240, 0.72);
+  border-color: rgba(132, 162, 190, 0.48);
+  box-shadow:
+    inset 0 2px 4px rgba(16, 36, 58, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .split-ratio-track {
+  fill: rgba(226, 236, 246, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .split-bar-correct {
+  fill: #149e5d;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .split-bar-incorrect {
+  fill: #e0465e;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .current-session-score {
+  color: #344a60;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .current-session-score strong {
+  color: #0d1f33;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .current-session-note {
+  color: #2f455b;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .donut-legend {
+  background: linear-gradient(180deg, rgba(219, 232, 244, 0.6) 0%, rgba(238, 245, 252, 0.72) 100%);
+  border-color: rgba(132, 162, 190, 0.44);
+  box-shadow:
+    inset 0 2px 4px rgba(16, 36, 58, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .legend-row {
+  color: #2c4156;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .legend-row strong {
+  color: #0d1f33;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .session-empty {
+  color: #495d73;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .session-empty > span {
+  border-color: #a6b7c8;
+  color: #165561;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .session-card-footer {
+  border-top-color: #c2ccd8;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .hand-preview-frame.hand-lightbox-bezel {
+  background: linear-gradient(180deg, #1b2836 0%, #0f1822 100%);
+  border-color: #8b99a8;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.75),
+    0 2px 0 #ffffff,
+    0 6px 14px rgba(24, 38, 56, 0.16);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .mock-exam-specs {
+  color: #2c4156;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .spec-dot {
+  background: #165561;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .game-feature-card > p,
+.dashboard-glass[data-theme="light"] .dashboard-page .study-routes-copy {
+  color: #293e54;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .button-primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #257280 0%, #17525d 100%);
+  border-color: #103b44;
+  box-shadow:
+    0 4px 0 #0c2e35,
+    0 8px 16px rgba(17, 56, 64, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .button-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2b8190 0%, #1c5f6b 100%);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .primary-study-card .button-primary {
+  color: #113a43;
+  background: linear-gradient(180deg, #ffffff 0%, #e7f0f2 55%, #d2e1e5 100%);
+  border-color: #ffffff;
+  box-shadow:
+    0 4px 0 #0a2429,
+    0 8px 18px rgba(7, 25, 29, 0.32),
+    inset 0 1px 0 #ffffff;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .primary-study-card .button-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #eff6f7 60%, #dce9ec 100%);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .button-secondary {
+  color: #182534;
+  background: linear-gradient(180deg, #ffffff 0%, #e5ebf2 100%);
+  border-color: #b7c2ce;
+  box-shadow:
+    0 3px 0 #adb8c5,
+    0 5px 10px rgba(24, 38, 56, 0.09),
+    inset 0 1px 0 #ffffff;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .button-secondary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+  border-color: #9eadbc;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .dashboard-footer {
+  border-top-color: rgba(145, 174, 202, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .honesty-note {
+  color: #2f4358;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .honesty-note > span {
+  color: #0f4e5a;
+}
+
+.dashboard-glass[data-theme="light"] .dashboard-page .dashboard-account > span {
+  color: #2f4358;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS FOR HARDWARE CHASSIS, RAIL & MOBILE DRAWER
+   ============================================================================ */
+
+@media (max-width: 1250px) {
+  .dashboard-glass {
+    padding: 16px 18px;
+  }
+  .dashboard-glass .learner-glass-frame {
+    min-height: calc(100vh - 32px);
+  }
+  .dashboard-glass.learner-app-dashboard .learner-content,
+  .dashboard-glass .topbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 1060px) {
+  .dashboard-glass.learner-app-dashboard .learner-content {
+    padding: 22px 20px 30px;
+  }
+  .dashboard-glass .topbar {
+    padding: 0 20px;
+  }
+  .dashboard-glass .dashboard-page .hero-row,
+  .dashboard-glass .dashboard-page .bento-workspace,
+  .dashboard-glass .dashboard-page .dashboard-charts-grid,
+  .dashboard-glass .dashboard-page .dashboard-lower-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-glass .dashboard-page .bento-analytics-card .donut-area {
+    display: grid;
+    grid-template-columns: 198px minmax(0, 1fr);
+    align-items: center;
+    padding: 10px 0;
+  }
+  .dashboard-glass .dashboard-page .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-glass {
+    padding: 0;
+  }
+  .dashboard-glass .learner-glass-frame {
+    display: block;
+    max-width: none;
+    min-height: 100vh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .dashboard-glass[data-theme="light"] .learner-glass-frame {
+    box-shadow: none;
+  }
+  .dashboard-glass .learner-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 41;
+    width: 266px;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 23px 14px 14px;
+    border-radius: 0 20px 20px 0;
+    background: linear-gradient(180deg, #1f2633 0%, #141923 100%);
+    border-right: 1px solid #354256;
+    transform: translateX(-104%);
+    /* Closed drawers remain inert and aria-hidden. Keeping visibility stable
+       allows focus to move as soon as the opening DOM update is committed. */
+    visibility: visible;
+    pointer-events: none;
+    transition: transform 0.24s ease;
+    box-shadow: 15px 0 42px rgba(0, 0, 0, 0.68);
+  }
+  .dashboard-glass[data-theme="light"] .learner-sidebar {
+    background: linear-gradient(180deg, #f3f6fa 0%, #e1e7ef 100%);
+    border-right-color: #b7c2ce;
+    box-shadow: 15px 0 40px rgba(24, 38, 56, 0.24);
+  }
+  .dashboard-glass .learner-sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .dashboard-glass .sidebar-brand-row {
+    justify-content: space-between;
+    margin: 0 4px 28px 6px;
+  }
+  .dashboard-glass .learner-sidebar .brand-mark {
+    justify-content: flex-start;
+  }
+  .dashboard-glass .brand-copy,
+  .dashboard-glass .sidebar-user-text {
+    display: grid;
+  }
+  .dashboard-glass .learner-sidebar .nav-caption {
+    display: block;
+  }
+  .dashboard-glass .learner-sidebar .sidebar-note {
+    justify-content: flex-start;
+    padding: 10px 6px 2px;
+  }
+  .dashboard-glass .learner-sidebar .sidebar-note > span:not(.sidebar-note-rivet) {
+    display: inline;
+  }
+  .dashboard-glass .learner-sidebar .side-nav {
+    width: 100%;
+    max-width: none;
+    justify-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dashboard-glass .learner-sidebar .side-link {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .dashboard-glass .learner-sidebar .side-link-active::before {
+    left: -1px;
+    top: 9px;
+    bottom: 9px;
+    border-radius: 3px;
+  }
+  .dashboard-glass .learner-sidebar .side-link-label {
+    position: static;
+    transform: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .dashboard-glass[data-theme="light"] .learner-sidebar .side-link-label {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+  }
+  .dashboard-glass .learner-sidebar .side-link:hover .side-link-label,
+  .dashboard-glass .learner-sidebar .side-link:focus-visible .side-link-label {
+    transform: none;
+  }
+  .dashboard-glass .sidebar-user {
+    justify-content: flex-start;
+    padding: 12px 6px 10px;
+  }
+  .dashboard-glass .mobile-drawer-close,
+  .dashboard-glass .mobile-menu-button {
+    display: inline-grid;
+  }
+  .dashboard-glass .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    border: 0;
+    background: rgba(5, 8, 14, 0.7);
+  }
+  .dashboard-glass .learner-main {
+    min-height: 100vh;
+    margin-left: 0;
+  }
+  .dashboard-glass .topbar {
+    height: 58px;
+    gap: 10px;
+    padding: 0 15px;
+    border-radius: 0;
+  }
+  .dashboard-glass .topbar-location {
+    flex: 1;
+    min-width: 0;
+  }
+  .dashboard-glass .topbar-muted,
+  .dashboard-glass .topbar-separator {
+    display: none;
+  }
+  .dashboard-glass.learner-app-dashboard .learner-content {
+    padding: 22px 15px 30px;
+  }
+  .dashboard-glass .dashboard-page .study-decoration {
+    opacity: 0.45;
+    right: -4%;
+  }
+  .dashboard-glass .dashboard-page .dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .dashboard-glass .topbar {
+    padding: 0 12px;
+  }
+  .dashboard-glass .theme-toggle-button {
+    padding: 4px 6px 4px 4px;
+  }
+  .dashboard-glass .theme-toggle-label {
+    display: none;
+  }
+  .dashboard-glass.learner-app-dashboard .learner-content {
+    padding: 18px 12px 26px;
+  }
+  .dashboard-glass .topbar .welcome-chip {
+    padding: 4px 8px 4px 4px;
+    gap: 7px;
+  }
+  .dashboard-glass .topbar .welcome-chip small {
+    display: none;
+  }
+  .dashboard-glass .dashboard-page .countdown-main > strong {
+    font-size: 34px;
+  }
+  .dashboard-glass .dashboard-page .stat-grid,
+  .dashboard-glass .dashboard-page .accuracy-card-layout {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-glass .dashboard-page .donut-area,
+  .dashboard-glass .dashboard-page .bento-analytics-card .donut-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .dashboard-glass .dashboard-page .current-session-score {
+    justify-content: center;
+  }
+  .dashboard-glass .dashboard-page .study-decoration {
+    opacity: 0.25;
+    right: -10%;
+  }
+  .dashboard-glass .dashboard-page .quick-practice-card,
+  .dashboard-glass .dashboard-page .chart-panel,
+  .dashboard-glass .dashboard-page .session-card,
+  .dashboard-glass .dashboard-page .exam-countdown,
+  .dashboard-glass .dashboard-page .game-feature-card,
+  .dashboard-glass .dashboard-page .study-routes-card {
+    padding: 18px;
+  }
+}
+
+/* Reduced transparency & no-backdrop-filter opaque fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .dashboard-glass .learner-sidebar,
+  .dashboard-glass .topbar,
+  .dashboard-glass .dashboard-page .panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .dashboard-glass .dashboard-page .panel {
+    background: #122238;
+  }
+  .dashboard-glass[data-theme="light"] .dashboard-page .panel {
+    background: #ffffff;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dashboard-glass .dashboard-page .panel {
+    background: rgba(16, 29, 48, 0.92);
+  }
+  .dashboard-glass[data-theme="light"] .dashboard-page .panel {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-glass *,
+  .dashboard-glass *::before,
+  .dashboard-glass *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.dashboard-glass { --font-inter: var(--font-geist-sans), Arial, sans-serif; --font-space-grotesk: var(--font-geist-sans), Arial, sans-serif; --font-jakarta: var(--font-geist-sans), Arial, sans-serif; --font-manrope: var(--font-geist-sans), Arial, sans-serif; --font-mono: var(--font-geist-mono), monospace; isolation: isolate; background: var(--rr-bg); }
+.dashboard-glass .learner-main { margin: 0; min-width: 0; }
+.dashboard-glass .learner-sidebar { top: auto; height: auto; }
+.dashboard-glass .brand-mark-badge { overflow: visible; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.dashboard-glass .brand-mark-img { width: 52px; height: 52px; object-fit: contain; max-width: none; border-radius: 0; }
+.dashboard-glass .account-menu button { min-height: 44px; color: var(--rr-text) !important; background: var(--rr-bg) !important; }
+@media (max-width: 760px) { .dashboard-glass .learner-sidebar { top: 0; height: 100dvh; overflow-y: auto; } }
+@supports not (backdrop-filter: blur(1px)) { .dashboard-glass .panel, .dashboard-glass .learner-glass-frame { background: #142333; } .dashboard-glass[data-theme="light"] .panel, .dashboard-glass[data-theme="light"] .learner-glass-frame { background: #eef4f7; } }
+
+.dashboard-glass { --font-sans: var(--font-geist-sans), Arial, sans-serif; --font-display: var(--font-geist-sans), Arial, sans-serif; }
+.dashboard-glass .brand-mark-img { transform: none; }
+.dashboard-glass .brand-mark-badge { width: 52px; height: 52px; }
